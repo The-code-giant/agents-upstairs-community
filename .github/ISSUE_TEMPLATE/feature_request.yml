@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new capability or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or founder need
+      description: What real workflow does this unlock or simplify?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected user journey and safety boundaries.
+    validations:
+      required: true

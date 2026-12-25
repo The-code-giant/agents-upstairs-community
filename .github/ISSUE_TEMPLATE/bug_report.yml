@@ -1,0 +1,26 @@
+name: Bug Report
+description: Report a reproducible bug in Agents Upstairs Community
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps in a fresh or fictional sample office (never include real company data or keys).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "macOS 15 / Node 22.23.2 / Commit or v0.15.0"
+    validations:
+      required: true

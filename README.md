@@ -12,9 +12,9 @@
   <a href="https://github.com/The-code-giant/agents-upstairs-community/releases/tag/v0.15.0"><img src="https://img.shields.io/github/v/release/The-code-giant/agents-upstairs-community?color=b84a1c&style=flat-square" alt="Release v0.15.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT License" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/stargazers"><img src="https://img.shields.io/github/stars/The-code-giant/agents-upstairs-community?style=flat-square&color=d97706" alt="GitHub Stars" /></a>
+  <a href="https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready"><img src="https://img.shields.io/badge/AI%20Agents-Welcome%20(AGENTS.md)-7c3aed?style=flat-square" alt="AI Agents Welcome" /></a>
   <img src="https://img.shields.io/badge/Node-22.23%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node 22.23+" />
   <img src="https://img.shields.io/badge/Storage-Local%20SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="Local SQLite" />
-  <img src="https://img.shields.io/badge/Runtimes-Codex%20CLI%20%7C%20AGY%20CLI%20%7C%20Offline-1f2937?style=flat-square" alt="Codex CLI | AGY CLI | Offline" />
 </p>
 
 <p>
@@ -186,8 +186,13 @@ flowchart LR
 | [Product Roadmap & Boundaries](docs/PRODUCT.md) | Architectural principles, design boundaries, and roadmap |
 | [Workflow & Plugin Development](docs/WORKFLOWS.md) | Building signed declarative workflows and local event adapters |
 | [Checklist & Extension SDK](docs/SDK.md) | Authoring, signing, and simulating scoped extensions |
-| [Contributing Guide](CONTRIBUTING.md) | How to report issues, run verification gates, and open PRs |
+| [Contributing Guide](CONTRIBUTING.md) | Human & AI agent contribution rules, PR checklist, and verification gates |
+| [AI Agent Contract (`AGENTS.md`)](AGENTS.md) | Machine-readable architecture rules and test commands for coding agents |
+| [Security Policy](SECURITY.md) | Private vulnerability reporting and loopback security boundaries |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Community expectations for humans and automated contributors |
 | [Third-Party Notices](NOTICES.md) | MIT license terms, `DEPENDENCIES.json`, and `SOURCE.json` verification |
+
+> **🤖 Contributing with an AI coding agent?** Browse issues labeled [`agent-ready`](https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready), read [`AGENTS.md`](AGENTS.md), and make sure `npx tsc --noEmit && npm run build && npm test` passes before opening a PR.
 
 ---
 

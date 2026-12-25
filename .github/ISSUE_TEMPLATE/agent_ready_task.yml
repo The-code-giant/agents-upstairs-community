@@ -1,0 +1,38 @@
+name: Agent-Ready Task
+description: Scoped, verifiable task suitable for AI coding agents (Google Jules, Codex, Copilot, OpenHands, Claude Code) or first-time contributors
+title: "[Agent-Ready]: "
+labels: ["agent-ready", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tasks using this template must be tightly scoped, non-security-sensitive, and verifiable via `npx tsc --noEmit && npm run build && npm test`.
+        All contributors and AI agents must follow `AGENTS.md` and `CONTRIBUTING.md`.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: Clear 1-3 sentence description of the exact outcome.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Files likely in scope
+      placeholder: "e.g. src/projects/LocalCrmBoard.tsx, tests/unit/extensions/localCrm.test.ts"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria & tests
+      description: Bullet list of observable behaviors and unit test cases required.
+    validations:
+      required: true
+  - type: input
+    id: verify
+    attributes:
+      label: Verification command
+      value: "npx tsc --noEmit && npm run build && npm test"
+    validations:
+      required: true
