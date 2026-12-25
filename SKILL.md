@@ -1,5 +1,7 @@
 ---
 name: agents-upstairs-contributor
+version: 1.0.0
+author: The-code-giant
 description: Pick up a scoped agent-ready issue on The-code-giant/agents-upstairs-community, implement it with regression tests following AGENTS.md, verify locally, and open a clean disclosed pull request.
 ---
 
