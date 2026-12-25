@@ -10,6 +10,7 @@
 
 <p>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/releases/tag/v0.15.0"><img src="https://img.shields.io/github/v/release/The-code-giant/agents-upstairs-community?color=b84a1c&style=flat-square" alt="Release v0.15.0" /></a>
+  <a href="https://github.com/The-code-giant/agents-upstairs-community/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/The-code-giant/agents-upstairs-community/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT License" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/stargazers"><img src="https://img.shields.io/github/stars/The-code-giant/agents-upstairs-community?style=flat-square&color=d97706" alt="GitHub Stars" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready"><img src="https://img.shields.io/badge/AI%20Agents-Welcome%20(AGENTS.md)-7c3aed?style=flat-square" alt="AI Agents Welcome" /></a>

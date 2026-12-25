@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import {
   agyCatalog,
   agyInferenceArgs,
@@ -200,7 +200,24 @@ test("discoverAgyAgents finds plugin and user agents and invokeWith routes agy-*
   }
 });
 
+async function withFakeAgyOnPath<T>(fn: () => Promise<T>): Promise<T> {
+  const dir = mkdtempSync(join(tmpdir(), "agy-bin-test-"));
+  const bin = join(dir, "agy");
+  writeFileSync(bin, '#!/bin/sh\necho "1.6.1"\n', "utf8");
+  chmodSync(bin, 0o755);
+  const prevPath = process.env.PATH;
+  process.env.PATH = prevPath ? `${dir}${delimiter}${prevPath}` : dir;
+  try {
+    return await fn();
+  } finally {
+    if (prevPath === undefined) delete process.env.PATH;
+    else process.env.PATH = prevPath;
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 test("Codex cooldown hold does not block Antigravity (AGY) admission or execution", async () => {
+  await withFakeAgyOnPath(async () => {
   const lab = new Lab(":memory:");
   const runner = new Runner(lab, async (_e, _p, _s, settings) => ({
     status: "ok",
@@ -243,9 +260,11 @@ test("Codex cooldown hold does not block Antigravity (AGY) admission or executio
   assert.equal(job.state, "Answered");
   assert.equal(job.output, "Helium active (agy-gemini-helium)");
   assert.equal(job.attempts.at(-1)?.quotaPool, "antigravity");
+  });
 });
 
 test("officeAdmission and admissionFor stay unblocked for AGY employees during Codex cooldown", async () => {
+  await withFakeAgyOnPath(async () => {
   const { Conversations } = await import("../../../server/conversation/conversations.ts");
   const { OfficeService } = await import("../../../server/operations/officeService.ts");
   const lab = new Lab(":memory:");
@@ -312,9 +331,11 @@ test("officeAdmission and admissionFor stay unblocked for AGY employees during C
     .prepare("INSERT OR REPLACE INTO holds(engine, until_ms) VALUES('antigravity', ?)")
     .run(Date.now() + 60 * 60 * 1000);
   assert.ok(runner.officeAdmission(o).reason.includes("Antigravity (AGY)"));
+  });
 });
 
 test("long AGY planning task/criteria clamp cleanly instead of blocking with Could not confirm this step", async () => {
+  await withFakeAgyOnPath(async () => {
   const { Conversations } = await import("../../../server/conversation/conversations.ts");
   const { OfficeService } = await import("../../../server/operations/officeService.ts");
   const lab = new Lab(":memory:");
@@ -385,4 +406,5 @@ test("long AGY planning task/criteria clamp cleanly instead of blocking with Cou
   assert.ok(project.tickets[0].task.length <= 1500);
   assert.ok(project.tickets[0].criteria.length <= 1500);
   assert.ok(project.tickets[0].task.endsWith("…"));
+  });
 });

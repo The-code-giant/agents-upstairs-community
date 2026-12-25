@@ -180,7 +180,12 @@ test("revocation, change of host target, pause, cancellation and exceptions neve
     enabled = true;
     allowed = true;
     const c = new AbortController();
-    const target = { root: process.cwd(), file: "docs/COMMUNITY-LICENSE" };
+    const target = {
+      root: process.cwd(),
+      file: existsSync("docs/COMMUNITY-LICENSE")
+        ? "docs/COMMUNITY-LICENSE"
+        : "LICENSE",
+    };
     const d = new PatchDesk(
       r,
       cause !== "target",
