@@ -1,38 +1,84 @@
-# <img src="src/brand.svg" alt="" width="36"> Agents Upstairs Community
+<div align="center">
 
-**Send it upstairs.** A local-first, autonomous AI-operated company platform with warm illustrated craft, department hierarchies, verifiable deliverables, and explicit owner safety boundaries.
+<img src="src/brand.svg" alt="Agents Upstairs logo" width="64" />
 
-Run one or more AI-operated companies locally on your machine with persistent teams, Company Memory, a Work Graph, Local CRM, recurring workflows, heartbeats, and real tool connections — backed by a single SQLite database on loopback with **no cloud login, no telemetry, no billing, and no proprietary server required**.
+# Agents Upstairs Community
 
-> **Release:** `v0.15.0` (MIT Community Public Preview) · **Runtime:** Node `22.23+` (with `node:sqlite`) · **Providers:** Local Codex CLI and/or Antigravity (`agy`) CLI (Gemini Helium, Neon, Carbon, Claude, and local AGY agents), plus offline sample mode.
+### **Send it upstairs.** Run a real, local-first AI-operated company from your own machine.
+
+*Warm illustrated office craft meets autonomous multi-department execution, Kanban tracking, Company Memory, Local CRM, and strict owner safety boundaries — with zero cloud lock-in.*
+
+<p>
+  <a href="https://github.com/The-code-giant/agents-upstairs-community/releases/tag/v0.15.0"><img src="https://img.shields.io/github/v/release/The-code-giant/agents-upstairs-community?color=b84a1c&style=flat-square" alt="Release v0.15.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/The-code-giant/agents-upstairs-community/stargazers"><img src="https://img.shields.io/github/stars/The-code-giant/agents-upstairs-community?style=flat-square&color=d97706" alt="GitHub Stars" /></a>
+  <img src="https://img.shields.io/badge/Node-22.23%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node 22.23+" />
+  <img src="https://img.shields.io/badge/Storage-Local%20SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="Local SQLite" />
+  <img src="https://img.shields.io/badge/Runtimes-Codex%20CLI%20%7C%20AGY%20CLI%20%7C%20Offline-1f2937?style=flat-square" alt="Codex CLI | AGY CLI | Offline" />
+</p>
+
+<p>
+  <a href="#-live-walkthrough"><strong>Demo</strong></a> ·
+  <a href="#-60-second-quickstart"><strong>Quickstart</strong></a> ·
+  <a href="#-product-tour"><strong>Product Tour</strong></a> ·
+  <a href="#-how-it-works"><strong>Architecture</strong></a> ·
+  <a href="#-why-agents-upstairs"><strong>Comparison</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>Contributing</strong></a>
+</p>
+
+</div>
 
 ---
 
-## Why Agents Upstairs?
+## 🎬 Live Walkthrough
 
-Most agent tools are either single-turn chatbots or complex YAML/orchestration frameworks. **Agents Upstairs** gives a founder a real, observable local company:
+> **Watch Agents Upstairs in action** — Living Office, Operations, Team Board (Kanban), Multi-Department Org Chart, CEO Chat, and Scheduled Automations running locally on loopback:
 
-- **Warm Living Office + Kanban Work:** See your team at their desks in **Living Office**, focus on individual teammates in **Focus**, monitor department health in **Operations**, and track every deliverable on the **Team Board (Kanban)**.
-- **CEO-First Organization:** Describe your business and services once. Your CEO builds departments, hires managers and specialists, delegates projects, reviews work, resolves internal blockers, and runs scheduled recurring operations.
-- **Agent Personas & Skills Library:** Configure each employee's persona (mission, operating rules, success metrics) from built-in presets or import Markdown personas and skill packs directly from GitHub (`skills.sh` / `SKILL.md` repositories).
-- **Recurring Operations & Heartbeats:** Schedule interval workflows (e.g. every 30 min, 4 hours, or daily) alongside a 5-minute CEO heartbeat that recovers interrupted work, checks pending reviews, and runs owner-authorized tasks without idle inference.
-- **Company Memory & Work Graph:** Reviewed lessons, notes, and structured project relationships persist in local SQLite (with optional Obsidian Markdown export/round-trip), keeping future work grounded without bloating context windows.
-- **Built-in Local CRM & Authorized Gmail Outreach:** Stage qualified prospects in a built-in Local CRM pipeline, generate grounded outreach drafts, connect Gmail via your own Google Desktop OAuth client (with verified Send-As alias support), and optionally delegate autonomous CEO review-and-send within a strict daily cap (1–50/day) and saved Gmail delivery receipts.
-- **Multi-Provider Local Inference (Zero Paid API Lock-in):** Run routine work on **Codex CLI** (`gpt-5.*`) or **Antigravity (`agy`) CLI** (`Gemini Helium`, `Gemini 4 Neon/Carbon/Hydrogen`, `Claude`, and local AGY agents) with independent quota pools so a cooldown on one provider never freezes employees using another.
-- **Strict Local Safety Boundaries:** Single-owner loopback HTTP service (`127.0.0.1`), remembered-browser authentication, explicit approval gates for external actions, no secret leakage into prompts, and complete local receipts for every AI attempt.
+<div align="center">
+  <img src="docs/media/demo-walkthrough.gif" alt="Agents Upstairs Community live walkthrough — Living Office, Kanban Team Board, Org Chart, CEO Chat, and Automations" width="100%" />
+  <p><sub>Prefer full HD video? Download or watch <a href="docs/media/demo-walkthrough.mp4"><code>docs/media/demo-walkthrough.mp4</code> (1280×800 H.264)</a>. All visuals show the built-in offline <em>Alder Studio</em> sample company.</sub></p>
+</div>
 
 ---
 
-## Quick Start
+## ⚡ Why Agents Upstairs?
+
+Most AI agent projects make you choose between a **single-turn chatbot**, a **brittle YAML/Python orchestration script**, or a **cloud SaaS dashboard that holds your data and keys**.
+
+**Agents Upstairs** gives you an observable, local-first AI company that you manage at the strategic level while your CEO runs execution:
+
+- **🏢 Warm Illustrated Living Office + Kanban:** Watch your departments work in a sunlit illustrated office (**Living Office**), inspect any teammate in **Focus**, scan department health in **Operations**, and track every deliverable on the **Team Board (Kanban)**.
+- **👔 CEO-First Organization & Delegation:** Describe your business and services once. Your CEO structures departments, hires leads and specialists, assigns briefs, resolves internal blockers, and verifies work with independent QA.
+- **🎭 Agent Personas & GitHub Skills Importer:** Equip every employee with structured personas (mission, operating rules, success metrics) from built-in presets or import Markdown personas and `SKILL.md` / `skills.sh` packs straight from GitHub.
+- **🔁 Recurring Operations & 5-Minute CEO Heartbeats:** Schedule recurring workflows (30 min, 4 hours, daily) with a 5-minute CEO heartbeat that recovers interrupted work after sleep or restart — with **zero idle inference**.
+- **🧠 Company Memory, Work Graph & Obsidian Round-Trip:** Persist reviewed lessons, scoped notes, and task lineage in local SQLite so employees stay grounded without bloating token budgets. Export/compare notes directly with Obsidian Markdown.
+- **📇 Built-in Local CRM & Optional Gmail Outreach:** Stage qualified prospects in a built-in Local CRM pipeline, connect Gmail via your own Google Desktop OAuth client (with verified Send-As alias support), and optionally delegate autonomous CEO review-and-send within a strict daily cap (`1–50/day`) and persisted Gmail delivery receipts.
+- **🔌 Multi-Provider Local Inference (No Paid API Lock-in):** Run work through local **Codex CLI** (`gpt-5.*`) and/or **Antigravity (`agy`) CLI** (`Gemini Helium`, `Gemini 4 Neon/Carbon/Hydrogen`, `Claude`, and local AGY agents) with **independent quota pools** — plus full offline sample mode.
+- **🔒 Single-Owner Loopback Security:** Binds strictly to `127.0.0.1`, stores all state in `.data/office.sqlite`, blocks secret leakage into prompts, and keeps external actions behind explicit owner boundaries.
+
+### How It Compares
+
+| Capability | **Agents Upstairs Community** | Single-Agent Chatbots | Code / YAML Frameworks | Cloud Agent SaaS |
+|---|:---:|:---:|:---:|:---:|
+| **100% Local-First (SQLite + Loopback)** | ✅ | ⚠️ Varies | ✅ | ❌ |
+| **Visual Living Office + Kanban + Org Chart** | ✅ | ❌ | ❌ | ⚠️ Generic |
+| **CEO → Department Lead → Specialist → QA Loop** | ✅ | ❌ | DIY | ⚠️ Limited |
+| **Recurring Operations + Self-Recovering Heartbeats** | ✅ | ❌ | DIY | ✅ |
+| **Use Existing Local CLIs (Codex + AGY / Gemini Helium)** | ✅ | ⚠️ | ⚠️ API keys | ❌ |
+| **Built-in Local CRM, Company Memory & Work Graph** | ✅ | ❌ | DIY | ⚠️ Paid tiers |
+| **MIT Open Source · No Cloud Login or Telemetry** | ✅ | ❌ | ✅ | ❌ |
+
+---
+
+## 🚀 60-Second Quickstart
 
 ### Prerequisites
+- **Node.js `22.23+`** (with built-in `node:sqlite`) and `npm`
+- **Optional AI CLI** *(not required to explore offline sample mode first)*:
+  - **Codex CLI** (`0.169.0+`, signed in with ChatGPT), and/or
+  - **Antigravity (`agy`) CLI** (auto-detects Gemini Helium, Gemini 4, Claude, and local AGY agents)
 
-- **Node.js `22.23+`** (or newer Node with built-in `node:sqlite`) and `npm`
-- **Optional AI runtime** (you can also explore offline sample mode first without any AI CLI):
-  - **Codex CLI** (`0.169.0+`, signed in with your ChatGPT account), and/or
-  - **Antigravity (`agy`) CLI** (signed in locally; automatically detects Gemini Helium and local AGY agents)
-
-### Install & Run
+### Clone, Build & Run
 
 ```bash
 git clone https://github.com/The-code-giant/agents-upstairs-community.git
@@ -42,26 +88,90 @@ npm run build
 npm start
 ```
 
-1. Open the loopback URL printed at startup (for example `http://127.0.0.1:4319`).
-2. On first run, unlock with the local owner key printed in `.data/owner-key`, create your local owner profile (**Remember this computer** is enabled by default for private machines), and describe your company.
-3. Choose **Try a sample company** to explore offline, or connect Codex / AGY CLI and give your CEO your first business goal.
+1. Open the loopback URL printed at startup (e.g., `http://127.0.0.1:4319`).
+2. Unlock on first run using the local owner key in `.data/owner-key` and create your local owner profile (**Remember this computer** keeps you signed in across restarts on private machines).
+3. Click **Try a sample company** to explore *Alder Studio* offline immediately — or create your own company, connect Codex / AGY CLI, and give your CEO your first business goal.
 
-### Verify Installation
+### Verify Everything Locally
 
 ```bash
 npm test
 ```
 
-Runs the full local unit test suite against isolated in-memory SQLite fixtures (no live provider calls or external network writes).
+Runs **1,180+ isolated unit tests** against in-memory SQLite fixtures with zero live provider calls or external network writes.
 
 ---
 
-## Optional Desktop Client & Tools
+## 🖼️ Product Tour
 
-- **Electron desktop window (dev):** `npm run build && npm run desktop`
-- **Google OAuth (Gmail inbox counts & sender):** Point `COMPANYOS_GOOGLE_DESKTOP_CLIENT` to your own Google Cloud Desktop OAuth client JSON (`chmod 600`) before starting the server, then connect under **Tools → Gmail** and optionally configure a verified **Send-as alias**.
-- **Custom port:** `PORT=0 npm start` picks a free port automatically and remembers it in `.data/browser-port`. Port `4318` is reserved for the isolated sample preview.
-- **Encrypted team export/recovery:**
+### 1. Living Office — Sunlit Department Rooms & Live CEO Desk
+See every department and teammate in an illustrated office alongside direct CEO chat, Tasks, and Activity.
+
+<img src="docs/media/living-office.png" alt="Agents Upstairs Living Office with department rooms and CEO chat panel" width="100%" />
+
+### 2. Team Board (Kanban) — Real Deliverables, Not Lost Chat Threads
+Track every assignment from **Queued → In progress → In review → Closed** with department badges, run usage, draft history, and independent QA checks.
+
+<img src="docs/media/team-board.png" alt="Agents Upstairs Kanban Team Board showing Queued, In review, and Closed assignments" width="100%" />
+
+### 3. Multi-Department Org Chart, Personas & Skills
+Design your hierarchy visually on the **Team canvas**, hire into departments, assign structured Agent Personas, import GitHub `SKILL.md` packs, and pick per-employee models (Codex or AGY Gemini Helium).
+
+<img src="docs/media/team-org.png" alt="Agents Upstairs Team canvas with CEO and department hierarchy" width="100%" />
+
+### 4. Automations — Recurring Operations, Calendar & CEO Heartbeats
+Schedule recurring research/outreach operations, monitor the 5-minute CEO heartbeat, and audit every Gmail delivery receipt with rolling 24-hour cap controls.
+
+<img src="docs/media/automations.png" alt="Agents Upstairs Automations weekly schedule and 5-minute CEO heartbeat" width="100%" />
+
+### 5. Natural Executive CEO Chat
+Discuss strategy, ask for status updates, or delegate concrete initiatives directly to your CEO without wrestling with ticket forms.
+
+<img src="docs/media/ceo-chat.png" alt="Agents Upstairs executive CEO chat conversation" width="100%" />
+
+---
+
+## 🏗️ How It Works
+
+```mermaid
+flowchart LR
+    Owner["Founder / Owner\n(Browser or Electron Desktop)"] -->|Loopback 127.0.0.1| Server["Agents Upstairs Host\n(Node.js + SQLite)"]
+
+    subgraph Org["Autonomous Company Engine"]
+      CEO["CEO\n(Strategy, Hiring, Heartbeat)"] --> Leads["Department Leads\n(Engineering, Growth, Client Services, QA)"]
+      Leads --> Specialists["Specialists\n(Personas + SKILL.md Packs)"]
+      Specialists --> QA["Independent QA & Review"]
+      QA --> CEO
+    end
+
+    Server <--> Org
+    Server <--> State[("Local SQLite (.data/office.sqlite)\nProjects · Company Memory · Work Graph · Local CRM")]
+
+    subgraph Runtimes["Local Inference Runtimes (Independent Quota Pools)"]
+      Codex["Codex CLI"]
+      AGY["Antigravity (AGY) CLI\n(Gemini Helium, Neon, Local Agents)"]
+      Offline["Offline Sample Mode"]
+    end
+
+    Org <--> Runtimes
+
+    subgraph Tools["Explicitly Authorized Tools"]
+      Gmail["Gmail OAuth + Send-As Alias"]
+      Skills["GitHub Skills & Personas Importer"]
+      MCP["Scoped Local Checklists & MCP"]
+    end
+
+    Server <--> Tools
+```
+
+---
+
+## 🛠️ Optional Desktop App, Gmail & CLI Tools
+
+- **Electron Desktop Client (dev):** `npm run build && npm run desktop`
+- **Custom Port:** `PORT=0 npm start` picks a free port and remembers it in `.data/browser-port`. Port `4318` is reserved for the isolated sample preview.
+- **Gmail OAuth + Verified Send-As Alias:** Set `COMPANYOS_GOOGLE_DESKTOP_CLIENT=/path/to/google-desktop.json` (`chmod 600`) before `npm start`, connect under **Tools → Gmail**, and optionally set a verified **Send-as alias**.
+- **Encrypted Company Record Backup/Recovery:**
   ```bash
   npm run records -- save <OFFICE_ID> .data/office.sqlite team.cos
   npm run records -- recover <OFFICE_ID> team.cos team.review.json
@@ -69,22 +179,36 @@ Runs the full local unit test suite against isolated in-memory SQLite fixtures (
 
 ---
 
-## Architecture & Documentation
+## 📚 Documentation
 
-- [Product Roadmap & Boundaries](docs/PRODUCT.md)
-- [Workflow & Plugin Development](docs/WORKFLOWS.md)
-- [Checklist & Signed Extension SDK](docs/SDK.md)
-- [Contributing Guide](CONTRIBUTING.md)
-- [Third-Party Notices & Dependencies](NOTICES.md)
-
-### Security & Privacy Model
-
-- **Loopback only:** Keep Agents Upstairs bound to `127.0.0.1`. Do not expose the local service directly to the public internet.
-- **Single-owner local database:** All company state lives in `.data/office.sqlite`. Local login protects the browser session, not at-rest disk encryption — protect your `.data/` directory and OS account accordingly.
-- **No silent external actions:** Employees produce internal drafts, code artifacts, CRM entries, and verified evidence. External email sending requires explicit Gmail OAuth connection and either per-draft owner approval or explicitly enabled CEO autonomous outreach with a bounded daily cap.
+| Document | Description |
+|---|---|
+| [Product Roadmap & Boundaries](docs/PRODUCT.md) | Architectural principles, design boundaries, and roadmap |
+| [Workflow & Plugin Development](docs/WORKFLOWS.md) | Building signed declarative workflows and local event adapters |
+| [Checklist & Extension SDK](docs/SDK.md) | Authoring, signing, and simulating scoped extensions |
+| [Contributing Guide](CONTRIBUTING.md) | How to report issues, run verification gates, and open PRs |
+| [Third-Party Notices](NOTICES.md) | MIT license terms, `DEPENDENCIES.json`, and `SOURCE.json` verification |
 
 ---
 
-## License
+## 🔐 Security & Privacy
+
+- **Loopback only:** Designed for single-owner use on `127.0.0.1`. Never expose the local server directly to the public internet.
+- **Local data ownership:** All records live in `.data/office.sqlite`. Protect your `.data/` directory and OS user account.
+- **Explicit external boundaries:** Internal drafting, research, code artifacts, and Local CRM staging run autonomously; external Gmail sending requires an explicit OAuth grant and either per-draft approval or explicitly enabled CEO autonomous outreach with a strict daily cap (`1–50/day`).
+
+---
+
+## 🌟 Star History & Community
+
+If **Agents Upstairs** helps you build and run your AI-operated company locally, consider giving it a ⭐ on GitHub and sharing what your team builds!
+
+<a href="https://star-history.com/#The-code-giant/agents-upstairs-community&Date">
+  <img src="https://api.star-history.com/svg?repos=The-code-giant/agents-upstairs-community&type=Date" alt="Star History Chart" width="100%" />
+</a>
+
+---
+
+## 📜 License
 
 Released under the [MIT License](LICENSE). See [NOTICES.md](NOTICES.md) and `DEPENDENCIES.json` for third-party dependency metadata.
