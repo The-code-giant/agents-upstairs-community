@@ -1,0 +1,684 @@
+.workspace .org {
+  border-radius: 20px;
+  background: #fffdf8;
+  border: 1px solid #ddcebb;
+  overflow: hidden;
+  box-shadow: 0 6px 14px #56290005;
+}
+.orgBar,
+.orgBar div,
+.org .orgActions,
+.org .orgWho,
+.org .orgState {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.orgBar {
+  padding: 14px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.orgBar strong {
+  font-size: 17px;
+  letter-spacing: -0.6px;
+}
+.orgBar span,
+.orgBar.footbar {
+  color: #74604d;
+  font-size: 13px;
+}
+.orgBar.footbar {
+  padding: 9px 18px;
+}
+.workspace .org button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  background: #f6eee3;
+  color: #463625;
+}
+.workspace .org button:hover {
+  background: #f5dcc2;
+}
+.workspace .org button.hot {
+  background: #cf4505;
+  color: white;
+}
+.workspace .org button.hot:hover {
+  background: #a63501;
+}
+.workspace .org button:focus-visible {
+  outline: 3px solid #a5380b;
+  outline-offset: -3px;
+}
+.orgStage {
+  background:
+    radial-gradient(circle, #dfcfbc 1px, transparent 1.35px) 0 0/18px 18px,
+    #f9f2e7;
+  overflow: auto;
+  cursor: grab;
+  min-height: 365px;
+  max-height: 540px;
+  border-block: 1px solid #e6d7c5;
+  overscroll-behavior: contain;
+}
+.orgStage:active {
+  cursor: grabbing;
+}
+.orgPaper {
+  position: relative;
+  transform-origin: 0 0;
+}
+.orgNode {
+  position: absolute;
+}
+.workspace .org button.orgCard {
+  display: block;
+  text-align: left;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+  border: 1px solid #d8c5af;
+  padding: 12px 15px;
+  background: #fffdf8;
+  box-shadow:
+    0 4px 0 #e9dcca,
+    0 8px 16px #4a2b1010;
+  transition: box-shadow 0.18s;
+}
+.workspace .org .chief button.orgCard {
+  background: #2a231e;
+  color: #fff8ed;
+  border-color: #2a231e;
+  box-shadow: 0 4px 0 #ceb496;
+}
+.workspace .org :is(.target, .changed) button.orgCard,
+.workspace .org button.orgCard:hover {
+  box-shadow:
+    0 0 0 3px #de551a,
+    0 8px 20px #db500f22;
+}
+.orgCard * {
+  pointer-events: none;
+}
+.orgLabel {
+  display: block;
+  text-transform: uppercase;
+  font:
+    600 10px ui-monospace,
+    monospace;
+  letter-spacing: 1.4px;
+  color: #974213;
+}
+.chief .orgLabel {
+  color: #ffb686;
+}
+.orgWho {
+  margin: 9px 0;
+}
+.orgWho span {
+  min-width: 0;
+}
+.orgCard :is(b, em, .orgLabel) {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.orgWho b {
+  font-size: 16px;
+  letter-spacing: -0.6px;
+}
+.orgWho em {
+  font: 400 13px/1.5 system-ui;
+  opacity: 0.8;
+}
+.orgPortrait {
+  display: block;
+  height: 52px;
+  width: 46px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 55% 55% 43% 43%;
+}
+.orgPortrait i {
+  display: block;
+  width: 72px;
+  height: 144px;
+  background: url("../assets/teammates.png") 0 0/600% 200% no-repeat;
+  margin: -2px 0 0 -13px;
+}
+.org .orgState {
+  font-size: 12px;
+  gap: 6px;
+  font-weight: 500;
+}
+.orgState svg {
+  margin-left: auto;
+}
+.orgState i {
+  background: #a79685;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.orgState i[data-active="true"] {
+  background: #41a07b;
+}
+.workspace .org button.orgFold {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 22px;
+  padding: 4px 9px;
+  background: #fffbf5;
+  border: 1px solid #d2bca6;
+  font-size: 12px;
+}
+.orgInspector {
+  width: min(430px, 100%);
+  padding: 26px;
+  border: 0;
+  border-left: 1px solid #eadac8;
+  background: #fffaf3;
+  color: #2b2018;
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100%;
+  overflow: auto;
+  box-shadow: -14px 0 42px #33251920;
+}
+.orgInspector::backdrop {
+  background: #25180540;
+  backdrop-filter: blur(3px);
+}
+.orgInspector .orgClose {
+  float: right;
+}
+.orgInspector h3,
+.workspace .orgInspector h2 {
+  margin: 18px 0 4px;
+}
+.orgInspector p {
+  color: #68584b;
+}
+.org .employeeControls {
+  flex-wrap: wrap;
+}
+.org .employeeControls button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+.org .employeeControls button:first-child {
+  flex-basis: 100%;
+}
+.orgActions {
+  margin: 15px 0;
+}
+.orgReview,
+.org > p {
+  padding: 18px;
+  background: #fff0de;
+}
+.orgReview button {
+  margin-right: 10px !important;
+}
+.org .footbar button {
+  padding: 8px;
+}
+@media (max-width: 650px) {
+  .orgBar {
+    padding: 12px;
+  }
+  .orgBar > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .orgBar > div > span {
+    margin-left: auto;
+  }
+  .orgStage {
+    min-height: 304px;
+  }
+}
+
+.workspace .orgInspector .characterProfile form,
+.workspace .orgInspector .characterProfile label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.characterProfile textarea {
+  width: 100%;
+  line-height: 1.45;
+  resize: vertical;
+}
+.characterProfile .orgActions {
+  flex-wrap: wrap;
+  margin: 2px 0;
+}
+.characterProfile small {
+  line-height: 1.5;
+}
+.departmentForm,
+.departmentList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid #eadacd;
+}
+.departmentForm label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.departmentForm input {
+  min-width: 0;
+  width: min(220px, 100%);
+  background: white;
+  border: 1px solid #cbbbae;
+  border-radius: 9px;
+  padding: 10px;
+}
+.departmentForm span,
+.departmentList span {
+  color: #685449;
+  font-size: 14px;
+}
+.departmentList span {
+  background: #faefdf;
+  border-radius: 20px;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+}
+.org .skillChoice summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.org .skillChoice label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+}
+.org .skillChoice input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #a43b0f;
+}
+.org .skillChoice small {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.org .departmentList button,
+.org .departmentEditor div button {
+  background: #faefdf;
+  border-radius: 20px;
+  padding: 7px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.org .departmentList button[aria-pressed="true"] {
+  background: #963b17;
+  color: white;
+}
+.org .departmentEditor {
+  margin: 0 14px 14px;
+  padding: 16px;
+  border: 1px solid #ebd8c2;
+  border-radius: 14px;
+  background: #fffcf7;
+}
+.departmentEditor > div,
+.departmentEditor label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.departmentEditor > div:first-child {
+  justify-content: space-between;
+}
+.departmentEditor h3 {
+  margin: 0;
+}
+.departmentEditor select {
+  max-width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  border: 1px solid #d2bca6;
+  background: white;
+}
+.departure {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.departure section {
+  background: #fff6ed;
+  padding: 16px;
+  border: 1px solid #d8bfa6;
+  border-radius: 16px;
+  max-width: 34rem;
+  color: #31251c;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.departure section h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.departure section ul {
+  max-height: 10rem;
+  overflow: auto;
+  padding-left: 20px;
+}
+.departure section div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.departure section button {
+  padding: 10px 12px;
+  border: 1px solid #cdbba7;
+  border-radius: 12px;
+  background: #fff;
+}
+.departure section .confirmDeparture {
+  color: white;
+  background: #963519;
+  border-color: #963519;
+}
+.orgInspector .departure {
+  margin-top: 22px;
+}
+.job:has(.departure section) {
+  flex-wrap: wrap;
+}
+.job:has(.departure section) .departure {
+  flex-basis: 100%;
+}
+
+.orgBar > div { flex-wrap: wrap; }
+.workspace .org .teamFiles {
+  padding: clamp(14px, 2vw, 28px);
+  background: #fff8ed;
+  border-block: 1px solid #e4d4bf;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  grid-template-columns: minmax(0,1fr);
+}
+.teamFiles :is(h3,h4,p) { margin:0; max-width:70ch; }
+.teamFiles :is(input,details,pre,select) { max-width:100%; min-width:0; }
+.teamFiles code { overflow-wrap:anywhere; }
+.teamFiles pre { overflow:auto; max-height:220px; }
+.teamFiles summary { cursor:pointer; }
+.teamFiles .fileSwitch { display:flex; flex-wrap:wrap; gap:6px; }
+.workspace .org .fileSwitch [aria-pressed=true] { background:#32261e; color:#fff; }
+.fileList { width:100%; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:8px; }
+.fileList > div { display:grid; align-content:start; gap:5px; padding:12px; background:#fffdf9; border:1px solid #e6d7c6; border-radius:12px; overflow-wrap:anywhere; }
+.fileList span { font-size:14px; color:#665546; }
+.workspace .fileList label { display:flex; align-items:center; gap:9px; font-weight:650; }
+.workspace .fileList input[type=checkbox] { width:18px; height:18px; flex-shrink:0; }
+
+.org .skillChoice input[type=search], .discoverSkills input[type=search] {
+  width: 100%; height: 38px; padding: 8px 10px; min-width:0;
+  border:1px solid #ddcbb6; background:white; border-radius:10px;
+}
+.discoverSkills {background:#faf0e1; border-radius:14px; padding:14px; margin:12px 0; overflow-wrap:anywhere;}
+.discoverSkills summary {font-weight:650; cursor:pointer;}
+.discoverSkills > label {display:flex; align-items:center; gap:6px; margin-bottom:12px;}
+.discoverSkills > label svg {flex:none;}
+.discoverSkills small {display:block; color:#67594d; margin-top:4px; line-height:1.5;}
+.discoverSkills > strong {display:block; font-size:13px; margin-top:15px;}
+.workspace .org .discoverSkills button {height:auto; max-width:100%; white-space:normal; padding:10px; margin-top:8px; text-align:left;}
+.workspace .org .discoverSkills > button {display:flex; justify-content:space-between; width:100%;}
+.discoverSkills button svg {flex:none;}
+.workspace .org .discoverSkills > label {display:block; position:relative;}
+.workspace .org .discoverSkills > label svg {position:absolute; left:12px; top:50%; transform:translateY(-50%); pointer-events:none;}
+.workspace .org .discoverSkills > label input {padding-left:36px;}
+.workspace .org .discoverSkills > button {background:#fffdf8; border:1px solid #e5d6c3;}
+.workspace .org .discoverSkills > button:hover {background:#fffbf2; border-color:#c9511e;}
+.workspace .org .discoverSkills > div {display:flex; gap:6px; flex-wrap:wrap;}
+
+.org .rosterTools,.rosterTools>div,.rosterTools label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.org .rosterTools{padding:12px 16px;border-top:1px solid #ebdfd1;justify-content:space-between}
+.org .rosterTools label{position:relative;flex:1 1 300px;min-width:0;color:#725e4d}
+.rosterTools label svg{position:absolute;left:12px}
+.workspace .org .rosterTools input{margin:0;padding-left:36px;font-size:16px;min-width:0;box-sizing:border-box;min-height:44px}
+.workspace .org .rosterTools button,.workspace .org .rosterRows button{min-height:44px}
+.workspace .org .rosterTools button[aria-pressed=true]{color:white;background:#285847}
+.rosterNotice:not(:empty){padding:3px 16px 12px;color:#675342;font-size:14px}
+.rosterRows{max-height:min(620px,65dvh);overflow:auto}
+.rosterRows>[role=listitem]{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:14px;border-top:1px solid #ebdfd1;padding:12px 16px;font-size:14px}
+.rosterRows>p{padding:0 16px}
+.workspace .org .rosterRows button.rosterProfile{justify-content:start;background:none;text-align:left;gap:12px;padding:2px}
+.workspace .org .rosterRows button.rosterProfile:hover strong{text-decoration:underline}
+.rosterRows small{margin:3px 0 0;font-weight:400}
+.rosterRows b{color:#a5380b}
+.rosterSkills{color:#695745;line-height:1.5}
+.orgStage:has(.teamMap){display:grid;place-items:center;cursor:default;min-height:0}
+.orgStage[hidden]{display:none}
+.org .teamMap{display:block;max-width:100%}
+@media(max-width:1040px){
+ .rosterRows>[role=listitem]{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .rosterRows .rosterSkills{grid-column:1/-1}
+ .rosterRows>[role=listitem]>button:last-child{grid-row:1;grid-column:2}
+ .rosterRows>[role=listitem]>div{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .org .rosterTools{padding:10px}
+ .org .rosterTools>div{width:100%;gap:5px}
+ .workspace .org .rosterTools button{padding:8px;flex:auto;font-size:14px}
+ .workspace .org .rosterTools input{font-size:16px}
+ .rosterRows>[role=listitem]{padding:12px}
+ .workspace .org .rosterRows button{padding:8px}
+}
+
+.rosterTools label svg{top:50%;transform:translateY(-50%);pointer-events:none}
+.org .flatMap{padding:8px 6px;container-type:inline-size;cursor:default}
+.org .flatMap>div{display:grid;gap:4px;max-width:1120px;margin:auto}
+.workspace .org .flatMap button{min-width:0;min-height:44px;padding:0 3px;gap:6px;background:#fffaf3;box-shadow:0 1px 2px #45260921;border:1px solid #e6d9cb}
+.workspace .org .flatMap>button{display:flex;margin:0 auto 12px;max-width:100%;padding:4px 14px;background:#30271f;color:#fffaf3;text-align:left}
+.workspace .org .flatMap small{color:#f2dfc8;margin:0}
+.workspace .org .flatMap button:hover,.workspace .org .flatMap [data-changed=true]{border-color:#c03a00;box-shadow:inset 0 0 0 1px #c03a00}
+.flatMap .orgPortrait{width:36px;height:39px}
+.flatMap .orgPortrait i{transform:scale(.8);transform-origin:top left;margin-left:-11px}
+.flatMap button>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+@container(max-width:759px){.flatMap>div button>span:last-child{display:none}}
+@container(min-width:760px){.workspace .org .flatMap>div button{justify-content:flex-start}}
+.flatMap button>i{display:none}
+@container(max-width:759px){
+ .flatMap>div button{position:relative}
+ .flatMap>div button>i{display:block;width:auto;height:auto;position:absolute;bottom:0;right:0;color:white;background:#433529;font:600 10px/15px system-ui;padding:0 3px;border-radius:5px}
+}
+.workspace .org .orgBar>div>button{min-height:44px}
+@media(max-width:600px){
+ .org .orgBar:first-child>div:nth-child(2){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .org .orgBar:first-child>div:nth-child(2) button{padding:7px;font-size:13px}
+ .org .orgBar:first-child>div:nth-child(2) .hot{grid-column:1/-1;grid-row:1}
+}
+.mapKey,.mapKey>div,.workspace .mapKey form{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mapKey{padding:0 16px 12px;justify-content:space-between}
+.mapKey span{font-size:13px;color:#604d3a}
+.mapKey span:before{content:"";display:inline-block;width:10px;height:10px;background:#32261d;margin-right:5px;border-radius:50%}
+.mapKey span:nth-child(2):before{background:#2f6957}
+.mapKey span:nth-child(3):before{background:#d69762}
+.mapKey span:nth-child(4):before{background:#c14005}
+.workspace .mapKey form{flex-wrap:nowrap;flex:1 1 280px;max-width:400px;margin:0}
+.workspace .mapKey select{flex:1;min-width:0;margin:0}
+.workspace .mapKey button{min-height:44px}
+
+.workspace .org .filterTeam[data-on=true] {background:#fce5ce;color:#823915;border-color:#dc9366}
+.org .teamFilters {width:min(430px,92vw);padding:0;border:1px solid #dfcdbc;border-radius:18px;background:#fffaf4;color:#31251c;box-shadow:0 16px 55px #442a161f}
+.teamFilters::backdrop {background:#311d114d}
+.org .teamFilters form {display:flex;flex-direction:column;gap:12px;padding:18px;max-height:80dvh;box-sizing:border-box}
+.org .teamFilters :is(header,footer,label),.org .filterScope {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.org .teamFilters header {font-size:20px;height:auto;background:none;padding:0;position:static}
+.org .teamFilters p {margin:0;color:#6d5243;font-size:14px;line-height:1.5}
+.org .teamFilters form>div {overflow:auto;overscroll-behavior:contain}
+.org .teamFilters form label {cursor:pointer;min-height:46px;border-bottom:1px solid #ebdfd1;padding:2px 6px}
+.org .teamFilters label span {flex:1;overflow-wrap:anywhere}
+.workspace .org .teamFilters input[type=checkbox] {width:18px;height:18px;min-height:0;margin:0;accent-color:#ad3d11}
+.org .filterScope {background:#f9eedf;flex-wrap:wrap;padding:10px 16px;font-size:14px}
+.org .filterScope>div {display:grid;gap:4px;overflow-wrap:anywhere}
+.org .filterScope span {color:#715442;font-size:13px}
+@media(max-width:650px){.org .rosterTools>div .filterTeam {flex-basis:100%}}
+
+.workspace .org .orgNode button.orgCard {
+  padding:12px 10px 10px 106px;
+  border-radius:15px;
+  background:#fffcf7;
+  box-shadow:0 3px 6px #80471909;
+  color:#30221b;
+}
+.workspace .org .chief button.orgCard {border-color:#cc6d36;background:#fff7ec}
+.org .chief .orgLabel {color:#953c0b}
+.org .orgCard .orgPortrait {
+  position:absolute;
+  inset:8px auto 8px 8px;
+  height:auto;
+  width:88px;
+  background:url("../headquarters.png") 47% 45%/390% auto no-repeat;
+  border-radius:10px;
+}
+.org .orgCard .orgPortrait i {width:130px;height:260px;margin:1px 0 0 -21px;filter:drop-shadow(1px 2px 2px #341e202e)}
+.org .orgCard .orgWho {margin:6px 0}
+.org .orgCard .orgLabel {letter-spacing:.65px}
+.org .orgCard .orgState {color:#635441}
+.org .orgCard .orgState i[data-status="Available"] {background:#738142}
+.workspace .org .orgNode:is(.changed,.target) button.orgCard,.workspace .org .orgNode button.orgCard:hover {box-shadow:0 0 0 2px #c8460d,0 6px 15px #aa4c151a}
+.org .rosterTools {scroll-margin-top:80px}
+.org .departmentList {overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;gap:6px;padding-block:7px}
+.org .departmentList button {flex:none;white-space:nowrap}
+.org .filterScope {padding-block:5px}
+@media(max-width:650px){
+  .org .orgBar:first-child {padding:10px;gap:8px}
+  .org .orgBar:first-child>div:nth-child(2){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .org .orgBar:first-child>div:nth-child(2) button{grid-column:span 2;padding:5px;font-size:12px;gap:3px}
+  .org .orgBar:first-child>div:nth-child(2) .hot{order:-2;grid-column:span 3;font-size:13px}
+  .org .orgBar:first-child>div:nth-child(2) button[aria-expanded]:nth-child(2){order:-1;grid-column:span 3;font-size:13px}
+  .org .rosterTools>div .filterTeam{flex-basis:auto}
+  .org .filterScope>div{flex:1;min-width:140px}
+  .org .rosterTools>div .filterTeam svg{display:none}
+  .workspace .org .rosterTools button{padding-inline:6px;font-size:13px;gap:3px}
+}
+
+.heartbeatPolicy {
+  border: 1px solid #d6dfc9;
+  background: #f2f5eb;
+  color: #344628;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.heartbeatPolicy p { margin: 6px 0 }
+.heartbeatPolicy small { display: block; margin-top: 6px }
+
+.departure .reportTransfer {
+  min-width: 0;
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+}
+.reportTransfer legend, .reportTransfer label {
+  padding: 0;
+  color: #38281e;
+  font-weight: 650;
+}
+.reportTransfer p { margin: 4px 0 12px }
+.reportTransfer select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 6px 0;
+  padding: 8px;
+  border: 1px solid #cdbba7;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #31251c;
+  font: inherit;
+}
+.reportTransfer small { color: #665044; font-size: 13px }
+
+.personaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  margin: 4px 0 10px;
+  border-radius: 999px;
+  border: 1px solid #e4ccb6;
+  background: #fbf2e6;
+  color: #7c3513;
+  font-size: 12px;
+  font-weight: 600;
+}
+.personaTools {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  border: 1px solid #e6d7c5;
+  border-radius: 10px;
+  background: #faf5ed;
+}
+.personaRow {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.personaRow select,
+.personaRow input {
+  flex: 1;
+  min-width: 0;
+}
+.personaRow button {
+  flex: none;
+  white-space: nowrap;
+}
+
+
+.departure .departureKnowledge {
+  margin: 16px 0;
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid #dcc7af;
+  background: #fffbf6;
+  border-radius: 12px;
+}
+.departureKnowledge legend { font-weight: 700; padding: 0 6px; }
+.departureKnowledge dl {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 6px 12px;
+  margin: 0;
+}
+.departureKnowledge dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+.departure .departureKnowledge label { display:grid; gap:6px; margin-top:10px; font-weight:600; }
+.departure .departureKnowledge .briefOptIn { grid-template-columns:auto 1fr; align-items:center; }
+.departure .briefOptIn input { width:17px; height:17px; margin:0; accent-color:#97380f; }
+.departureKnowledge :is(textarea,select) {
+  width:100%; min-width:0; max-width:100%; padding:10px; color:inherit; background:white;
+  border:1px solid #cdbba7; border-radius:9px; font:inherit; font-weight:400;
+}
+.departure .briefPreview { padding:12px; border-radius:10px; background:#eef3e4; color:#344125; flex-direction:column; }
+.departure .briefPreview span { white-space:pre-wrap; }

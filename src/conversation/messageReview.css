@@ -1,0 +1,119 @@
+.salesDetail dialog.messageReview {
+  box-sizing: border-box;
+  margin: auto;
+  color: #34291f;
+  background: #fffaf3;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  width: min(650px, 94vw);
+  max-height: 91dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.messageReview::backdrop {
+  background: #271c1399;
+  backdrop-filter: blur(4px);
+}
+.messageReview header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  position: static;
+  height: auto;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+.messageReview header h2 {
+  margin: 0.2rem 0;
+  letter-spacing: -0.04em;
+}
+.messageReview .mailMode,
+.messageReview .mailSlot {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #25523f;
+  background: #ebf2e9;
+  padding: 0.85rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.messageReview .mailSlot {
+  color: #774216;
+  background: #f9ebd8;
+}
+.messageReview svg {
+  flex: none;
+}
+.salesDetail .messageReview h3 {
+  margin: 1rem 0 0.45rem;
+  font-size: 1.15rem;
+}
+.messageReview dl > div {
+  display: grid;
+  grid-template-columns: minmax(78px, 24%) minmax(0, 1fr);
+  gap: 0.65rem;
+  border-top: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+.messageReview dt {
+  color: #745c4f;
+}
+.messageReview dd {
+  margin: 0;
+}
+.salesDetail .messageReview form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  background: #f6eee3;
+  padding: 1rem;
+}
+.messageReview form label {
+  display: grid;
+  gap: 0.35rem;
+}
+.messageReview form :is(input, textarea) {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.messageReview .mailLetter {
+  border: 1px solid var(--line);
+  margin: 1rem 0;
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+}
+.messageReview .letter {
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.messageReview [role="alert"],
+.messageReview li {
+  color: #933810;
+}
+.messageReview button {
+  white-space: normal;
+}
+
+.messageReview .mailLetter h3 {
+  white-space: pre-wrap;
+}
+.messageReview .mailScope {
+  background: #f9eddb;
+  border-inline-start: 3px solid #be460c;
+  border-radius: 4px 12px 12px 4px;
+  padding: 14px 16px;
+  margin-block: 16px;
+  line-height: 1.45;
+}
+.messageReview .mailScope p {
+  margin: 4px 0;
+}

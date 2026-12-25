@@ -1,0 +1,281 @@
+.shell aside .office:has(+ .findTrigger) {
+  margin-bottom: 12px;
+}
+.findTrigger {
+  border: 1px solid #e1d8ce;
+  background: #fffaf3;
+  color: #554c42;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  margin: 0 0 20px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.findTrigger kbd {
+  margin-left: auto;
+  color: #66584a;
+  font: 12px system-ui;
+}
+.findTrigger:hover,
+.findHead button:hover,
+.findKinds button:hover {
+  background: #efe4d8;
+}
+dialog.finder {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: auto;
+  width: min(660px, calc(100vw - 24px));
+  max-width: none;
+  max-height: 90dvh;
+  overflow: hidden;
+  background: #fffbf6;
+  color: #28231f;
+  border: 1px solid #ddcbb9;
+  border-radius: 20px;
+  box-shadow: 0 28px 75px #25150640;
+}
+.finder::backdrop {
+  background: #26180f64;
+  backdrop-filter: blur(4px);
+}
+.finder section {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 89dvh;
+  padding: 0;
+}
+.findHead,
+.findKinds,
+.findInput,
+.findFoot,
+.findStatus,
+.finder [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.findHead {
+  justify-content: space-between;
+  padding: 8px 12px 0 22px;
+  font-size: 13px;
+  color: #645649;
+}
+.findHead strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.findHead button,
+.findKinds button,
+.findStatus button {
+  border: 0;
+  background: transparent;
+  padding: 9px;
+  border-radius: 9px;
+  color: inherit;
+  flex: none;
+}
+.findInput {
+  padding: 8px 20px;
+  color: #bd490c;
+}
+.findInput input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font: inherit;
+  font-size: 18px;
+  padding: 10px 0;
+  color: #29231e;
+}
+.findInput input:focus-visible {
+  outline: none;
+}
+.findInput:focus-within {
+  box-shadow: inset 0 -2px #d95713;
+}
+.findKinds {
+  padding: 10px 16px 4px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.findKinds button {
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+}
+.findKinds [aria-pressed="true"] {
+  background: #ffe2cc;
+  color: #943401;
+}
+.findStatus {
+  padding: 6px 22px 10px;
+  color: #716255;
+  font-size: 13px;
+}
+.findStatus button {
+  text-decoration: underline;
+}
+#findList {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  height: min(360px, 48dvh);
+  padding: 0 10px 10px;
+}
+.finder [role="option"] {
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  gap: 12px;
+}
+.finder [role="option"]:hover {
+  background: #f6ede1;
+}
+.finder [role="option"][aria-selected="true"] {
+  background: #f8e9da;
+  box-shadow: inset 3px 0 #ce4b0f;
+}
+.findIcon {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  color: #615241;
+}
+.findIcon[data-kind="Questions"] {
+  background: #ffe2cb;
+  color: #a83b06;
+}
+.findIcon[data-kind="People"] {
+  background: #dcebd9;
+  color: #325837;
+}
+.finder [role="option"] > div {
+  min-width: 0;
+}
+.finder [role="option"] strong,
+.finder [role="option"] small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.finder [role="option"] strong {
+  font-size: 15px;
+}
+.finder [role="option"] small {
+  font-size: 13px;
+  margin-top: 4px;
+  color: #695b50;
+}
+.findLabel {
+  margin-left: auto;
+  font-size: 12px;
+  color: #675748;
+}
+.findFoot {
+  padding: 13px 22px;
+  border-top: 1px solid #eadccd;
+  font-size: 12px;
+  color: #675748;
+  gap: 16px;
+}
+.findFoot span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.findFoot b {
+  margin-left: auto;
+  color: #446044;
+}
+@media (max-width: 1020px) {
+  .shell aside:has(.findTrigger) {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 9px;
+  }
+  .shell aside .office:has(+ .findTrigger) {
+    margin: 0;
+    max-width: 36vw;
+    overflow: hidden;
+  }
+  .shell aside .office strong {
+    display: block;
+    max-width: 26vw;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .findTrigger {
+    margin: 0;
+    padding: 10px;
+    min-width: 42px;
+    justify-content: center;
+  }
+  .findTrigger kbd,
+  .findTrigger span {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  .findInput input {
+    font-size: 16px;
+  }
+  .findInput {
+    padding: 6px 12px;
+  }
+  .findKinds {
+    padding: 8px;
+    gap: 2px;
+  }
+  .findKinds button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .findHead,
+  .findStatus,
+  .findFoot {
+    padding-inline: 14px;
+  }
+  .findFoot {
+    gap: 10px;
+  }
+  .findLabel {
+    font-size: 11px;
+  }
+  .finder [role="option"] {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+.finder [role="option"] strong {
+  display: -webkit-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (pointer: coarse) {
+  .findKinds button,
+  .findHead button {
+    min-height: 44px;
+  }
+  .findFoot span {
+    display: none;
+  }
+}
+.findTrigger kbd::after {
+  content: attr(data-keys);
+}

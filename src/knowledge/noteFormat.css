@@ -1,0 +1,107 @@
+.knowledge .noteFormat {
+  margin: 14px 0 20px;
+}
+.noteFormat [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 1px solid #ddcbbb;
+  background: #faf4eb;
+  border-radius: 10px 10px 0 0;
+  padding: 4px;
+}
+.knowledge .noteFormat button {
+  min-width: 36px;
+  min-height: 36px;
+  background: transparent;
+  justify-content: center;
+  color: #432d1e;
+  padding: 7px;
+}
+.knowledge .noteFormat button:last-child {
+  margin-left: auto;
+}
+.knowledge .noteFormat button:hover {
+  background: #fbe5ce;
+  color: #873306;
+}
+.knowledge .noteFormat textarea[hidden] {
+  display: none;
+}
+.knowledge .kReader .noteFormat textarea,
+.knowledge .kReader .noteFormat .noteBody {
+  margin: 0 0 6px;
+  min-height: 180px;
+  border: 1px solid #ddcbbb;
+  border-top: 0;
+  background: white;
+  border-radius: 0 0 10px 10px;
+  padding: 12px;
+  line-height: 1.5;
+  font-size: 16px;
+}
+.noteFormat small {
+  color: #68503c;
+}
+.noteBody,
+.noteRaw {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.noteBody table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 15px;
+  margin: 10px 0;
+}
+.noteBody :is(td, th) {
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #ddcebe;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.noteBody th {
+  background: #eceadc;
+}
+.noteBody code {
+  font-size: 0.88em;
+  background: #f7ebde;
+  padding: 2px 4px;
+}
+.noteBody h3 {
+  margin: 8px 0;
+}
+.knowledge .noteBody ul {
+  padding-left: 20px;
+  list-style: disc;
+  display: block;
+}
+.knowledge .noteBody li {
+  display: list-item;
+  padding: 0;
+}
+.knowledge .kReader .noteSource {
+  background: transparent;
+  color: #943604;
+  padding: 4px 0;
+}
+@media (pointer: coarse) {
+  .knowledge .noteFormat button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+.noteFormat [role="group"],
+.noteFormat textarea {
+  scroll-margin-block: 90px;
+}
+.noteFormat button:focus-visible {
+  outline: 2px solid #a23c09;
+  outline-offset: -2px;
+}
+.knowledge .noteFormat {
+  overflow-anchor: none;
+  scroll-margin-top: 90px;
+}

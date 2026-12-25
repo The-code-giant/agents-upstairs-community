@@ -1,0 +1,168 @@
+/* Use the Extensions shelf for the workspace palette, art, type and controls. */
+.toolsLayout.shelfGrid {
+  display: grid;
+  grid-template-columns: clamp(300px, 31cqw, 520px) minmax(0, 1fr);
+}
+.toolsLayout .shelfItem {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.toolsPageNav .kicker,
+.toolsPageExtensions {
+  margin-top: 1.25rem;
+}
+.toolsPageMain .toolTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block: 1rem;
+}
+.toolsPageMain .toolTitle h2 {
+  margin: 0;
+}
+.toolsPageMain .toolTitle > svg {
+  width: 32px;
+  height: 32px;
+}
+.toolsPageStatus {
+  color: var(--muted);
+}
+.toolsPage .companyTools {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toolsPage .googleGrant {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.toolsPage .googleGrant h4 {
+  margin: 0;
+}
+.toolsPage .googleSetup.shelfNote {
+  display: block;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #faf1e5;
+  border: 1px solid #e2cdb5;
+  color: #3a291d;
+  margin-bottom: 1rem;
+}
+.toolsPage .googleSetup > strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.toolsPage .googleSetup p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.toolsPage .googleSetupSteps {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4f3b2c;
+}
+.toolsPage .googleSetupSteps li + li {
+  margin-top: 5px;
+}
+.toolsPage .googleSetup code {
+  display: inline;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  background: #f1e4d4;
+  padding: 1px 5px;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.toolsPage .googleSetup a {
+  text-decoration: underline;
+}
+.toolsPage .companyTools .btn,
+.toolsPage .serviceConnection .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.toolsPage .companyTools .btn:not(.primary),
+.toolsPage .serviceConnection .btn:not(.primary) {
+  border: 1px solid #d6c5b3;
+  background: #fffdf9;
+  color: #3a291d;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 560;
+}
+.toolsPage .companyTools .btn:not(.primary):hover:not(:disabled),
+.toolsPage .serviceConnection .btn:not(.primary):hover:not(:disabled) {
+  background: #f9ede0;
+  border-color: #c5ad96;
+}
+.toolsPage .companyTools .btn:disabled {
+  cursor: not-allowed;
+}
+.toolsPage .companyTools input[type="checkbox"] {
+  width: auto;
+  flex-shrink: 0;
+}
+.toolsPageSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@container knowledge (max-width:760px) {
+  .toolsLayout.shelfGrid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  .toolsLayout .shelfItem {
+    padding-block: 8px;
+  }
+  .toolsPageMain :is(input, button, select, a) {
+    scroll-margin-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+  .toolsLayout .shelfArt {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .toolsPageNav {
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+  .toolsBack {
+    display: none;
+  }
+}
+.serviceConnection label {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 1rem;
+}
+.serviceConnection .btn {
+  margin: 0 0.5rem 0.5rem 0;
+}
+.serviceConnection a {
+  text-decoration: underline;
+}
+.toolsLayout .toolsPageNav {
+  max-height: calc(100dvh - 105px);
+  overflow-y: auto;
+}
+@container knowledge (max-width:760px) {
+  .toolsLayout .toolsPageNav {
+    max-height: 52dvh;
+  }
+}
+@container knowledge (min-width:761px) {
+  .toolsLayout .toolsBack {
+    display: none;
+  }
+}
+
+.toolsPageMain .serviceConnection { overflow-wrap: anywhere; }

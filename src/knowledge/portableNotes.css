@@ -1,0 +1,55 @@
+.portableNotes {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.portableNotes .noteInputs,
+.portableNotes .noteCompare,
+.portableNotes .noteQueue {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  margin: 16px 0;
+}
+.portableNotes .noteInputs label,
+.portableNotes .noteCompare > div {
+  display: block;
+  min-width: 0;
+  border: 1px solid #decdbb;
+  background: #fffdf9;
+  padding: 16px;
+  border-radius: 14px;
+}
+.portableNotes .noteCompare > div + div {
+  background: #f9eeda;
+}
+.portableNotes .noteBody {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  max-height: 22rem;
+  overflow: auto;
+}
+.portableNotes input,
+.portableNotes textarea,
+.portableNotes small {
+  display: block;
+  max-width: 100%;
+  margin-block: 8px;
+}
+.portableNotes textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #bea98f;
+  font: inherit;
+}
+.portableNotes button {
+  margin: 6px 6px 6px 0;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+  overflow-wrap: anywhere;
+}
+.portableNotes [role="alert"] {
+  color: #952f0a;
+}

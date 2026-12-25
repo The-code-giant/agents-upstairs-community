@@ -1,0 +1,209 @@
+.workspace .workGrid #goalProject {
+  position: relative;
+}
+.reviewDivider {
+  display: none;
+}
+@container workspace (min-width:860px) {
+  #goalProject > .workMain {
+    width: var(--task-width, 55%);
+  }
+  #goalProject > .workEvidence {
+    margin-left: var(--task-width, 55%);
+  }
+  .reviewDivider {
+    display: flex;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--task-width, 55%);
+    transform: translateX(-50%);
+    width: 14px;
+    cursor: col-resize;
+    touch-action: none;
+    justify-content: center;
+    z-index: 1;
+  }
+  .reviewDivider svg {
+    position: sticky;
+    top: 45vh;
+    margin-top: 150px;
+    padding: 6px 0;
+    box-sizing: content-box;
+    border: 1px solid #dbc7b5;
+    border-radius: 8px;
+    background: #fffaf2;
+    color: #846852;
+  }
+  .reviewDivider:is(:hover, :focus-visible) svg {
+    color: #b63605;
+    border-color: currentColor;
+  }
+}
+.reviewOwner,
+.reviewAuthor,
+.scopeLabel,
+.reviewSource summary {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.reviewOwner {
+  font-size: 14px;
+  margin: 9px 0;
+}
+.reviewOwner .orgPortrait {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.reviewOwner .orgPortrait i {
+  transform: scale(0.58);
+  transform-origin: top left;
+  margin-left: -6px;
+}
+.reviewOwner details[open] {
+  flex-basis: 100%;
+}
+.reviewAuthor {
+  padding: 12px 0;
+  border-bottom: 1px solid #e0cdbd;
+  margin-bottom: 14px;
+}
+.reviewAuthor .orgPortrait {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+}
+.reviewAuthor .orgPortrait i {
+  transform: scale(1.17);
+  transform-origin: top left;
+}
+.reviewAuthor > div {
+  flex: 1 1 130px;
+}
+.reviewAuthor > span {
+  border-radius: 20px;
+  font-size: 12px;
+  background: #ffebce;
+  padding: 5px 10px;
+}
+.reviewAuthor > span[data-valid="true"] {
+  background: #e7ecd7;
+  color: #36502c;
+}
+.workEvidence article .reviewAuthor small,
+.scopeLabel small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.workEvidence article h4 {
+  margin: 0;
+}
+.workspace .workEvidence article .workOutput {
+  padding: 0;
+  background: none;
+  line-height: 1.55;
+  font-size: 16px;
+  color: #2e241a;
+  margin: 8px 0 15px;
+}
+.reviewFinding {
+  padding: 13px 16px;
+  background: #f8efe3;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.workspace .reviewFinding p {
+  white-space: pre-wrap;
+  margin: 5px 0 0;
+}
+.reviewSource {
+  font-size: 13px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+.workspace .workEvidence .reviewShortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-block: 1px solid #e5d7c9;
+  padding: 15px 0;
+  margin: 14px 0 20px;
+}
+.scopeLabel {
+  grid-column: 1/-1;
+  font-size: 14px;
+  flex-wrap: nowrap;
+}
+.workspace .workEvidence .reviewShortcuts button {
+  margin: 0;
+  min-height: 42px;
+  justify-content: center;
+  font-size: 14px;
+}
+.workspace .workEvidence .reviewShortcuts button:not(.btn) {
+  background: transparent;
+  border: 1px solid #c44819;
+  color: #a2340e;
+}
+.reviewBrief p,
+.reviewOwner details p {
+  white-space: pre-wrap;
+}
+
+.workspace .workEvidence .reviewShortcuts button.btn {
+  background: #bd400e;
+  border: 1px solid #ae3808;
+  color: #fff;
+  font-weight: 600;
+}
+.workspace .workEvidence .reviewShortcuts button.btn:hover { background: #9e3207; }
+.workspace .workEvidence .reviewShortcuts button[aria-pressed=true] {
+  outline: 2px solid #62210b;
+  outline-offset: 2px;
+}
+.workspace .workRow em, .workspace .reviewAuthor > span[data-valid] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+.workRow em svg, .reviewAuthor > span svg { flex-shrink: 0; }
+.workspace .workRow em[data-state=Reviewed] { color: #314727; }
+.workspace .workRow em:is([data-state=Paused],[data-state=Canceled]) { background: #ece6df; color: #493e32; }
+.workspace .workRow em:is([data-state^=Check],[data-state="Needs input"]) { background: #ffe1d6; color: #902905; }
+.workspace .workIndex .workRow { padding-block: 7px; }
+.workspace .workIndex .workRow > span:first-child b { font-weight: 550; }
+@media (min-width: 1200px) {
+  .workspace .workEvidence .reviewAuthor .orgPortrait { width: 80px; height: 80px; }
+  .workspace .workEvidence .reviewAuthor .orgPortrait i { transform: scale(1.72); margin: -7px 0 0 -35px; }
+  .workspace .reviewAuthor > div strong { font-size: 21px; }
+  .workspace .workEvidence article .reviewAuthor small { font-size: 14px; }
+}
+
+.workspace .workEvidence .reviewSource summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  color: #342821;
+  cursor: pointer;
+}
+.reviewSource summary::-webkit-details-marker { display: none; }
+.reviewSource summary span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  text-decoration: underline;
+  text-decoration-color: #baa898;
+  text-underline-offset: 3px;
+}
+.reviewSource summary svg { flex: none; }
+.reviewSource summary > svg { margin-left: auto; }
+.reviewSource[open] summary > svg { transform: rotate(180deg); }

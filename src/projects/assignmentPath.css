@@ -1,0 +1,92 @@
+.assignmentPath {
+  margin: 12px 0;
+  background: #fffaf3;
+  border: 1px solid #e7d7c5;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.assignmentPath > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  cursor: pointer;
+  padding: 12px;
+  color: #592f1b;
+  font-size: 14px;
+  font-weight: 650;
+}
+.assignmentPath > summary span {
+  color: #38634c;
+  font-weight: 500;
+}
+.assignmentPath > summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.assignmentPath[open] > summary::after {
+  content: "−";
+}
+.assignmentPath .pathBody {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border-top: 1px solid #e7d7c5;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.assignmentPath .pathBody > div {
+  border-left: 3px solid #d6baa1;
+  padding-left: 12px;
+  min-width: 0;
+}
+.assignmentPath .pathBody > div:last-of-type {
+  border-color: #548767;
+}
+.assignmentPath .pathBody small {
+  display: block;
+  color: #705744;
+  margin-bottom: 2px;
+}
+.assignmentPath .pathBody p {
+  margin: 2px 0;
+  color: #594e43;
+  font-size: 14px;
+}
+.assignmentPath .pathBody {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+}
+.assignmentPath .pathBody > p {
+  grid-column: 1/-1;
+}
+
+.taskHandoff {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+  gap: 14px;
+  margin: 16px 0 10px;
+  padding: 14px 0;
+  border-block: 1px solid #e7d7c5;
+  overflow-wrap: anywhere;
+}
+.taskHandoff dt {
+  color: #765e4b;
+  font-size: 13px;
+}
+.taskHandoff dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.taskHandoff div:last-child dd {
+  color: #255841;
+}
+@media (max-width: 550px) {
+  .taskHandoff {
+    grid-template-columns: 1fr 1fr;
+  }
+  .taskHandoff div:nth-child(n+3) {
+    grid-column: 1/-1;
+  }
+}

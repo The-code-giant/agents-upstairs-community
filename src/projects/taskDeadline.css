@@ -1,0 +1,75 @@
+.taskDeadline {
+  border-block: 1px solid #e4d3c2;
+  padding: 9px 0;
+  margin: 14px 0;
+}
+.taskDeadline > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.workspace .taskDeadline button {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.taskDeadline > div button {
+  margin-left: auto !important;
+}
+.taskDeadline time,
+.workRow time {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.taskDeadline[data-late="true"] time,
+.workRow time[data-late="true"],
+.workspace .projectPicker button small.deadlineAlert {
+  color: #982d09;
+  font-weight: 650;
+}
+.taskDeadline form {
+  padding: 10px 0;
+  font-size: 14px;
+  min-width: 0;
+}
+.taskDeadline form label {
+  min-width: 0;
+}
+.workspace .taskDeadline input {
+  min-width: 0;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+.workRow time {
+  font-size: 12px;
+  color: #5a493a;
+}
+.taskDeadline .dueHistory {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.dueHistory div {
+  display: grid;
+  gap: 3px;
+  padding: 7px 0;
+  border-top: 1px solid #e4d3c2;
+}
+
+.workspace .taskGuidance {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 14px;
+  border: 1px solid #d9d6bc;
+  background: #f5f6e9;
+  color: #32432c;
+  overflow-wrap: anywhere;
+}
+.workspace .taskGuidance small { font-size: 14px; color: #525a45; line-height: 1.5 }
+.workspace .taskGuidance p { color: #28251e; margin: 4px 0; white-space: pre-wrap; line-height: 1.55 }
+.workspace .taskGuidance strong:last-child { color: #953b13; font-size: 14px }

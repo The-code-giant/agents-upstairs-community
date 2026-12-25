@@ -1,0 +1,411 @@
+.hiringDecision .hireGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.hiringDecision h2 {
+  margin: 18px 0 24px;
+  font-size: clamp(30px, 3vw, 48px);
+  letter-spacing: -0.05em;
+  outline: none;
+}
+.hiringDecision h3 {
+  font-size: clamp(20px, 1.8vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+  margin: 0 0 16px;
+}
+.hiringDecision h4 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 22px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid #e6d6c2;
+}
+.hiringDecision .hireBio {
+  min-width: 0;
+}
+.hiringDecision .hireBio .orgPortrait {
+  width: 100%;
+  height: clamp(240px, 25vw, 425px);
+  border-radius: 19px;
+  margin-bottom: 18px;
+  background: url("../headquarters.png") 49% 42% / 240% auto no-repeat;
+  display: flex;
+  justify-content: center;
+}
+.hiringDecision .hireBio .orgPortrait i {
+  height: 238%;
+  width: auto;
+  aspect-ratio: 1/2;
+  margin: 0;
+  flex: none;
+  filter: drop-shadow(3px 7px 8px #4c210736);
+}
+.hiringDecision .hireBio h3 {
+  font-size: clamp(28px, 2.2vw, 38px);
+  margin-bottom: 6px;
+}
+.hiringDecision .hireBio > strong {
+  color: #725345;
+}
+.hiringDecision .hireBio > p:first-of-type {
+  padding: 16px;
+  background: #ffeddb;
+  border-radius: 12px;
+  font-size: 17px;
+  color: #543421;
+}
+.hiringDecision .hireGrid p {
+  line-height: 1.5;
+  margin: 10px 0;
+}
+.hiringDecision .hireGrid dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 12px;
+  font-size: 15px;
+}
+.hiringDecision dt {
+  color: #765342;
+}
+.hiringDecision dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+.hiringDecision .hireConsent {
+  grid-column: 3;
+  grid-row: 1;
+  background: #fff4e6;
+}
+.hiringDecision .hireChanges {
+  grid-column: 1/3;
+}
+.hiringDecision .hireChanges:only-of-type {
+  grid-row: 1;
+}
+.hiringDecision .hireChanges > div {
+  padding: 13px 0;
+  border-top: 1px solid #eadcc9;
+}
+.hiringDecision .hireConsent > div {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 6px 10px;
+  margin: 18px 0;
+}
+.hiringDecision .hireConsent > div p {
+  grid-column: 2;
+  margin: 0;
+  color: #684d3a;
+  font-size: 15px;
+}
+.hiringDecision svg {
+  height: 19px;
+  width: 19px;
+  flex: none;
+}
+.hiringDecision .hireConsent button {
+  width: 100%;
+  margin: 0 0 8px;
+  min-height: 48px;
+}
+.hiringDecision button,
+.hiringDecision li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.hiringDecision ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+}
+.hiringDecision li {
+  justify-content: flex-start;
+}
+.hiringDecision li svg {
+  background: #768044;
+  color: white;
+  border-radius: 5px;
+  padding: 2px;
+  box-sizing: border-box;
+}
+.hiringDecision .reviewPick {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+.hiringDecision .hireConsent [role="alert"] {
+  padding: 12px;
+  color: #972b0d;
+  background: #ffe6d6;
+  border-radius: 8px;
+}
+.hireSaved {
+  background: #fff1de;
+  border: 1px solid #ebd2b6;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+@media (max-width: 1050px) {
+  .hiringDecision .hireGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hiringDecision .hireConsent,
+  .hiringDecision .hireChanges {
+    grid-column: 1/-1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 660px) {
+  .hiringDecision .hireGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hiringDecision .hireGrid dl {
+    font-size: 14px;
+  }
+}
+
+.hiringDecision ~ section.panel {
+  display: none;
+}
+.hiringDecision .hireGrid ul {
+  border: 0;
+  padding: 0;
+}
+
+.workspace .seat [aria-invalid="true"] {
+  border-color: #be451a;
+  box-shadow: 0 0 0 1px #be451a;
+}
+.workspace #teamProposalIssue {
+  color: #992e0a;
+}
+
+/* The approval stays separate from the editable proposal. */
+.teamPage .inner:has(.withProposal) {
+  padding: 0;
+}
+.teamPage .workspace.withProposal {
+  margin: 0;
+  gap: 0;
+}
+.hiringDecision .reviewCanvas {
+  display: none;
+}
+.hiringDecision .decisionPanel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hiringDecision .decisionPanel h2 {
+  scroll-margin-top: 110px;
+}
+.withProposal .decisionPanel {
+  padding: 20px clamp(14px, 1.6vw, 28px);
+}
+.teamPage .teamHire .supervisorHint,
+.comparisonStatus {
+  margin: 0 24px;
+  overflow-wrap: anywhere;
+  color: #604c39;
+}
+.teamPage .teamHire .unitBoard button.unitPerson[aria-pressed="true"],
+.teamPage .unitBoard button.pendingHire[aria-pressed="true"] {
+  border-color: #be4308;
+  box-shadow: 0 0 0 2px #be4308;
+  background: #fff0db;
+}
+.teamPage .unitBoard button.pendingHire em {
+  color: #853807;
+  background: #ffe6c9;
+}
+.proposalBadge {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 14px 0;
+}
+.proposalBadge > div {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.proposalBadge strong {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+.proposalBadge > div span {
+  font-size: 14px;
+  color: #705240;
+}
+.proposalBadge .orgPortrait {
+  width: 74px;
+  height: 78px;
+  border-radius: 12px;
+  flex: none;
+  background: url("../headquarters.png") 48% 48% / auto 240%;
+}
+.proposalBadge .orgPortrait i {
+  width: 110px;
+  height: 220px;
+  margin: 0 0 0 -18px;
+}
+@media (min-width: 1100px) {
+  .teamPage .workspace.withProposal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(375px, 29vw, 500px);
+    align-items: start;
+  }
+  .withProposal .reviewCanvas {
+    display: block;
+    position: sticky;
+    top: 76px;
+    min-width: 0;
+    padding: 0;
+    height: calc(100dvh - 76px);
+    overflow: auto;
+    border-right: 1px solid #e6d6c2;
+    background:
+      radial-gradient(circle, #d7bda877 0.8px, transparent 1px) 0 0/16px 16px,
+      #fffaf3;
+  }
+  .compareBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 18px 24px 8px;
+    gap: 10px;
+  }
+  .withProposal .compareBar h2 {
+    margin: 0;
+    font-size: 26px;
+  }
+  .teamPage .workspace .compareBar button {
+    margin: 0 2px;
+    min-height: 40px;
+  }
+  .teamPage .workspace .compareBar button[aria-pressed="true"] {
+    background: #b93e09;
+    color: white;
+  }
+  .withProposal .decisionPanel {
+    background: #fffaf4;
+  }
+  .withProposal .decisionPanel > button {
+    float: right;
+    margin: 0 0 8px 6px;
+    font-size: 14px;
+    padding: 8px;
+  }
+  .withProposal .decisionPanel > h2 {
+    margin: 4px 0 22px;
+    font-size: 26px;
+  }
+  .withProposal .hireGrid {
+    clear: both;
+    display: block;
+  }
+  .withProposal .hireGrid > section {
+    background: none;
+    margin: 16px 0 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-radius: 0;
+    border-top: 1px solid #e6d6c2;
+  }
+  .withProposal .hireBio .orgPortrait {
+    float: left;
+    width: 95px;
+    height: 100px;
+    margin: 0 14px 12px 0;
+    border-radius: 12px;
+    background-size: auto 240%;
+  }
+  .withProposal .hireBio h3 {
+    padding-top: 14px;
+    font-size: 23px;
+  }
+  .withProposal .hireBio p:first-of-type {
+    clear: both;
+    font-size: 15px;
+    background: none;
+    padding: 8px 0 0;
+  }
+  .withProposal .hireGrid h3 {
+    font-size: 20px;
+  }
+  .withProposal .hireGrid h4 {
+    margin: 12px 0 4px;
+    padding: 0;
+    border: none;
+    font-size: 15px;
+  }
+  .withProposal .hireGrid p {
+    margin: 6px 0;
+    font-size: 14px;
+  }
+  .withProposal .hireGrid dl,
+  .withProposal .hireGrid ul {
+    gap: 8px;
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  .withProposal .hireConsent > div {
+    margin: 12px 0;
+    gap: 2px 8px;
+  }
+  .withProposal .hireConsent > div p {
+    margin: 0;
+  }
+}
+.withProposal .hireConsent h3 {
+  scroll-margin-top: 100px;
+}
+.withProposal .hireBio .jumpConsent {
+  display: flex;
+  clear: both;
+  background: transparent;
+  margin: 0;
+  padding: 10px 0;
+  color: #9b3509;
+  font-size: 14px;
+}
+.teamPage .workspace .compareMobile {
+  display: none;
+}
+@media (max-width: 1099px) {
+  .teamPage .workspace .compareMobile {
+    display: flex;
+    justify-self: start;
+    margin: 14px 14px 0;
+  }
+  .withProposal .reviewCanvas.expanded {
+    display: block;
+    position: static;
+    height: auto;
+    min-width: 0;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid #d1baa3;
+  }
+  .withProposal .compareBar {
+    padding: 0 16px;
+  }
+  .withProposal .compareBar h2 {
+    font-size: 22px;
+    margin: 8px 0;
+  }
+  .withProposal .comparisonStatus {
+    margin: 8px 16px;
+  }
+  .withProposal .compareBar button[aria-pressed="true"] {
+    background: #b93e09;
+    color: white;
+  }
+}

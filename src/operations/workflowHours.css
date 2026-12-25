@@ -1,0 +1,43 @@
+.workflowHours {
+  border-block: 1px solid #dfd3c6;
+  padding: 1rem 0;
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.workflowHours summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.workflowHours[open] summary {
+  margin-bottom: 1rem;
+}
+.workflowHours form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  align-items: end;
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+.workflowHours label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.workflowHours label input:not([type="checkbox"]) {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+}
+.workflowHours form .hoursToggle {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.workflowHours .hoursToggle input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: #bf4200;
+}
+.workflowHours button {
+  min-height: 44px;
+}

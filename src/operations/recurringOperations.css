@@ -1,0 +1,909 @@
+.autoDesk .recOpsPanel {
+  container: recops / inline-size;
+  background: #fffdf9;
+  border: 1px solid #e7d9c9;
+  border-radius: 16px;
+  padding: clamp(16px, 1.8vw, 24px);
+  margin: 0 0 16px;
+  color: #2e2219;
+  box-shadow: 0 1px 4px #5336170a;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.autoDesk .recOpsPanel.recOpsIntegrated {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rim);
+  border-radius: 0;
+  padding: 0 0 22px;
+  margin: 0 0 24px;
+  box-shadow: none;
+}
+
+.autoDesk .recOpsPanel * {
+  box-sizing: border-box;
+}
+
+.autoDesk .recOpsPanel :focus-visible {
+  outline: 3px solid #853310;
+  outline-offset: 2px;
+}
+
+.autoDesk .recOpsHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.autoDesk .recOpsTitleBlock {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.autoDesk .recOpsPanel h2 {
+  margin: 0;
+  font-size: clamp(19px, 1.5cqw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f2e8db;
+  color: #4f3d2f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.autoDesk .recOpsSubtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5e4c3d;
+  max-width: 78ch;
+  white-space: normal;
+}
+
+.autoDesk .recOpsPanel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.autoDesk .recOpsPanel button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+.autoDesk .recOpsPanel .recOpsNewBtn,
+.autoDesk .recOpsPanel .recOpsPrimary {
+  background: #b53d09;
+  color: #ffffff;
+  border: 1px solid #9e3406;
+}
+
+.autoDesk .recOpsPanel .recOpsNewBtn:hover:not(:disabled),
+.autoDesk .recOpsPanel .recOpsPrimary:hover:not(:disabled) {
+  background: #963206;
+  color: #ffffff;
+}
+
+.autoDesk .recOpsPanel .recOpsSecondary {
+  background: #faf1e6;
+  color: #2e2219;
+  border: 1px solid #dac8b4;
+}
+
+.autoDesk .recOpsPanel .recOpsSecondary:hover:not(:disabled) {
+  background: #f3e2cf;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsPanel .recOpsDanger {
+  background: #fffdf9;
+  color: #8f2418;
+  border: 1px solid #e2c5be;
+}
+
+.autoDesk .recOpsPanel .recOpsDanger:hover:not(:disabled) {
+  background: #fdeae6;
+  border-color: #cf9c90;
+  color: #791d13;
+}
+
+.autoDesk .recOpsPanel .recOpsSmallBtn {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  background: #faf1e6;
+  color: #2e2219;
+  border: 1px solid #dac8b4;
+}
+
+.autoDesk .recOpsPanel .recOpsSmallBtn:hover:not(:disabled) {
+  background: #f3e2cf;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftSendBtn {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  background: #b53d09;
+  color: #ffffff;
+  border: 1px solid #9e3406;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftSendBtn:hover:not(:disabled) {
+  background: #963206;
+  color: #ffffff;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftToolsBtn {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  background: #fbe8d7;
+  color: #8f3108;
+  border: 1px solid #e2b896;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftToolsBtn:hover:not(:disabled) {
+  background: #f6d8bd;
+  border-color: #d69e74;
+  color: #772706;
+}
+
+.autoDesk .recOpsAlert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdeae6;
+  border: 1px solid #e5b7ac;
+  color: #8f2418;
+  font-size: 13.5px;
+  max-width: none;
+  white-space: normal;
+}
+
+.autoDesk .recOpsForm {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 13px;
+  background: #faf1e6;
+  border: 1px solid #e2d1be;
+}
+
+.autoDesk .recOpsFormGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 14px;
+}
+
+.autoDesk .recOpsField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  min-width: 0;
+}
+
+.autoDesk .recOpsField > span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d2e22;
+}
+
+.autoDesk .recOpsPanel :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid #d4bfa8;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: #2e2219;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.autoDesk .recOpsPanel .recOpsSelectWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.autoDesk .recOpsPanel .recOpsSelectWrap select {
+  display: inline-block;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+  background-color: #fffdf9;
+  padding-right: 32px;
+  cursor: pointer;
+}
+.autoDesk .recOpsPanel .recOpsSelectWrap select::picker-icon {
+  display: none;
+}
+
+.autoDesk .recOpsPanel .recOpsSelectWrap select:hover {
+  background-color: #fff8ef;
+  border-color: #c4a98f;
+}
+
+.autoDesk .recOpsPanel .recOpsSelectChevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #5e4c3d;
+  pointer-events: none;
+}
+
+.autoDesk .recOpsPanel textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+
+.autoDesk .recOpsFormActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.autoDesk .recOpsEmpty {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #faf1e6;
+  border: 1px dashed #d7c3ad;
+}
+
+.autoDesk .recOpsEmpty p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5e4c3d;
+  max-width: none;
+  white-space: normal;
+}
+
+.autoDesk .recOpsEmpty strong {
+  color: #2e2219;
+}
+
+.autoDesk .recOpsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.autoDesk .recOpsPanel .recOpsPill svg {
+  width: 12px;
+  height: 12px;
+}
+
+.autoDesk .recOpsPanel .recOpsChip svg,
+.autoDesk .recOpsPanel .recOpsErrFlag svg,
+.autoDesk .recOpsPanel .recOpsSmallBtn svg,
+.autoDesk .recOpsPanel .recOpsDraftSendBtn svg,
+.autoDesk .recOpsPanel .recOpsDraftToolsBtn svg,
+.autoDesk .recOpsPanel .recOpsDraftSent svg {
+  width: 13px;
+  height: 13px;
+}
+
+.autoDesk .recOpsPanel .recOpsActions svg,
+.autoDesk .recOpsPanel .recOpsSelectChevron,
+.autoDesk .recOpsPanel .recOpsDraftError svg {
+  width: 14px;
+  height: 14px;
+}
+
+.autoDesk .recOpsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fffaf3;
+  border: 1px solid #e5d5c3;
+  box-shadow: 0 1px 3px #53361708;
+  min-width: 0;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+
+.autoDesk .recOpsCard[data-selected="true"] {
+  border-color: #c4541f;
+  background: #fffcf7;
+  box-shadow:
+    0 0 0 1px #c4541f29,
+    0 2px 8px #6d341114;
+}
+
+.autoDesk .recOpsCardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsCardHead h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #2e2219;
+  overflow-wrap: anywhere;
+}
+
+.autoDesk .recOpsPills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.autoDesk .recOpsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+  background: #f2e8db;
+  color: #4f3d2f;
+  white-space: nowrap;
+}
+
+.autoDesk .recOpsPill[data-tone="active"] {
+  background: #e3eee2;
+  color: #255233;
+}
+
+.autoDesk .recOpsPill[data-tone="running"] {
+  background: #fbe5d4;
+  color: #8f3108;
+}
+
+.autoDesk .recOpsPill[data-tone="paused"] {
+  background: #f6ecd8;
+  color: #6f470b;
+}
+
+.autoDesk .recOpsPill[data-tone="error"] {
+  background: #fdeae6;
+  color: #8f2418;
+}
+
+.autoDesk .recOpsPill[data-tone="kind"] {
+  background: #f6ebe0;
+  color: #5a3d28;
+}
+
+.autoDesk .recOpsMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #5e4c3d;
+  min-width: 0;
+}
+
+.autoDesk .recOpsAssignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsAssignee .orgPortrait {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  margin: 0;
+}
+
+.autoDesk .recOpsAssignee .orgPortrait i {
+  transform: scale(0.57);
+  transform-origin: top left;
+  margin: 0 0 0 -6px;
+}
+
+.autoDesk .recOpsAssigneeText {
+  color: #2e2219;
+  overflow-wrap: anywhere;
+}
+
+.autoDesk .recOpsChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #f4eadf;
+  color: #4f3d2f;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.autoDesk .recOpsSafetyChip {
+  background: #fbf0e4;
+  border: 1px solid #e7d1ba;
+  color: #6b3b18;
+}
+
+.autoDesk .recOpsStatusBox {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #faf1e6;
+  border: 1px solid #eadbc9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsStats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: #4f3d2f;
+}
+
+.autoDesk .recOpsStats strong {
+  color: #2e2219;
+  font-weight: 650;
+}
+
+.autoDesk .recOpsErrFlag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #8f2418;
+  font-weight: 650;
+}
+
+.autoDesk .recOpsSummary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #5e4c3d;
+  max-width: none;
+  white-space: normal;
+}
+
+.autoDesk .recOpsActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.autoDesk .recOpsDetails {
+  border-top: 1px solid #e7d9c9;
+  padding-top: 10px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsDetails > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #2e2219;
+  padding: 4px 0;
+  list-style: none;
+}
+
+.autoDesk .recOpsDetails > summary::-webkit-details-marker {
+  display: none;
+}
+
+.autoDesk .recOpsSummaryCounts {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5e4c3d;
+}
+
+.autoDesk .recOpsDetailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsSubSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsSubHeading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5e4c3d;
+  white-space: normal;
+}
+
+.autoDesk .recOpsDraftList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsDraftCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 13px;
+  border-radius: 11px;
+  background: #fffdf9;
+  border: 1px solid #e4d4c2;
+  min-width: 0;
+}
+
+.autoDesk .recOpsDraftHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.autoDesk .recOpsDraftCompany {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.autoDesk .recOpsDraftCompany strong {
+  font-size: 14px;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsDraftDomain {
+  font-size: 12.5px;
+  color: #5e4c3d;
+}
+
+.autoDesk .recOpsDraftMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12.5px;
+  color: #4f3d2f;
+}
+
+.autoDesk .recOpsDraftMeta strong {
+  color: #2e2219;
+}
+
+.autoDesk .recOpsDraftBody {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #faf1e6;
+  color: #2e2219;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftHint {
+  font-size: 12px;
+  color: #5e4c3d;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftHint strong {
+  color: #2e2219;
+  font-weight: 600;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftSent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #255233;
+  font-weight: 600;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftError {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fdeae6;
+  border: 1px solid #e5b7ac;
+  color: #8f2418;
+  font-size: 12.5px;
+  line-height: 1.4;
+  max-width: none;
+  white-space: normal;
+}
+
+.autoDesk .recOpsPanel .recOpsDraftError svg {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.autoDesk .recOpsRunList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+.autoDesk .recOpsRunRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #fffdf9;
+  border: 1px solid #eadcc9;
+  min-width: 0;
+}
+
+.autoDesk .recOpsRunTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12px;
+  color: #5e4c3d;
+}
+
+.autoDesk .recOpsRunCounts {
+  font-weight: 600;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsRunTime {
+  margin-left: auto;
+  color: #5e4c3d;
+}
+
+.autoDesk .recOpsRunSummary {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5e4c3d;
+  max-width: none;
+  white-space: normal;
+}
+
+.autoDesk .recOpsAutoChip {
+  background: #e3eee2;
+  border-color: #bdd6bc;
+  color: #255233;
+}
+
+.autoDesk .recOpsAutoSendBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e5d5c3;
+  background: #faf3e9;
+}
+
+.autoDesk .recOpsAutoSendBox[data-enabled="true"] {
+  border-color: #b7d2b6;
+  background: #eef6ed;
+}
+
+.autoDesk .recOpsAutoToggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.autoDesk .recOpsAutoToggle input[type="checkbox"] {
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: #2e6b3f;
+}
+
+.autoDesk .recOpsAutoToggle span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.autoDesk .recOpsAutoToggle strong {
+  font-size: 13.5px;
+  color: #2e2219;
+}
+
+.autoDesk .recOpsAutoToggle small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5e4c3d;
+}
+
+.autoDesk .recOpsAutoControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.autoDesk .recOpsCapLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4f3d2f;
+}
+
+.autoDesk .recOpsCapLabel select {
+  min-height: 30px;
+  padding: 3px 26px 3px 9px;
+  border-radius: 8px;
+  border: 1px solid #cdbba7;
+  background-color: #fffcf7;
+  color: #2e2219;
+  font: inherit;
+}
+
+.autoDesk .recOpsAutoRunBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid #2b643b;
+  background: #2e6b3f;
+  color: #fffcf7;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.autoDesk .recOpsAutoRunBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.autoDesk .recOpsSpin {
+  animation: recOpsSpin 1s linear infinite;
+}
+
+@keyframes recOpsSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .autoDesk .recOpsSpin {
+    animation: none;
+  }
+}
+
+@container recops (min-width: 600px) {
+  .autoDesk .recOpsFormGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .autoDesk .recOpsFieldFull {
+    grid-column: 1 / -1;
+  }
+}
+
+@container recops (max-width: 480px) {
+  .autoDesk .recOpsPanel:not(.recOpsIntegrated) {
+    padding: 14px;
+    border-radius: 13px;
+  }
+  .autoDesk .recOpsNewBtn {
+    width: 100%;
+  }
+  .autoDesk .recOpsRunTime {
+    margin-left: 0;
+  }
+}

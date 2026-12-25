@@ -1,0 +1,46 @@
+.workspace .readSwitch {
+  margin: 12px 0;
+}
+.workspace .readPanel {
+  padding: clamp(12px, 1.4vw, 22px);
+  background: #f2f4e9;
+  border: 1px solid #d6ddc7;
+  border-radius: 14px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.workspace .readPanel strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #35472c;
+}
+.readPanel svg {
+  flex-shrink: 0;
+}
+.readPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.readPair > div {
+  min-width: 0;
+  padding: 14px;
+  background: #fffdf7;
+  border-radius: 10px;
+  border: 1px solid #dfdfce;
+}
+.workspace .readPair textarea {
+  margin-bottom: 0;
+  min-height: 82px;
+}
+.workspace .readPanel label {
+  display: block;
+  margin-top: 8px;
+}
+.workspace .readPair p {
+  margin: 6px 0;
+  font-size: 14px;
+}

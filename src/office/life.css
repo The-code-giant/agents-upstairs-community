@@ -1,0 +1,196 @@
+.colleague .enRoute,
+.walking .atRest {
+  display: none;
+}
+.walking .enRoute {
+  display: inline;
+}
+.colleague .lifePose,
+.colleague .lifePose span {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.lifePose {
+  filter: drop-shadow(1px 2px 2px #58301038);
+  transform: scaleX(var(--look));
+}
+.lifePose span {
+  background-size: 600% 200%;
+  background-position: var(--sprite);
+  background-repeat: no-repeat;
+}
+.lifePose .lower {
+  clip-path: inset(58% 0 0);
+}
+.lifePose .upper {
+  clip-path: inset(0 0 41%);
+  transform-origin: 48% 58%;
+}
+.pose-work .lifePose span {
+  background-image: url("../assets/pose-work.png");
+}
+.pose-nap .lifePose span {
+  background-image: url("../assets/pose-nap.png");
+}
+.pose-lunch .lifePose span {
+  background-image: url("../assets/pose-lunch.png");
+}
+.pose-talk .lifePose span {
+  background-image: url("../assets/pose-talk.png");
+}
+.pose-work .lifePose,
+.pose-nap .lifePose {
+  top: 9%;
+  bottom: -9%;
+}
+.pose-lunch .lifePose {
+  top: 4%;
+  bottom: -4%;
+}
+.pose-nap .lifePose {
+  clip-path: polygon(4% 0, 100% 0, 100% 100%, 2% 100%, 2% 85%, 12% 81%, 5% 73%);
+}
+.colleague:not(.walking):is(.pose-work, .pose-nap, .pose-lunch, .pose-talk)
+  .figure,
+.colleague.walking .lifePose,
+.colleague.walking .mood {
+  display: none;
+}
+.colleague .mood {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  color: #63310e;
+  background: #fff9eb;
+  border: 1px solid #fff7df;
+  border-radius: 50%;
+  width: clamp(17px, 1.95cqw, 44px);
+  aspect-ratio: 1;
+  box-shadow: 0 2px 6px #50210038;
+  pointer-events: none;
+}
+.colleague .mood svg {
+  height: 65%;
+  width: 65%;
+}
+.colleague:is(.pose-work, .pose-nap, .pose-lunch) .mood {
+  bottom: 79%;
+}
+.colleague.pose-lunch .mood {
+  bottom: 89%;
+}
+.colleague.pose-review .mood,
+.colleague.pose-wait .mood {
+  background: #a83d11;
+  color: white;
+}
+.colleague.pose-work .mood {
+  color: white;
+  background: #226445;
+}
+.colleague:is(:hover, :focus-visible) .mood {
+  visibility: hidden;
+}
+.colleague .badgeName {
+  max-width: 24cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pose-work .lifePose .upper {
+    animation: typing var(--tempo) ease-in-out infinite;
+  }
+  .pose-talk .lifePose .upper {
+    animation: explain var(--tempo) ease-in-out infinite;
+  }
+  .pose-listen:not(.walking) .restPose {
+    animation: listen var(--tempo) ease-in-out infinite;
+  }
+  .pose-nap .lifePose .upper {
+    animation: breathe calc(var(--tempo) * 1.6) ease-in-out infinite;
+  }
+  .pose-nap .mood {
+    animation: dream calc(var(--tempo) * 1.6) ease-in-out infinite;
+  }
+  .pose-lunch .lifePose .upper {
+    animation: bite calc(var(--tempo) * 1.5) ease-in-out infinite;
+  }
+  @keyframes typing {
+    0%,
+    63%,
+    100% {
+      transform: rotate(0);
+    }
+    8%,
+    19%,
+    34%,
+    48% {
+      transform: rotate(0.75deg);
+    }
+    12%,
+    26%,
+    40%,
+    55% {
+      transform: rotate(-0.35deg);
+    }
+    80% {
+      transform: rotate(-2deg);
+    }
+  }
+  @keyframes explain {
+    0%,
+    100% {
+      transform: rotate(-1deg);
+    }
+    28% {
+      transform: rotate(3deg);
+    }
+    54% {
+      transform: rotate(0.4deg);
+    }
+    70% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes listen {
+    0%,
+    42%,
+    70%,
+    100% {
+      transform: rotate(0);
+    }
+    55% {
+      transform: rotate(1.5deg);
+    }
+  }
+  @keyframes bite {
+    0%,
+    65%,
+    100% {
+      transform: rotate(-1deg);
+    }
+    20% {
+      transform: rotate(2.8deg);
+    }
+    35%,
+    50% {
+      transform: rotate(1deg);
+    }
+    42% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes breathe {
+    50% {
+      transform: rotate(-1deg) translateY(-0.6%);
+    }
+  }
+  @keyframes dream {
+    50% {
+      translate: 0 -23%;
+    }
+  }
+}

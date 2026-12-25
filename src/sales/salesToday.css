@@ -1,0 +1,456 @@
+.salesDay {
+  margin-block: 1.25rem;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.salesDay button,
+.salesDay select,
+.salesDay input {
+  min-height: 42px;
+  max-width: 100%;
+}
+.salesDay :is(button, select, input, summary, h3):focus-visible,
+.assessBusiness summary:focus-visible {
+  outline: 3px solid #b34e20;
+  outline-offset: 2px;
+}
+.salesCallout,
+.salesScope {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.salesCallout {
+  padding: clamp(1rem, 3cqw, 2rem);
+  border-radius: 16px;
+  background: #2e423a;
+  color: #fff9eb;
+}
+.salesDay .salesCallout .kicker {
+  color: #ffcc99;
+}
+.panel .salesCallout h2 {
+  font-size: clamp(20px, 2.4cqw, 30px);
+  color: inherit;
+  margin: 0.35rem 0;
+  display: block;
+}
+.salesCallout p {
+  margin: 0;
+  color: #e8e8d9;
+}
+.salesCallout .primary,
+.salesCallout .primary:hover {
+  background: #ffd3a7;
+  color: #472516;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.salesScope {
+  margin: 1.1rem 0;
+}
+.salesScope label {
+  min-width: 0;
+}
+.salesScope select {
+  margin-left: 0.4rem;
+}
+.salesCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.salesCards button,
+.salesList button {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fffcf7;
+  color: #332921;
+  align-content: start;
+}
+.salesCards button span {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.salesCards strong {
+  font-size: clamp(20px, 2.5cqw, 31px);
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.salesDay button[aria-pressed="true"],
+.salesDay button[aria-pressed]:hover {
+  background: #ffecdb;
+  border-color: #cf6c35;
+}
+.salesGrid {
+  display: grid;
+  grid-template-columns: minmax(225px, 30%) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  align-items: start;
+}
+.salesList {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 38rem;
+  overflow: auto;
+  padding: 5px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.salesList label {
+  display: grid;
+  gap: 0.35rem;
+}
+.salesList :is(input, select) {
+  width: 100%;
+}
+.salesDetail {
+  border-left: 1px solid var(--line);
+  padding: 1rem 1.4rem;
+  min-width: 0;
+}
+.salesDetail h3 {
+  font-size: 1.45rem;
+  margin-top: 0;
+}
+.salesDetail small {
+  display: block;
+}
+.salesStatus {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #f5ede3;
+  margin-top: 0.85rem;
+  display: inline-block;
+}
+.salesChoices {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.salesDetail details {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+.salesDetail summary,
+.assessBusiness summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.45rem 0;
+}
+.salesDetail form,
+.assessBusiness form {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  padding: 1rem;
+  border-radius: 0.7rem;
+  margin: 0.6rem 0;
+}
+.salesDetail form small {
+  grid-column: 1/-1;
+}
+.salesDetail form input,
+.assessBusiness input {
+  min-width: 0;
+}
+.salesDetail button.subtle {
+  display: block;
+  margin-top: 0.75rem;
+}
+@container (max-width:780px) {
+  .salesCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .salesGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+  .salesList {
+    max-height: 19rem;
+  }
+  .salesDetail {
+    border-left: 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .salesCards button {
+    padding: 0.75rem;
+  }
+  .salesScope select {
+    margin: 0;
+    display: block;
+  }
+}
+.researchKeys {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.researchKeys > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.researchKeys section {
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-block: 1rem;
+}
+.researchKeys blockquote {
+  white-space: pre-wrap;
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+}
+.productBrief summary svg {
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.productBrief form,
+.productBrief .salesChoices {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.productBrief .salesChoices {
+  align-items: flex-end;
+}
+.productBrief form {
+  flex-direction: column;
+  padding: 0;
+  background: none;
+}
+.productBrief label,
+.productBrief textarea,
+.productBrief select {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.productBrief select,
+.productBrief textarea {
+  width: 100%;
+  margin-top: 0.45rem;
+}
+.productBrief .profilePair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+.productBrief .profilePair section {
+  min-width: 0;
+  margin: 0;
+  background: #f8f1e7;
+  border: none;
+  padding: 1rem;
+  border-radius: 12px;
+}
+.productBrief blockquote {
+  border-color: #c45521;
+  padding: 0.3rem 0.8rem;
+  font-family: Georgia, serif;
+  line-height: 1.5;
+  font-size: 1.08rem;
+}
+.productBrief h3 {
+  margin: 0 0 0.7rem;
+}
+.profileReceipt {
+  font-size: 0.88rem;
+  color: #625347;
+}
+.profileIntro {
+  margin-top: 1rem;
+}
+.contactReview {
+  margin-block: 1rem;
+  background: #f6eee3;
+  border-radius: 16px;
+  padding: clamp(0.75rem, 2cqw, 1.25rem);
+  overflow-wrap: anywhere;
+}
+.contactReview header,
+.contactReview .checkOutcome {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: static;
+  flex-wrap: wrap;
+  height: auto;
+  background: none;
+  padding: 0;
+  border: none;
+}
+.contactReview header small {
+  margin-left: auto;
+}
+.salesDetail .contactReview p {
+  margin: 0.5rem 0;
+  font-size: 0.94rem;
+}
+.personCheck {
+  padding: 1rem;
+  margin-top: 0.7rem;
+  background: #fffaf4;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.personCheck[data-approved="true"] {
+  border-color: #47755a;
+  background: #f6fcf5;
+}
+.personCheck small {
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+.personCheck .checkOutcome {
+  color: #79401f;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0;
+  font-weight: 600;
+  flex-wrap: nowrap;
+}
+.personCheck .checkOutcome svg {
+  flex: none;
+}
+.personCheck[data-approved="true"] .checkOutcome {
+  color: #275b40;
+}
+.personCheck > button {
+  margin-top: 0.75rem;
+  white-space: normal;
+  max-width: 100%;
+}
+.exportProspects {
+  margin-top: 1rem;
+  background: #f6eee3;
+  padding: 1rem;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.exportProspects summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.exportProspects form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+}
+.exportProspects fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  max-height: 15rem;
+  overflow: auto;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  min-width: 0;
+  border-radius: 12px;
+}
+.exportProspects legend {
+  padding: 0.3rem;
+  font-weight: 600;
+}
+.exportProspects fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 36px;
+  cursor: pointer;
+}
+.exportProspects fieldset input[type="checkbox"] {
+  height: 18px;
+  width: 18px;
+  min-height: 0;
+  flex: none;
+  accent-color: #b63f0a;
+}
+.exportProspects pre {
+  white-space: pre;
+  background: #fffcf8;
+  max-height: 17rem;
+  overflow: auto;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.exportProspects h3:focus {
+  outline: 2px solid #a9380d;
+}
+.salesPlaybook {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+.salesDuty {
+  padding: 1rem;
+  background: #f7efe4;
+  border-radius: 14px;
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+.salesDuty h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  margin: 0;
+}
+.salesDuty p {
+  margin: 0.65rem 0;
+  font-size: 0.93rem;
+}
+.salesDetail .salesDuty form {
+  display: flex;
+  align-items: end;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.salesDuty form label {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 210px;
+  min-width: 0;
+}
+.salesDuty :is(select, textarea) {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.salesDuty .stageResult {
+  background: #fffaf3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.stageResult dl > div {
+  display: grid;
+  grid-template-columns: minmax(70px, 25%) minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.stageResult dd {
+  white-space: pre-wrap;
+  margin: 0;
+}
+.stageResult dt {
+  color: #715c4e;
+}
+.stageResult h4:focus {
+  outline: 2px solid #b5430d;
+}

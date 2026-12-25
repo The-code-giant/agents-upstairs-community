@@ -1,0 +1,480 @@
+.shell main {
+  min-width: 0;
+}
+.mapTitle,
+.mapTools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mapTitle {
+  margin: 0 0 13px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.mapTitle h1 {
+  margin: 0;
+}
+.mapTools {
+  border: 1px solid #cdbfae;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.mapTools button {
+  font-size: 15px;
+  padding: 8px 11px;
+  min-height: 38px;
+}
+.panOffice {
+  overflow: auto;
+  height:100%;
+  width: 100%;
+  border-radius: 6px;
+  cursor: grab;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.panOffice:active {
+  cursor: grabbing;
+}
+.officeWorld {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 3/2;
+  background: #f2d9ac url("../headquarters.png") center/100% 100% no-repeat;
+  isolation: isolate;
+  user-select: none;
+  overflow: hidden;
+}
+.officeWorld canvas,
+.roomCard canvas {
+  width: 100%;
+  display: block;
+}
+.colleague .badgeName {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.colleague:is(:focus-visible, :hover) .badgeName {
+  opacity: 1;
+}
+.badgeName {
+  position: absolute;
+  white-space: nowrap;
+  border-radius: 100px;
+  background: #fffaf3;
+  box-shadow: 0 2px 8px #52290f38;
+  color: #231a14;
+  line-height: 1.2;
+}
+.officeWorld .coffeeSteam {
+  position: absolute;
+  left: 11.2%;
+  top: 79.8%;
+  width: 0.58%;
+  height: 3%;
+  border-radius: 50%;
+  border-left: 2px solid #fffeed;
+  pointer-events: none;
+  opacity: 0;
+}
+.officeWorld .coffeeSteam.second {
+  left: 11.8%;
+  animation-delay: -1.7s;
+}
+.officeWorld .officeCat {
+  z-index: 1001;
+  position: absolute;
+  left: 51%;
+  top: 56%;
+  width: 5%;
+  height: 5%;
+  padding: 0;
+  background: none;
+}
+.officeCat span {
+  color: #d34409;
+  font-size: 2cqw;
+  filter: drop-shadow(0 0 3px white);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .coffeeSteam {
+    animation: steamRise 3.4s ease-out infinite;
+  }
+  @keyframes steamRise {
+    0% {
+      opacity: 0;
+      transform: translateY(50%);
+    }
+    35% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(85%, -75%) rotate(28deg);
+    }
+  }
+  .officeCat span {
+    animation: purr 1.1s ease-out both;
+  }
+  @keyframes purr {
+    0% {
+      transform: translateY(-40%) scale(0.3);
+    }
+    40% {
+      transform: translateY(-100%) scale(1);
+    }
+    100% {
+      transform: translateY(-180%);
+      opacity: 0;
+    }
+  }
+}
+.officeWorld .roomZone {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border-radius: 14%;
+  transition:
+    box-shadow 0.24s,
+    background-color 0.24s;
+}
+.officeWorld .roomZone:focus-visible {
+  outline: 3px solid #b03b0d;
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .officeWorld .roomZone:hover {
+    background: radial-gradient(ellipse, #fff3ab33, transparent 70%);
+    box-shadow: inset 0 -3px 14px #ffefc542;
+  }
+}
+.officeWorld .sunlit {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    122deg,
+    transparent 20%,
+    #ffe39a24 29%,
+    transparent 35%,
+    #fff2a911 43%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunlit {
+    animation: rayShift 19s ease-in-out infinite alternate;
+  }
+  @keyframes rayShift {
+    from {
+      translate: -14% 0;
+      opacity: 0.3;
+    }
+    to {
+      translate: 21% 0;
+      opacity: 1;
+    }
+  }
+}
+.occupied .badgeName,
+.colleague:hover .badgeName,
+.colleague:focus-visible .badgeName {
+  background: #c93e04;
+  color: white;
+}
+.officeWorld .colleague {
+  min-width: 27px;
+  min-height: 54px;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0;
+  aspect-ratio: 1/2;
+  background: none;
+  display: block;
+  border-radius: 0;
+}
+.colleague:before {
+  content: "";
+  position: absolute;
+  bottom: 0%;
+  left: 13%;
+  width: 85%;
+  height: 6%;
+  border-radius: 50%;
+  background: #53290754;
+  filter: blur(2px);
+  box-shadow: 1.7cqw -0.3cqw 0.55cqw #67360c3d;
+}
+.figure,
+.figure i {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.figure i {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: url("../assets/teammates.png") 0 0/600% 200% no-repeat;
+  transform-origin: bottom center;
+  filter: drop-shadow(2px 2px 2px #58301035);
+}
+.badgeName {
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 99%;
+  font-size: clamp(10px, 1cqw, 26px);
+  max-width: 10cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0.32em 0.62em;
+  font-weight: 550;
+}
+.transfer {
+  font-size: 14px;
+  padding: 10px 0;
+  color: #514034;
+}
+.walking .badgeName {
+  font-size: clamp(10px, 0.93cqw, 23px);
+  max-width: 7cqw;
+}
+.colleague:hover,
+.colleague:focus-visible {
+  z-index: 1350 !important;
+}
+.colleague:hover .badgeName {
+  max-width: 32cqw;
+}
+.figure .stride,
+.stride span {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.figure .stride,
+.walking .restPose {
+  display: none;
+}
+.walking .stride {
+  display: block;
+}
+.figure i {
+  filter: none;
+}
+.figure {
+  filter: drop-shadow(1px 2px 2px #58301030);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walking .stride {
+    animation: lift var(--step) linear infinite;
+  }
+  .limb {
+    animation: swing var(--step) ease-in-out infinite;
+  }
+  .calf {
+    animation: knee var(--step) ease-in-out infinite;
+  }
+  .far,
+  .far .calf {
+    animation-delay: calc(var(--step) / -2);
+  }
+  .far {
+    filter: brightness(0.94);
+  }
+  @keyframes lift {
+    0%,
+    50%,
+    100% {
+      transform: translateY(0);
+    }
+    25%,
+    75% {
+      transform: translateY(calc(-1.75% * var(--swing, 1)));
+    }
+  }
+  @keyframes swing {
+    0%,
+    100% {
+      transform: rotate(calc(-9deg * var(--swing, 1)));
+    }
+    50% {
+      transform: rotate(calc(8deg * var(--swing, 1)));
+    }
+  }
+  @keyframes knee {
+    0%,
+    45%,
+    100% {
+      transform: rotate(0deg);
+    }
+    70% {
+      transform: rotate(calc(17deg * var(--swing, 1)));
+    }
+  }
+  .occupied:not(.walking) .restPose {
+    animation: focusTask 4s ease-in-out infinite;
+  }
+  @keyframes focusTask {
+    50% {
+      transform: rotate(0.7deg);
+    }
+  }
+}
+.roomCard {
+  background: #fffaf3;
+  color: #271e15;
+  padding: 0;
+  max-height: 85dvh;
+  width: min(440px, 92vw);
+  border: 1px solid #e9d9ca;
+  border-radius: 19px;
+  box-shadow: 0 14px 70px #41200040;
+  overflow-wrap: anywhere;
+}
+.roomCard::backdrop {
+  background: #21120445;
+  backdrop-filter: blur(3px);
+}
+.roomCard > div {
+  padding: 24px;
+  display: grid;
+  gap: 13px;
+}
+.roomCard :is(p, h2, h3) {
+  margin: 0;
+}
+.roomCard .top {
+  justify-content: space-between;
+}
+.roomCard .top button {
+  background: #f4e9dd;
+  border-radius: 50%;
+  padding: 10px;
+}
+.roomCard button,
+.roomCard .btn {
+  font-size: 15px;
+  min-height: 40px;
+}
+.roomCard .primary {
+  background: #c83c04;
+  color: white;
+}
+.memberAssignment {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  background: #f5eadb;
+  border-radius: 12px;
+}
+.memberAssignment .memberTask {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+}
+.memberDetails summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+.memberDetails p {
+  padding-block: 5px;
+}
+.memberDetails strong {
+  display: block;
+}
+.roomCard form {
+  padding: 0;
+  background: none;
+  border: none;
+}
+.roomCard textarea {
+  width: 100%;
+  min-height: 95px;
+}
+@media (max-width: 690px) {
+  .mapTitle h1 {
+    font-size: 26px;
+  }
+  .mapTools button {
+    padding: 6px;
+    min-height: 32px;
+    font-size: 12px;
+  }
+
+}
+.officeWorld .officeCat {
+  min-width: 26px;
+  min-height: 26px;
+}
+.officeCat svg {display:none}
+@container (max-width: 780px) {
+  .officeWorld .officeCat {
+    inset: auto 6px 6px auto;
+    background: #fffaf3;
+    border-radius: 50%;
+    color: #a63809;
+    box-shadow: 0 2px 5px #3d221c33;
+  }
+  .officeWorld .officeCat svg {
+    display: block;
+    margin: auto;
+  }
+}
+
+.officeWorld.sharedStudio {
+  background-image: url("../assets/shared-studio.png");
+}
+.sharedStudio canvas { display:none }
+.officeWorld.sharedStudio .officeCat {
+  inset: 51% auto auto 87%;
+  background:none;
+  box-shadow:none;
+  width: 11%;
+  height: 10%;
+}
+.officeWorld.sharedStudio .officeCat svg { display:none }
+.sharedStudio .coffeeSteam { top: 37%; left: 11.4% }
+.sharedStudio .coffeeSteam.second { left: 12% }
+.sharedStudio .colleague .badgeName {
+  font-size: clamp(11px, 1.55cqw, 23px);
+  max-width: 24cqw;
+}
+.sharedStudio .colleague .mood { width: clamp(18px, 3.1cqw, 42px) }
+.cameraTitle {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+.cameraSwitch {
+  display:flex;
+  padding:2px;
+  background:#f7ecde;
+  border-radius:22px;
+  border:1px solid #e5d6c6;
+  flex:none;
+}
+.cameraSwitch button {
+  font-size:13px;
+  font-weight:600;
+  padding:6px 12px;
+  min-height:32px;
+  border-radius:20px;
+  color:#604331;
+}
+.cameraSwitch button[aria-pressed=true] {
+  color:#36251a;
+  background:#fffdf8;
+  box-shadow:0 1px 4px #7e513929;
+}
+@media(max-width: 480px) {
+  .cameraSwitch button { font-size:12px; padding:4px 7px }
+}

@@ -1,0 +1,96 @@
+.workflowAssignment {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.workflowAssignment textarea {
+  width: 100%;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+.flowApproval {
+  padding: 0;
+  width: min(42rem, 94vw);
+  max-width: none;
+  border: 1px solid #e3d4c3;
+  background: #fffaf4;
+  color: #241e19;
+  border-radius: 20px;
+  box-shadow: 0 16px 64px #3b21182b;
+  overflow-wrap: anywhere;
+}
+.flowApproval[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  max-height: 90dvh;
+}
+.flowApproval::backdrop {
+  background: #251a135c;
+  backdrop-filter: blur(4px);
+}
+.flowApproval :is(section, footer) {
+  padding: 1.1rem clamp(1rem, 4vw, 1.65rem);
+}
+.flowApproval .flowIntro {
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #ebdfd3;
+}
+.flowApproval .flowIntro small {
+  color: #a1390c;
+  font-weight: 650;
+}
+.flowApproval h2 {
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  letter-spacing: -0.04em;
+  margin: 0.35rem 0;
+}
+.flowApproval p {
+  margin: 0.45rem 0;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.flowApproval section {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.flowApproval ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  counter-reset: handoff;
+}
+.flowApproval li {
+  position: relative;
+  padding: 0.5rem 0 0.8rem 2.65rem;
+  counter-increment: handoff;
+}
+.flowApproval li::before {
+  content: counter(handoff);
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  background: #ffdfc5;
+  color: #993707;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+}
+.flowApproval blockquote {
+  margin: 1rem 0;
+  border-left: 3px solid #d95416;
+  padding-left: 1rem;
+}
+.flowApproval footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #ebdfd3;
+}
+.flowApproval footer button {
+  margin: 0;
+}

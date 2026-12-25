@@ -1,0 +1,78 @@
+.weeklyPack {
+  overflow-wrap: anywhere;
+}
+.weeklyPack fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.weeklyPack .packActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-block: 14px;
+}
+.weeklyPack label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.weeklyPack input {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.weeklyPack [role="alert"] {
+  color: #982d0d;
+}
+.reportPreview {
+  padding: clamp(14px, 2vw, 26px);
+  background: #f4f4e8;
+  border: 1px solid #cbcfb6;
+  border-radius: 16px;
+  color: #2c392b;
+  margin-block: 16px;
+  max-width: 680px;
+}
+.reportPreview small {
+  color: #465c43;
+}
+.reportPreview h3 {
+  font-size: 1.4rem;
+  margin: 8px 0;
+}
+.reportPreview dl {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #cbcfb6;
+  padding-top: 12px;
+}
+.reportPreview dl div {
+  flex: 1 0 68px;
+}
+.reportPreview dt {
+  font-size: 0.85rem;
+}
+.reportPreview dd {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+.weeklyPack .hot {
+  color: white;
+  background: #a2360a;
+  padding: 12px 18px;
+}
+.weeklyPack .hot:hover {
+  background: #772604;
+}
+.weeklyPack .reportPreview p {
+  margin: 6px 0;
+}
+.weeklyPack summary {
+  min-height: 32px;
+}

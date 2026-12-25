@@ -1,0 +1,182 @@
+dialog.chatResult {
+  background: #fffcf7;
+  color: #30261d;
+  border: 1px solid #e0d1be;
+  border-radius: 20px;
+  box-shadow: 0 20px 90px #301b1033;
+  margin: auto;
+  padding: 0;
+  width: min(744px, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.chatResult::backdrop {
+  background: #271b1366;
+}
+.chatResult .resultBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fffcf7;
+  border-bottom: 1px solid #eddfd1;
+  padding: 8px 16px;
+}
+.chatResult .resultBar h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.chatResult button {
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.chatResult button:not(.btn, .sourceChip) {
+  background: #f6ecdf;
+  color: #532e19;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chatResult button:focus-visible {
+  outline: 2px solid #a83c09;
+  outline-offset: 2px;
+}
+.chatResult .resultContent {
+  padding: clamp(16px, 4vw, 32px);
+  white-space: normal;
+}
+.chatResult .resultContent > strong {
+  font-size: 20px;
+  line-height: 1.3;
+  display: block;
+  letter-spacing: -0.025em;
+}
+.chatResult .resultTools {
+  position: relative;
+  min-height: 38px;
+  margin-top: 6px;
+}
+.chatResult .resultTools > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.chatResult .resultTools button[aria-pressed="true"] {
+  color: #fff;
+  background: #76300e;
+}
+.chatResult :is(.resultTools, .resultDraft) details {
+  min-width: 0;
+  color: #644c3b;
+  font-size: 14px;
+}
+.chatResult :is(.resultTools, .resultDraft) summary {
+  padding-block: 7px;
+  width: fit-content;
+  cursor: pointer;
+  color: #8b3c13;
+  font-weight: 600;
+}
+.chatResult summary:focus-visible {
+  outline: 2px solid #a83c09;
+  outline-offset: 2px;
+}
+.chatResult :is(.resultTools, .resultDraft) details p {
+  white-space: pre-wrap;
+  margin: 0 0 10px;
+}
+.chatResult .resultTools summary {
+  max-width: calc(100% - 125px);
+}
+.chatResult .resultSummary {
+  background: #f7efe4;
+  padding: 14px 18px;
+  border-radius: 12px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.chatResult .resultSummary h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #73411f;
+}
+.chatResult .resultDraft {
+  margin: 24px 0;
+  padding: 0;
+}
+.chatResult .resultDraft + .resultDraft {
+  border-top: 1px solid #e4d6c7;
+  padding-top: 22px;
+}
+.chatResult .resultDraft h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: #3e2b1c;
+  font-size: 16px;
+}
+.chatResult .resultDraft h3 span {
+  color: #89441d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.chatResult
+  .resultDraft
+  > :is(.researchProse, .replyMarkdown, .resultOriginal) {
+  margin-top: 12px;
+}
+.chatResult .resultOriginal {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font:
+    14px/1.65 ui-monospace,
+    monospace;
+}
+.chatResult .projectDecision {
+  margin: 20px 0;
+}
+.chatResult .sourceChip {
+  min-height: 0;
+}
+.chatResult .resultLink {
+  font-weight: 600;
+}
+.conversation .thread .threadWork .returnedProject button.readResult {
+  background: #b23c09;
+  color: white;
+  min-height: 44px;
+  font-weight: 600;
+}
+.chatResult button.btn {
+  background: #b53b07;
+  color: #fff;
+  font-weight: 650;
+}
+.chatResult button.btn:hover {
+  background: #923009;
+}
+.chatResult button:disabled {
+  opacity: 0.6;
+}
+.chatResult .projectDecision [role="group"] {
+  padding: 8px;
+}
+.chatResult .projectDecision [role="group"] p {
+  margin: 0;
+}

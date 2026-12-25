@@ -1,0 +1,175 @@
+.privateDoc {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #deceba;
+  background: #fffaf3;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+  color: #3b3027;
+}
+.privateDoc svg {
+  vertical-align: middle;
+  color: #99501f;
+  margin-right: 4px;
+}
+.privateDoc summary {
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.privateDoc pre {
+  font:
+    14px/1.55 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 230px;
+  overflow: auto;
+  background: white;
+  padding: 12px;
+  border: 1px solid #e0d5c6;
+  border-radius: 9px;
+}
+.privateDoc small {
+  display: block;
+  line-height: 1.5;
+  margin: 9px 0;
+  color: #625347;
+}
+.privateDoc input:not([type="checkbox"]),
+.privateDoc textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.privateDoc .lineRange {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.privateDoc .lineRange label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+.privateDoc button {
+  margin: 10px 6px 0 0;
+  max-width: 100%;
+  white-space: normal;
+  height: auto;
+  min-height: 42px;
+}
+.privateDoc [role="alert"] {
+  color: #963419;
+}
+.privateDoc .docConfirm {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.privateDoc .sourceTabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background: #f3e8d9;
+  border-radius: 12px;
+  padding: 4px;
+  margin: 14px 0;
+}
+.privateDoc .sourceTabs button {
+  margin: 0;
+  background: transparent;
+  color: #624b3c;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+.privateDoc .sourceTabs button[aria-pressed="true"] {
+  background: white;
+  color: #382d24;
+  box-shadow: 0 1px 4px #59300926;
+}
+.privateDoc select {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  text-overflow: ellipsis;
+}
+.privateDoc .pageLines {
+  background: #fff;
+  max-height: 230px;
+  overflow: auto;
+  padding: 8px 8px 8px 42px;
+  border: 1px solid #e1d6c7;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.privateDoc .pageLines li {
+  padding: 4px 7px;
+  border-left: 3px solid transparent;
+}
+.privateDoc .pageLines li::marker {
+  color: #79665a;
+  font-variant-numeric: tabular-nums;
+}
+.privateDoc .pageLines li[data-selected="true"] {
+  background: #fff2df;
+  border-left-color: #bd440a;
+}
+.privateDoc .pageLines li button {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  min-height: 32px;
+  display: block;
+  background: transparent;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.privateDoc .pageLines li:hover {
+  background: #fcf2e6;
+}
+.privateDoc .pageLines li button:focus-visible {
+  outline: 2px solid #a33a0a;
+  outline-offset: 2px;
+}
+.privateDoc .excerptDrop {
+  padding: 10px 12px;
+  border: 1px dashed #c2a88f;
+  background: #fffdf8;
+  border-radius: 12px;
+  min-width: 0;
+}
+.inlineExcerpt {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.inlineExcerpt .privateDoc {
+  margin: 0 0 5px;
+}
+.chatProposal .inlineExcerpt .docConfirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chatProposal .inlineExcerpt input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  flex: none;
+}
+.chatProposal .inlineExcerpt input[type="file"] {
+  font-size: 12px;
+  padding: 6px;
+}

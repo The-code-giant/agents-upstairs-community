@@ -1,0 +1,170 @@
+.firstRun form {
+  background: none;
+  border: 0;
+}
+.firstRun input[type="checkbox"] {
+  min-height: 0;
+  margin: 0;
+}
+.firstRun button {
+  justify-content: start;
+}
+.firstRun .go,
+.firstRun .outline {
+  justify-content: center;
+}
+.firstRun input::placeholder {
+  color: #72675d;
+}
+.shell .brandOS {
+  font-size: 23px;
+}
+.shell nav .active {
+  background: #fee2ce;
+  color: #24201c;
+}
+.shell .office {
+  background: none;
+  border-width: 1px 0;
+  border-radius: 0;
+  padding-block: 18px;
+  margin-block: 20px;
+}
+.shell .avatar {
+  background: #1d1b19;
+  color: white;
+  border-radius: 6px;
+}
+.shell nav button {
+  font-size: 15px;
+  padding: 11px;
+}
+.shell .inner {
+  padding: 20px var(--gutter) 32px;
+}
+.shell header {
+  padding:12px var(--gutter);
+}
+.shell h1 {
+  font-size: clamp(29px, 2.4vw, 40px);
+  font-weight: 730;
+  letter-spacing: -0.05em;
+}
+.headquarters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 35%);
+  gap: 24px;
+  margin-top:0;
+}
+.officePulse {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+  overflow-wrap: anywhere;
+}
+.officePulse h2 {
+  letter-spacing: -1px;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.officePulse strong,
+.officePulse small {
+  display: block;
+}
+.officePulse strong {
+  margin-top: 24px;
+}
+.officePulse p {
+  margin: 8px 0 12px;
+}
+.officePulse button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 12px 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 15px;
+}
+.goalBar {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid #837971;
+  border-radius: 42px;
+}
+.goalBar input {
+  background: none;
+  border: 0;
+  margin: 0;
+  font-size: 16px;
+}
+.goalBar button {
+  background: #d94204;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+@media (max-width: 1020px) {
+  .headquarters {
+    grid-template-columns: 1fr;
+  }
+  .officePulse {
+    border-left: 0;
+    padding: 0;
+  }
+}
+@media (max-width: 690px) {
+  .shell .brandOS {
+    font-size: 18px;
+  }
+  .shell nav button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .shell .office {
+    margin: 0;
+    padding: 5px;
+    max-width: 46vw;
+  }
+  .shell aside {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .shell .office strong {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
+.shell { --gutter:clamp(16px,1.6vw,32px) }
+.shell .hqPage .inner {padding-block:0 20px}
+.officeLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px 22px}
+.officeLayout .mapTitle{grid-column:1/-1;min-height:64px;margin:0;border-bottom:1px solid var(--line);padding:12px 0;gap:8px}
+.shell .mapTitle h1{font-size:clamp(23px,2.1vw,34px);letter-spacing:-.045em}
+.officeLayout .mapTools{background:#fffdf9;border-radius:11px}
+.officeLayout .mapTools button{font-size:13px;min-height:34px;padding:6px 10px}
+.mapTools svg{width:18px;height:18px}
+.mapFrame{position:relative;aspect-ratio:3/2;min-width:0;width:100%;align-self:start}
+.mapFrame .panOffice{position:absolute;inset:0;border-radius:12px;overscroll-behavior:auto}
+.officeLayout .headquarters{min-width:0;align-self:start}
+.officeLayout .goalBar{margin:0;gap:6px;border-color:#c8b7a4;background:#fffdf9}
+.goalBar input{min-width:0;padding-inline:12px}
+.goalBar button{flex:none}
+.capacityNote{border-left:3px solid #cf580b;background:#fff0df;border-radius:0 9px 9px 0;padding:12px 14px;margin:16px 0;color:#75350e;line-height:1.45}
+.officePulse .capacityNote strong{margin:0}
+.officePulse .capacityNote p{margin:3px 0 5px}
+.officePulse .capacityNote small{color:#765438}
+.officeLayout .transfer{grid-column:1/-1;grid-row:3}
+@media(max-width:690px){
+ .shell{--gutter:12px}
+ .shell .inner{padding-top:14px}
+ .officeLayout{gap:12px}
+ .officeLayout .mapTitle{min-height:50px;padding:8px 0;border:0}
+ .officeLayout .mapTools button{padding:6px;font-size:12px}
+ .officeLayout .mapTools svg{width:16px;height:16px}
+ .officeLayout .headquarters{gap:16px}
+ .officePulse h2{font-size:20px}
+ .shell .mapTitle h1{font-size:clamp(18px,5.4vw,23px)}
+ .mapFrame .panOffice{border-radius:7px}
+}

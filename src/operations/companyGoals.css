@@ -1,0 +1,155 @@
+.workspace .companyGoals {
+  border: 1px solid #dfcfb9;
+  background: #fffdf9;
+  border-radius: 16px;
+  margin: 0 0 18px;
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.workspace button.goalToggle,
+.companyGoals .goalChooser,
+.companyGoals .goalChooser button,
+.companyGoals .goalTabs,
+.companyGoals .goalProject,
+.workspace button.goalTrace {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace button.goalToggle {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+}
+.goalToggle span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: #775740;
+}
+.goalToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.workspace .goalBody {
+  padding: 0 clamp(12px, 2vw, 24px) 18px;
+}
+.workspace .goalBody h3 {
+  margin: 4px 0;
+  font-size: 21px;
+}
+.workspace .goalBody p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+  color: #624d40;
+}
+.workspace .goalBody p[role] {
+  color: #a2360d;
+}
+.goalChooser select {
+  flex: 1;
+  min-width: 0;
+}
+.workspace .goalChooser button {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.goalFields,
+.goalSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 0 14px;
+}
+.goalFields label {
+  min-width: 0;
+}
+.workspace .goalSummary {
+  background: #edf2e9;
+  border-radius: 14px;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px;
+  margin: 8px 0 12px;
+  color: #294531;
+}
+.workspace .goalSummary :is(small, p) {
+  margin: 0;
+  color: #46604e;
+}
+.goalNumbers {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.goalNumbers b {
+  display: block;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.companyGoals .goalTabs {
+  flex-wrap: wrap;
+  gap: 4px;
+  border-block: 1px solid #eee1d0;
+  margin: 14px 0;
+  padding: 6px 0;
+}
+.workspace .goalTabs button,
+.workspace .goalProject button,
+.workspace button.goalTrace {
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+  margin: 0;
+  padding: 9px;
+}
+.workspace .goalTabs button[aria-pressed="true"],
+.workspace button.goalTrace {
+  background: #ffecd8;
+  color: #843411;
+}
+.workspace .goalProject {
+  justify-content: space-between;
+  border-bottom: 1px solid #eee1d0;
+  margin-bottom: 12px;
+}
+.workspace .goalProject button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.workspace .goalEvent {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee1d0;
+  font-size: 14px;
+}
+.workspace button.goalTrace {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 4px 5px 6px 0;
+}
+.workspace .companyGoals button:focus-visible {
+  outline: 2px solid #b43b08;
+  outline-offset: 2px;
+}
+.workspace .goalBody input[type="date"] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.workspace .workGoals {
+  margin-top: 24px;
+}
+.workspace .workGoals > summary {
+  padding: 14px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.workspace .workGoals > .companyGoals,
+.workspace .workGoals > .ongoingGoal {
+  margin: 0 12px 12px;
+}

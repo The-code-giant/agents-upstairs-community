@@ -1,0 +1,96 @@
+.replyMarkdown {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+:is(.thread, .chatResult, .workspace)
+  .replyMarkdown
+  :where(p, ul, ol, blockquote, pre, h4, h5, h6) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0;
+  white-space: normal;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown :is(h4, h5, h6) {
+  color: #31251b;
+  font-weight: 680;
+  font-size: 1.05em;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown h4 {
+  font-size: 1.16em;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown :is(ul, ol) {
+  padding-inline-start: 1.45em;
+  list-style: revert;
+}
+.replyMarkdown li::marker {
+  color: #90411f;
+  font-weight: 650;
+}
+.replyMarkdown li + li,
+.replyMarkdown li > :is(ul, ol) {
+  margin-top: 0.3em;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown blockquote {
+  border-inline-start: 3px solid #cfab83;
+  padding-left: 0.9em;
+  color: #654a36;
+}
+.replyMarkdown hr {
+  border: none;
+  border-top: 1px solid #ded2c0;
+}
+.replyMarkdown code {
+  font-size: 0.91em;
+  background: #f1e9de;
+  border-radius: 4px;
+  padding: 0.09em 0.26em;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown pre {
+  background: #f5ede1;
+  padding: 0.8em;
+  border-radius: 9px;
+  white-space: pre-wrap;
+}
+.replyMarkdown pre code {
+  background: none;
+  padding: 0;
+}
+.replyMarkdown .literalReply {
+  white-space: pre-wrap;
+}
+.replyMarkdown .replyTable {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.replyMarkdown table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93em;
+}
+.replyMarkdown :is(th, td) {
+  padding: 0.48em 0.7em;
+  border: 1px solid #e2d4c1;
+  min-width: 6em;
+  vertical-align: top;
+}
+.replyMarkdown th {
+  background: #f4ebdc;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown > :not(:first-child),
+:is(.thread, .chatResult, .workspace) .replyMarkdown blockquote > :not(:first-child) {
+  margin-top: 0.8em;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown > * + :is(h4, h5, h6) {
+  margin-top: 1.2em;
+}
+:is(.thread, .chatResult, .workspace) .replyMarkdown > :is(h4, h5, h6) + * {
+  margin-top: 0.4em;
+}

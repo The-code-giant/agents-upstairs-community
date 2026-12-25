@@ -1,0 +1,80 @@
+.agencyPractice {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  margin-block: 14px;
+}
+.agencyPractice summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.practiceStats,
+.practiceSplit {
+  display: grid;
+  gap: 12px;
+}
+.practiceStats {
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: 18px;
+}
+.practiceStats span {
+  font-size: 12px;
+  color: #694c3c;
+}
+.practiceStats strong {
+  display: block;
+  font-size: 19px;
+  color: #331c0f;
+}
+.practiceSplit {
+  grid-template-columns: minmax(180px, 32%) 1fr;
+}
+.practiceList {
+  display: flex;
+  flex-direction: column;
+  max-height: 370px;
+  overflow: auto;
+  gap: 4px;
+}
+.practiceList button {
+  text-align: left;
+  display: block;
+  padding: 9px 12px;
+  border-radius: 9px;
+}
+.practiceList button[aria-pressed="true"] {
+  background: #ffe2ca;
+  color: #862c08;
+}
+.practiceList small {
+  display: block;
+  margin-top: 4px;
+}
+.practiceRecord {
+  padding: 16px;
+  background: #fff9f1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.practiceRecord input {
+  width: 100%;
+  margin-block: 6px;
+}
+.practiceRecord .actions {
+  margin-top: 14px;
+}
+@container (max-width:570px) {
+  .practiceSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .practiceList {
+    max-height: 140px;
+  }
+  .practiceStats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .practiceStats span:last-child {
+    grid-column: 1/-1;
+  }
+}

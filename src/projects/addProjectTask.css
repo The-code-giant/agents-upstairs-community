@@ -1,0 +1,87 @@
+.workspace .workIndex .workTabs button.addProjectTask {
+  margin-left: auto;
+  border: 1px solid #c6a98d;
+  border-radius: 22px;
+  color: #532c17;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.workspace .workIndex .workTabs .addProjectTask ~ button.filterToggle {
+  margin-left: 0;
+}
+.workspace .workIndex .appendDialog {
+  width: min(510px, 94vw);
+  max-height: 92dvh;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #d9c6b5;
+  background: #fffaf3;
+  color: #27211b;
+  border-radius: 18px;
+  box-shadow: 0 24px 84px #38200933;
+  overflow-wrap: anywhere;
+}
+.appendDialog::backdrop {
+  background: #27190870;
+}
+.workspace .workIndex .appendDialog form {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace .workIndex .appendDialog h2 {
+  font-size: 26px;
+  margin: 0;
+}
+.workspace .workIndex .appendDialog p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.workspace .workIndex .appendDialog label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  min-width: 0;
+}
+.workspace
+  .workIndex
+  .appendDialog
+  :is(textarea, input:not([type="checkbox"]), select) {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.workspace .workIndex .appendDialog section {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  background: #f4ebde;
+  border-radius: 12px;
+}
+.workspace .workIndex .appendDialog .grantExtra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace .workIndex .appendDialog footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.workspace .workIndex .appendDialog footer button {
+  border-radius: 10px;
+  padding: 10px 16px;
+  border: 1px solid #bda58f;
+}
+.workspace .workIndex .appendDialog footer button.btn {
+  background: #b83d0e;
+  color: white;
+}

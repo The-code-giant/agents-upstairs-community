@@ -1,0 +1,48 @@
+:is(.knowledgeGrid,.shelfGrid,.autoGrid):has(> .panelGrip) {
+  position: relative;
+}
+:is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip {
+  display: none;
+  padding: 0;
+}
+@container knowledge (min-width:1031px) {
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid):has(> .panelGrip) {
+    grid-template-columns: var(--panel-left) minmax(0, 1fr) var(--panel-right);
+  }
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    width: 14px;
+    transform: translateX(-50%);
+    z-index: 2;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip svg {
+    position: sticky;
+    top: 45vh;
+    margin-top: min(30vh, 260px);
+    padding: 7px 0;
+    box-sizing: content-box;
+    border: 1px solid #dbcab7;
+    border-radius: 9px;
+    background: #fffaf2;
+    color: #785a44;
+  }
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip:is(:hover, :active, :focus-visible) svg {
+    border-color: currentColor;
+    color: #ad3905;
+    background: #ffe5d2;
+  }
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip:focus-visible {
+    outline: none;
+  }
+  :is(.knowledgeGrid,.shelfGrid,.autoGrid) > .panelGrip:focus-visible svg {
+    outline: 2px solid #9b3607;
+    outline-offset: 2px;
+  }
+}

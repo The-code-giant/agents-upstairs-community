@@ -1,0 +1,130 @@
+.workspace dialog.draftComparison {
+  width: min(1250px, 96vw);
+  max-width: 96vw;
+  max-height: 92dvh;
+  margin: auto;
+  padding: clamp(14px, 2.6vw, 32px);
+  border: 1px solid #decebc;
+  border-radius: 20px;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fffaf3;
+  color: #30261f;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.draftComparison::backdrop {
+  background: #21180eb0;
+  backdrop-filter: blur(4px);
+}
+.draftComparison .compareHead,
+.draftComparison .comparePick,
+.compareGrid h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.draftComparison .compareHead {
+  position: sticky;
+  top: -1px;
+  background: #fffaf3;
+  z-index: 1;
+  padding: 4px 0 10px;
+}
+.draftComparison h2 {
+  margin: 0;
+}
+.draftComparison .compareHead button {
+  height: 44px;
+  width: 44px;
+  flex: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.draftComparison .comparePick {
+  flex-wrap: wrap;
+  margin: 8px 0 18px;
+}
+.comparePick label {
+  min-width: 0;
+  font-size: 14px;
+  color: #715d4d;
+}
+.workspace .comparePick select {
+  box-sizing: border-box;
+  margin-bottom: 0;
+  min-width: 0;
+}
+.comparePick [role="status"] {
+  background: #ffead6;
+  color: #913809;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.comparePick [data-current="true"] {
+  background: #dcf1df;
+  color: #20583c;
+}
+.compareWarning {
+  color: #96400c;
+}
+.draftComparison .compareGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.compareGrid > [role="region"] {
+  background: #f5ecdf;
+  border-radius: 14px;
+  min-width: 0;
+  max-height: 56dvh;
+  overflow: auto;
+  padding: clamp(13px, 1.6vw, 22px);
+  border: 1px solid #e5d6c3;
+}
+.compareGrid > [role="region"]:nth-child(2) {
+  background: white;
+}
+.compareGrid > [role="region"]:last-child {
+  background: #edf3eb;
+}
+.compareGrid h3 {
+  margin: 0 0 18px;
+  justify-content: start;
+  font-size: 17px;
+}
+.compareGrid .finding + .finding {
+  border-top: 1px solid #c6d5c1;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.workspace .compareGrid p {
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+.workspace .compareGrid details {
+  margin: 8px 0;
+  font-size: 14px;
+}
+.workspace .draftComparison small {
+  line-height: 1.5;
+}
+.workspace .compareGrid [tabindex]:focus-visible {
+  outline: 3px solid #ad400b;
+  outline-offset: -3px;
+}
+@media (max-width: 800px) {
+  .draftComparison .compareGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .compareGrid > [role="region"] {
+    max-height: none;
+    overflow: visible;
+  }
+}

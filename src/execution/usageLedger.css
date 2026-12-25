@@ -1,0 +1,75 @@
+.ledger {
+  padding: clamp(14px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .top {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.ledger h2 {
+  margin: 0;
+}
+.ledger small {
+  display: block;
+  color: #705f51;
+  font-weight: 450;
+  line-height: 1.45;
+}
+.ledger summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.ledger .usagePeople[open] > summary {
+  margin-bottom: 10px;
+}
+.ledger .usagePeople {
+  margin-block: 18px;
+}
+.ledger ul {
+  padding: 0;
+  list-style: none;
+  margin: 10px 0;
+}
+.ledger li {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.ledger li div {
+  font-weight: 600;
+  line-height: 1.55;
+}
+.usageRecovery {
+  background: #f7f3ec;
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+.usageRecovery[data-blocked="true"] {
+  background: #fff4df;
+  border-left: 4px solid #c35413;
+}
+.usageRecovery p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.usageRecovery button {
+  margin: 6px 8px 6px 0;
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  .ledger li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ledger li strong {
+    grid-column: 1/-1;
+  }
+}

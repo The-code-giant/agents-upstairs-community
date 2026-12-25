@@ -1,0 +1,5 @@
+# AST subset only. Install wheels with --no-deps into the existing test environment.
+graphifyy==0.9.130
+networkx==3.5
+tree-sitter==0.25.2
+tree-sitter-python==0.25.0

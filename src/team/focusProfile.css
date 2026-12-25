@@ -1,0 +1,578 @@
+.studioShell .officeLayout.focusWide {
+  grid-template-columns: var(--split) 18px minmax(0, 1fr) var(--review-width);
+}
+.focusWide .deskTools {
+  grid-column: 3/-1;
+}
+.focusTasks {
+  grid-column: 4;
+  grid-row: 2;
+  contain: size;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: clamp(16px, 1.45vw, 26px);
+  margin-left: 16px;
+  border: 1px solid #e3d3c1;
+  border-radius: 18px;
+  background: #fffdf9;
+  color: #30251f;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.focusTasks header,
+.focusTasks button,
+.focusFacts summary,
+.focusFacts button,
+.hqPerson .processingTrigger,
+.processingCard footer,
+.processingCard button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.focusTasks header {
+  font-weight: 650;
+  color: #644939;
+  margin-bottom: 16px;
+}
+.focusTasks header span,
+.focusTasks .taskStatus {
+  padding: 4px 10px;
+  border-radius: 18px;
+  background: #eeeed7;
+  color: #4f512a;
+  font-size: 13px;
+  font-weight: 600;
+}
+.focusTasks header span {
+  margin-left: auto;
+}
+.focusTasks select {
+  width: 100%;
+  max-width: 100%;
+  padding: 9px;
+  border: 1px solid #e3d3c1;
+  border-radius: 10px;
+  font: inherit;
+  background: #fffbf5;
+}
+.focusTasks h3.assignmentTitle {
+  font-size: clamp(18px, 1.4vw, 21px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  text-wrap: pretty;
+}
+.focusTasks .assignmentContext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.assignmentContext details[open] {
+  flex-basis: 100%;
+}
+.assignmentContext summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8c390f;
+}
+.assignmentContext summary:focus-visible {
+  outline: 2px solid #ae400c;
+  outline-offset: 2px;
+}
+.focusTasks .assignmentContext p {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 2px 0 0;
+}
+.focusTasks h3,
+.processingCard h3 {
+  font-size: 22px;
+  line-height: 1.19;
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.focusTasks h4,
+.focusFacts h4 {
+  font-size: 14px;
+  margin: 15px 0 5px;
+}
+.focusTasks p,
+.focusFacts p {
+  margin: 6px 0 12px;
+  color: #604e40;
+}
+.focusTasks ol {
+  display: flex;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+}
+.focusTasks li {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  font-size: 12px;
+  color: #736353;
+}
+.focusTasks li:before {
+  display: block;
+  content: "";
+  height: 11px;
+  width: 11px;
+  margin: 0 auto 6px;
+  border: 2px solid #d6c9bb;
+  border-radius: 50%;
+  background: #fffdf9;
+  position: relative;
+  z-index: 1;
+}
+.focusTasks li:not(:last-child):after {
+  content: "";
+  height: 2px;
+  position: absolute;
+  width: 100%;
+  left: 50%;
+  top: 7px;
+  background: #d6c9bb;
+}
+.focusTasks li[data-past="true"]:before,
+.focusTasks li[data-past="true"]:after {
+  background: #647133;
+  border-color: #647133;
+}
+.focusTasks li[aria-current] {
+  font-weight: 700;
+  color: #4b591c;
+}
+.focusTasks li[aria-current]:before {
+  border-color: #68782d;
+  box-shadow: 0 0 0 3px #e8ebcd;
+}
+.focusTasks dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  padding: 14px 0;
+  border-block: 1px solid #ede1d6;
+}
+.focusTasks dt {
+  color: #756151;
+}
+.focusTasks dd {
+  text-align: right;
+  margin: 0;
+  font-weight: 600;
+}
+.focusTasks .waitingReason {
+  padding: 12px;
+  background: #f8f0e7;
+  border-radius: 12px;
+}
+.focusTasks button,
+.processingCard button {
+  font-weight: 600;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e6d2be;
+  background: #fffaf2;
+  color: #8a3610;
+}
+.focusTasks button {
+  width: 100%;
+  margin-top: 12px;
+}
+.focusTasks button.reviewRequest {
+  background: #b93b09;
+  color: white;
+  border: 0;
+}
+.focusTasks button svg,
+.focusFacts svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.focusTasks button:hover,
+.processingCard button:hover {
+  filter: brightness(0.96);
+}
+.focusLayout .viewContent {
+  scrollbar-width: thin;
+}
+.focusWide .viewContent {
+  contain: size;
+  max-height: none;
+  padding: 18px;
+}
+.focusWide .focusAssigned,
+.focusWide .viewActions,
+.focusLayout .focusRole,
+.focusLayout .focusRole + .skillPills {
+  display: none;
+}
+.focusWide .viewHero {
+  display: block;
+  position: relative;
+  background: none;
+  padding: 0;
+}
+.focusWide .viewHero .orgPortrait {
+  margin: -18px -18px 15px;
+  width: calc(100% + 36px);
+  height: clamp(136px, 20vh, 205px);
+  border-radius: 0;
+  background: url("../headquarters.png") 49% 43%/260% auto no-repeat;
+}
+.focusWide .viewHero .orgPortrait i {
+  width: 220px;
+  height: 440px;
+  margin: 0 auto;
+  filter: drop-shadow(2px 3px 5px #643b2244);
+}
+.focusWide .viewHero small {
+  margin-bottom: 4px;
+}
+.focusWide .viewHero span:not(.orgPortrait) {
+  display: block;
+  margin-top: 6px;
+  color: #674e3c;
+}
+.focusLayout .viewHero + p {
+  margin: 9px 0 0;
+  font-size: 14px;
+}
+.focusLayout .seeGroup {
+  font-size: 13px;
+}
+.focusFacts {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 10px;
+}
+.focusFacts summary,
+.focusFacts .profileSettings,
+.focusLayout .focusIdentity summary {
+  background: none;
+  color: #362b25;
+  font-size: 14px;
+  line-height: 1.35;
+  margin: 0;
+  padding: 11px 8px;
+  width: 100%;
+  list-style: none;
+  text-align: left;
+  font-weight: 600;
+}
+.focusFacts summary::-webkit-details-marker {
+  display: none;
+}
+.focusFacts summary small,
+.profileSettings svg:last-child {
+  margin-left: auto;
+}
+.focusFacts summary:hover,
+.focusFacts summary:focus-visible,
+.focusFacts button:hover,
+.focusLayout .focusIdentity summary:hover {
+  background: #f8eee1;
+  border-radius: 9px;
+}
+.focusFacts details[open] summary,
+.focusLayout .focusIdentity[open] summary {
+  background: #f9e6d5;
+  color: #923810;
+  border-radius: 8px;
+  box-shadow: inset 3px 0 #b74011;
+}
+.focusFacts details[open] {
+  margin-bottom: 14px;
+}
+.focusFacts details > *:not(summary) {
+  margin: 10px 8px;
+}
+.focusFacts button {
+  font-size: 14px;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #9b370c;
+}
+.focusFacts .profileModel {
+  padding: 0 8px;
+}
+.focusLayout .focusIdentity {
+  margin-top: 8px;
+  border-top: 1px solid #ebdece;
+}
+.focusLayout .focusIdentity[open] {
+  padding-bottom: 8px;
+}
+.focusLayout .focusIdentity h3 {
+  margin-top: 10px;
+}
+.hqPerson .processingTrigger {
+  font-size: 13px;
+  color: #993b18;
+  border-radius: 10px;
+  background: #fff3e5;
+  min-height: 36px;
+}
+.processingCard {
+  color: #382a1f;
+  background: #fffcf7;
+  max-width: min(390px, 90vw);
+  border-radius: 20px;
+  padding: 23px;
+  border: 1px solid #ddcbb7;
+  font-size: 15px;
+  line-height: 1.45;
+  box-shadow: 0 18px 66px #321a0d35;
+  overflow-wrap: anywhere;
+  margin: auto;
+}
+.processingCard::backdrop {
+  background: #40201036;
+}
+.processingCard footer {
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.processingCard small {
+  color: #6c5542;
+}
+.hqDesk {
+  container-type: inline-size;
+}
+@container (max-width:445px) {
+  .hqPerson .processingTrigger span {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  .focusLayout .viewContent {
+    max-height: none;
+    min-height: 0;
+  }
+  .focusLayout .viewHero {
+    padding: 12px;
+  }
+}
+
+/* Keep the employee's identity in sight when opening a specific control. */
+.orgInspector .linkedEmployee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff8ed;
+  margin: -26px -26px 14px;
+  padding: 9px 18px;
+  border-bottom: 1px solid #dfcebc;
+  position: sticky;
+  top: -26px;
+  z-index: 3;
+  overflow-wrap: anywhere;
+}
+.orgInspector .linkedEmployee button {
+  margin: 0 0 0 auto;
+}
+.orgInspector .orgClose[hidden] {
+  display: none;
+}
+.focusLayout .profileStatusLine {
+  display: flex;
+  gap: 6px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.profileStatusLine .profileState {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  background: #ffebcd;
+  color: #803c0b;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+.profileStatusLine .profileState:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.profileStatusLine .profileState[data-ready="true"] {
+  background: #e9edd6;
+  color: #425426;
+}
+.focusLayout .profileStatusLine .seeGroup {
+  margin: 0;
+  padding: 5px 0;
+  min-height: 30px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.focusLayout .focusIdentity summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.focusLayout .focusIdentity summary::-webkit-details-marker {
+  display: none;
+}
+.focusLayout .focusIdentity {
+  padding-top: 8px;
+}
+.focusLayout .focusFacts {
+  margin-top: 0;
+}
+.focusLayout :is(.focusIdentity, .focusFacts) summary svg,
+.focusLayout .profileSettings svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.focusWide .viewHero .orgPortrait {
+  height: clamp(132px, 20dvh, 212px);
+  margin-bottom: 12px;
+}
+.focusWide .viewHero .orgPortrait i {
+  width: clamp(150px, 23dvh, 216px);
+  height: auto;
+  aspect-ratio: 1/2;
+}
+.focusWide .viewHero h2 {
+  font-size: clamp(22px, 1.8vw, 30px);
+}
+.focusWide .viewHero + p {
+  margin-top: 6px;
+}
+.focusLayout .focusFacts details > button {
+  padding: 8px 0;
+  min-height: 36px;
+}
+.orgInspector .linkedEmployee .resumeMessage {
+  display: block;
+  margin: 2px 0 0;
+  padding: 4px 0;
+  background: transparent;
+  font-size: 13px;
+  color: #94350d;
+  text-align: left;
+}
+.focusWide .profileStatusLine {
+  margin: 5px 0;
+  gap: 2px 10px;
+}
+.focusWide .focusIdentity {
+  margin: 4px 0 0;
+  padding-top: 4px;
+}
+.focusWide .focusIdentity summary,
+.focusWide .focusFacts summary,
+.focusWide .focusFacts .profileSettings {
+  min-height: 34px;
+  padding: 6px 8px;
+}
+
+/* Keep the same form mounted as Focus moves between one and two panes. */
+.studioShell .focusWide .hqDesk:has(.responding .requestPanel) {
+  position:relative;
+  grid-column:3/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--review-width);
+  grid-template-rows:auto auto minmax(0,1fr);
+}
+.focusWide .hqDesk:has(.responding .requestPanel) > * {grid-column:1}
+.focusWide .hqDesk:has(.responding .requestPanel) ~ .focusTasks {display:none}
+.focusWide .conversation.responding .requestPanel {
+  position:absolute;
+  grid-column:2/3;
+  inset:0;
+  border-left:1px solid #e5d6c7;
+  background:#fff9f1;
+  padding:16px;
+}
+.focusWide .requestPanel .requestTop {
+  background:none;
+  border:0;
+  border-bottom:1px solid #e6d7c8;
+  border-radius:0;
+  padding:0 0 10px;
+}
+.focusWide .requestBody > strong {font-size:20px;letter-spacing:-.03em}
+.focusWide .hqTabs button {padding:6px 2px;min-height:34px}
+.focusWide .suggestions > strong {display:none}
+.focusWide .conversation .requestBar {padding:6px 12px}
+.focusWide .conversation .requestBar small {margin:0}
+.focusWide .focusTasks header {margin-bottom:6px}
+.focusWide .focusTasks h3 {margin-top:6px}
+.focusWide .focusTasks ol {margin:16px 0}
+
+.focusWide .viewHero .orgPortrait {
+  background: url("../assets/shared-studio.png") 58% 36%/cover no-repeat;
+  height:clamp(140px,22dvh,230px);
+}
+.focusWide .viewHero .orgPortrait i {
+  width:clamp(176px,25dvh,270px);
+  filter:drop-shadow(3px 4px 6px #421f0c42);
+}
+.focusWide .requestBody:has(.ownerAnswer[data-report=true]) {
+  padding-top:10px;
+}
+.focusWide .requestPanel:has(.localPreview) .requestTop {
+  padding-bottom:6px;
+}
+.focusWide .requestPanel:has(.localPreview) .ownerAnswer>small:first-of-type {
+  font-size:11px;
+}
+
+/* Reading view. Keep the same chat and private review mounted during resizing. */
+.studioShell .officeLayout.focusDuo {
+  grid-template-columns: var(--split) 18px minmax(0,1fr);
+}
+.focusDuo .viewContent { display:none }
+.studioShell .focusDuo .hqDesk { grid-column:1 }
+.focusDuo .focusTasks {grid-column:3; margin:0; padding:clamp(20px,2vw,40px)}
+.focusDuo .officeDivider {z-index:1}
+.focusDuo .focusTasks h3:not(.assignmentTitle) {font-size:clamp(24px,2vw,36px)}
+.focusDuo .focusTasks header {margin-bottom:20px}
+.focusDuo .focusScene {
+  flex:none;
+  height:clamp(100px,17dvh,230px);
+  background:url("../assets/shared-studio.png") center 40%/cover;
+  overflow:hidden;
+}
+.focusDuo .focusScene .orgPortrait {
+  margin:auto;
+  display:block;
+  height:100%;
+  width:clamp(140px,24dvh,300px);
+  border-radius:0;
+  background:transparent!important;
+  filter:drop-shadow(3px 3px 5px #50280242);
+}
+.focusDuo .focusScene .orgPortrait i {width:100%; height:auto; aspect-ratio:1/2; margin:0}
+.studioShell .focusDuo .hqDesk:has(.responding .requestPanel) {
+  grid-column:1/-1;
+  grid-template-columns:var(--split) 18px minmax(0,1fr);
+  grid-template-rows:auto auto auto minmax(0,1fr);
+}
+.focusDuo .conversation.responding .requestPanel {
+  grid-column:3/4;
+  padding:clamp(14px,1.25vw,24px);
+}
+.focusWide.focusDuo .requestPanel .requestTop > strong {font-size:clamp(24px,2vw,36px);letter-spacing:-.04em}
+@media (max-height:780px) {
+  .focusDuo .focusScene {height:84px}
+  .focusDuo .focusScene .orgPortrait {width:120px}
+}

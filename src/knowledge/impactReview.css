@@ -1,0 +1,134 @@
+dialog.impactReview[open] {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(490px, 94vw);
+  max-width: 94vw;
+  max-height: 90dvh;
+  border-radius: 20px;
+  border: 1px solid #decab7;
+  color: #30251e;
+  background: #fffaf4;
+  padding: 0;
+  box-shadow: 0 18px 90px #39220f38;
+  margin: auto;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.impactReview::backdrop {
+  background: #261e165e;
+  backdrop-filter: blur(3px);
+}
+.impactReview header,
+.impactReview footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  flex: none;
+}
+.impactReview header {
+  justify-content: flex-start;
+  border-bottom: 1px solid #ebddcb;
+  color: #a53608;
+}
+.workspace .impactReview h3 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  color: #241f19;
+}
+.impactBody {
+  overflow: auto;
+  padding: 18px 22px;
+  overscroll-behavior: contain;
+}
+.impactReview .impactBody p {
+  font-size: 15px;
+  margin: 12px 0;
+  color: #47362b;
+}
+.impactReview .impactBody h4 {
+  margin: 15px 0 4px;
+}
+.impactReview small {
+  display: block;
+  color: #6d5846;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.impactPeople {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.impactReview blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  border-left: 3px solid #dd5e20;
+  background: #f9ede0;
+}
+.impactReview .impactWarning {
+  margin: 6px 12px;
+  padding: 10px;
+  background: #ffebd7;
+  color: #832c0b;
+  border-radius: 8px;
+}
+.impactReview .impactBudget {
+  background: #eff0e3;
+  padding: 13px;
+  border-radius: 10px;
+  color: #394426;
+  font-size: 14px;
+}
+.impactReview dl > div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ebddcb;
+  padding: 6px 0;
+  font-size: 14px;
+  gap: 8px;
+}
+.impactReview dd {
+  margin: 0;
+  text-align: right;
+}
+.impactReview footer {
+  margin: 0;
+  border-top: 1px solid #ebddcb;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.workspace .impactReview footer button {
+  margin: 0;
+  min-height: 42px;
+}
+@media (max-width: 480px) {
+  .impactReview header,
+  .impactReview footer,
+  .impactBody {
+    padding: 14px;
+  }
+  .impactReview footer {
+    gap: 6px;
+  }
+  .workspace .impactReview footer button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+.impactReview .handoverBrief {
+  background: #f2f5eb;
+  color: #334526;
+  margin-block: 12px;
+  border-radius: 12px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.impactReview .handoverBrief p { margin: 6px 0 10px; }
+.impactReview .handoverBrief summary { cursor: pointer; font-weight: 650; }

@@ -1,0 +1,68 @@
+.teamSettings {
+  --setting-inset: clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(12px, 2vw, 24px);
+}
+.teamSettings > .panel {
+  margin: 0;
+}
+.teamSettings .top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 16px var(--setting-inset);
+}
+.teamSettings .top h2 {
+  align-items: baseline;
+  text-wrap: balance;
+}
+.teamSettings .top h2 svg {
+  height: 18px;
+  align-self: flex-start;
+  margin-top: 3px;
+}
+.teamSettings .tag {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.teamSettingBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px var(--setting-inset) 20px;
+}
+.teamSettingBody > p {
+  max-width: 80ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.teamSettings small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.teamSettingBody > .btn {
+  justify-self: start;
+  font-size: 14px;
+  min-height: 44px;
+  padding-inline: 14px;
+}
+.teamSettings .job {
+  border-top: 1px solid var(--line);
+  padding: 16px var(--setting-inset);
+}
+.teamSettingBody > form {
+  padding: 16px 0 0;
+  background: transparent;
+}
+.teamSettingBody > form label {
+  font-size: 14px;
+}

@@ -1,0 +1,83 @@
+.companyTools {
+  padding: 1rem;
+  border: 1px solid #e4d3bf;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.companyTools summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.companyTools label:not(.companyToolsCheck) {
+  display: grid;
+  gap: 0.25rem;
+  margin-block: 0.6rem;
+}
+.companyTools input:not([type="checkbox"]),
+.companyTools select {
+  max-width: 100%;
+}
+.companyToolsCheck {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+  margin-block: 1rem;
+}
+.companyTools button {
+  margin-right: 0.5rem;
+}
+.companyToolsRefresh {
+  margin-block: 0.75rem;
+}
+.companyTools li {
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.companyTools h3 {
+  margin-top: 1.25rem;
+}
+.publicProspectResearch {
+  margin-block: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #e4d3bf;
+  border-radius: 10px;
+}
+.publicProspectResearch summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.publicProspectResearch a {
+  overflow-wrap: anywhere;
+}
+.gmailAliasBox {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #e4d3bf;
+  border-radius: 10px;
+  background: #fdf8f1;
+}
+.gmailAliasBox label {
+  margin-top: 0;
+}
+.gmailAliasBox input[type="email"] {
+  max-width: 340px;
+}
+.gmailAliasHint {
+  margin: 0.4rem 0 0.65rem;
+  font-size: 0.88rem;
+  color: #6b5442;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.gmailAliasActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.gmailAliasStatus {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2f5b42;
+}

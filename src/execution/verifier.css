@@ -1,0 +1,44 @@
+.verifier {
+  padding: clamp(16px, 2vw, 24px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.verifier summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.verifier fieldset {
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+.verifier :is(p, label, pre, ol, details) {
+  display: block;
+  margin: 12px 0;
+  line-height: 1.55;
+}
+.verifier pre {
+  background: #fbf2e6;
+  padding: 12px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  font: 14px/1.5 monospace;
+  user-select: all;
+}
+.verifier :is(input, textarea) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+}
+.verifier button {
+  max-width: 100%;
+  white-space: normal;
+  margin: 4px 6px 4px 0;
+}
+.verifier li {
+  padding: 4px 0;
+}

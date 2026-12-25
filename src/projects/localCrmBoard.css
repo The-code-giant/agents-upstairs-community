@@ -1,0 +1,1168 @@
+/* Local CRM Board — Warm Illustrated Agents Upstairs Pipeline Surface */
+
+.crmBoardRoot {
+  container: crm-board / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  width: 100%;
+  color: #372719;
+}
+
+.crmBoardRoot :focus-visible {
+  outline: 2.5px solid #b84a14;
+  outline-offset: 2px;
+}
+
+/* ---------- KPI Summary Strip ---------- */
+
+.crmKpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.crmKpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffcf8 0%, #faf3e8 100%);
+  border: 1px solid #e3d8c9;
+  box-shadow: 0 1px 2px rgba(83, 54, 23, 0.04);
+  min-width: 0;
+}
+
+.crmKpiCard[data-tone="ok"] {
+  background: linear-gradient(180deg, #fbfdf9 0%, #eef5ec 100%);
+  border-color: #cde0c9;
+}
+
+.crmKpiCard[data-tone="accent"] {
+  background: linear-gradient(180deg, #fffbf6 0%, #faede0 100%);
+  border-color: #e9ccb1;
+}
+
+.crmKpiLabel {
+  font-size: 12px;
+  font-weight: 620;
+  color: #705a48;
+  letter-spacing: -0.01em;
+}
+
+.crmKpiValue {
+  font-size: 24px;
+  font-weight: 740;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: #372719;
+}
+
+.crmKpiCard[data-tone="ok"] .crmKpiValue {
+  color: #2f5b42;
+}
+
+.crmKpiCard[data-tone="accent"] .crmKpiValue {
+  color: #b84a14;
+}
+
+.crmKpiSub {
+  font-size: 11.5px;
+  color: #77604e;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Toolbar ---------- */
+
+.crmToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.crmSearchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 440px;
+  margin: 0;
+}
+
+.crmSearchIcon {
+  position: absolute;
+  left: 12px;
+  color: #7b604d;
+  pointer-events: none;
+}
+
+.crmSearchInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  margin: 0;
+  padding: 7px 32px 7px 36px;
+  border-radius: 10px;
+  border: 1px solid #d9c8b5;
+  background: #fffcf8;
+  color: #372719;
+  font-size: 13.5px;
+  line-height: 1.3;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.crmSearchInput::placeholder {
+  color: #8f7764;
+}
+
+.crmSearchInput:hover {
+  border-color: #c7af97;
+}
+
+.crmSearchClear {
+  position: absolute;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #7a614e;
+  cursor: pointer;
+}
+
+.crmSearchClear:hover {
+  background: #efe3d4;
+  color: #372719;
+}
+
+.crmToolbarRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* CSP-safe select wrapper (Lucide ChevronDown, zero data:image/svg+xml) */
+.crmSelectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.crmBoardRoot .crmSelectWrap select,
+.crmBoardRoot .crmSelectWrap select:not([multiple]):not([size]) {
+  display: inline-block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  height: 38px;
+  margin: 0;
+  padding: 7px 32px 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #d9c8b5;
+  background-color: #fffcf8;
+  background-image: none;
+  color: #372719;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.25;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+.crmSelectWrap select::picker-icon {
+  display: none;
+}
+
+.crmSelectWrap select:hover:not(:disabled) {
+  background-color: #fdf4ea;
+  border-color: #c5ad96;
+}
+
+.crmSelectWrap select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.crmSelectFull {
+  width: 100%;
+}
+
+.crmSelectChevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #705a48;
+  pointer-events: none;
+}
+
+.crmViewSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #f3e9dc;
+  border: 1px solid #e3d4c2;
+}
+
+.crmViewBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #67503e;
+  font-size: 12.5px;
+  font-weight: 620;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.crmViewBtn:hover {
+  background: #eadcd0;
+  color: #372719;
+}
+
+.crmViewBtn[aria-pressed="true"] {
+  background: #fffcf8;
+  color: #a83c0c;
+  border-color: #dfc4a7;
+  box-shadow: 0 1px 2px rgba(83, 54, 23, 0.08);
+}
+
+.crmAddBtn {
+  min-height: 38px;
+}
+
+.crmFilterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #faf3e8;
+  border: 1px solid #e9dccb;
+  font-size: 12.5px;
+  color: #6b5442;
+}
+
+.crmLinkBtn {
+  border: 0;
+  background: transparent;
+  color: #b84a14;
+  font-size: 12.5px;
+  font-weight: 650;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.crmLinkBtn:hover {
+  text-decoration: underline;
+}
+
+.crmAlert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: #fdf2ec;
+  border: 1px solid #e9c2b1;
+  color: #8f2d18;
+  font-size: 13px;
+  font-weight: 560;
+}
+
+.crmAlertClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8f2d18;
+  cursor: pointer;
+  flex: none;
+}
+
+.crmAlertClose:hover {
+  background: rgba(143, 45, 24, 0.1);
+}
+
+/* ---------- Inline Add / Edit Lead Form ---------- */
+
+.crmBoardRoot form.crmLeadForm,
+.crmLeadForm {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #fffcf7 0%, #faf2e6 100%);
+  border: 1px solid #dfc8af;
+  box-shadow: 0 4px 16px rgba(83, 54, 23, 0.06);
+  min-width: 0;
+}
+
+.crmLeadFormHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.crmLeadFormHead h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #2b1e14;
+}
+
+.crmLeadFormHead p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #6d5745;
+  line-height: 1.45;
+}
+
+.crmFormGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.crmField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  min-width: 0;
+}
+
+.crmField > span {
+  font-size: 12px;
+  font-weight: 640;
+  color: #5b4534;
+}
+
+.crmField input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #d8c7b3;
+  background: #ffffff;
+  color: #372719;
+  font-size: 13.5px;
+}
+
+.crmField input:disabled {
+  background: #f3ece2;
+  color: #776250;
+  cursor: not-allowed;
+}
+
+.crmFormActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* ---------- Empty State ---------- */
+
+.crmEmptyBoard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 20px 22px;
+  border-radius: 15px;
+  background: #fffaf3;
+  border: 1px dashed #d8c4ad;
+  color: #6b5544;
+}
+
+.crmEmptyBoard > svg {
+  color: #b84a14;
+  flex: none;
+}
+
+.crmEmptyBoard > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.crmEmptyBoard strong {
+  display: block;
+  font-size: 14.5px;
+  color: #2e2015;
+  margin-bottom: 3px;
+}
+
+.crmEmptyBoard p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+/* ---------- Pipeline Board ---------- */
+
+.crmPipelineGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 11px;
+  align-items: start;
+  min-width: 0;
+}
+
+.crmPipelineGrid[data-single="true"] {
+  display: block;
+}
+
+.crmPipelineGrid[data-single="true"] .crmCardList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.crmStageCol {
+  --stage-tone: #6d5742;
+  --stage-wash: #f4ece1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 15px;
+  background: var(--stage-wash);
+  border: 1px solid color-mix(in srgb, var(--stage-tone) 15%, transparent);
+  min-width: 0;
+}
+
+.crmStageCol[data-stage="Research"] {
+  --stage-tone: #6d5742;
+  --stage-wash: #f4ece1;
+}
+
+.crmStageCol[data-stage="Qualified"] {
+  --stage-tone: #366048;
+  --stage-wash: #e8f0e6;
+}
+
+.crmStageCol[data-stage="Contacted"] {
+  --stage-tone: #2b5c6e;
+  --stage-wash: #e6f0f3;
+}
+
+.crmStageCol[data-stage="Proposal ready"] {
+  --stage-tone: #b84a14;
+  --stage-wash: #fae9da;
+}
+
+.crmStageCol[data-stage="On hold"] {
+  --stage-tone: #855615;
+  --stage-wash: #f8efd9;
+}
+
+.crmStageCol[data-stage="Closed"] {
+  --stage-tone: #465848;
+  --stage-wash: #eaece7;
+}
+
+.crmStageHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 3px 4px;
+  min-width: 0;
+}
+
+.crmStageDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stage-tone);
+  flex: none;
+}
+
+.crmStageHeader h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--stage-tone);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.crmColCount {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--stage-tone);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.crmColEmpty {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--stage-tone);
+  opacity: 0.85;
+  border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--stage-tone) 30%, transparent);
+}
+
+.crmCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+/* ---------- Lead Card ---------- */
+
+.crmLeadCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fffcf8;
+  border: 1px solid #e3d8c9;
+  box-shadow: 0 1px 3px rgba(83, 54, 23, 0.05);
+  min-width: 0;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.crmLeadCard:hover {
+  border-color: color-mix(in srgb, var(--stage-tone) 48%, #d4c3b0);
+  box-shadow: 0 3px 10px rgba(83, 54, 23, 0.08);
+}
+
+.crmCardHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.crmCardCompany {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #372719;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.crmDomainLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #f6eee3;
+  border: 1px solid #e7dac9;
+  color: #77553b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.3;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.crmDomainLink:hover {
+  background: #efe2d1;
+  color: #b84a14;
+  border-color: #d9be9f;
+}
+
+.crmDomainLink svg {
+  flex: none;
+}
+
+.crmCardFit {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: #5a4636;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.crmCardNext {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.42;
+  color: #372719;
+  overflow-wrap: anywhere;
+}
+
+.crmNextTag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #f2e8db;
+  color: #6b523e;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex: none;
+}
+
+.crmMetaChips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.crmMetaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f7efe5;
+  border: 1px solid #eadcc9;
+  color: #6b5442;
+  font-size: 11px;
+  font-weight: 560;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Linked Outreach Draft Pill & Drawer ---------- */
+
+.crmDraftWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crmDraftPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #e4c0a0;
+  background: #fff2e4;
+  color: #9e390c;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.crmDraftPill:hover {
+  background: #fde6cf;
+  border-color: #d6a479;
+}
+
+.crmDraftPill[data-tone="sent"] {
+  background: #e8f1e6;
+  border-color: #c5d9c0;
+  color: #2d5a41;
+}
+
+.crmDraftPill[data-tone="sent"]:hover {
+  background: #dcead9;
+}
+
+.crmDraftPill svg {
+  flex: none;
+}
+
+.crmDraftDrawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fff8ef;
+  border: 1px solid #e6d5c0;
+  min-width: 0;
+}
+
+.crmDraftItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.crmDraftItem + .crmDraftItem {
+  padding-top: 8px;
+  border-top: 1px solid #ede1d2;
+}
+
+.crmDraftMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.crmDraftStatus {
+  font-weight: 700;
+  color: #9e390c;
+}
+
+.crmDraftStatus[data-tone="sent"] {
+  color: #2d5a41;
+}
+
+.crmDraftOp {
+  color: #77604d;
+  overflow-wrap: anywhere;
+}
+
+.crmDraftFields {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.crmDraftFields > div {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.crmPipeline .crmDraftFields > div {
+  flex-direction: column;
+  gap: 1px;
+}
+
+.crmDraftFields dt {
+  font-weight: 680;
+  color: #6b5340;
+  flex: none;
+}
+
+.crmDraftFields dd {
+  margin: 0;
+  color: #372719;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.crmDraftSnippet {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #5e4a3a;
+  overflow-wrap: anywhere;
+}
+
+.crmAutomationsBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #dec7ae;
+  background: #fffcf8;
+  color: #9e390c;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.crmAutomationsBtn:hover {
+  background: #f9ecde;
+  border-color: #cfa982;
+}
+
+.crmDraftActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.crmSendDraftBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #9f3c0d;
+  background: #b84a14;
+  color: #fffcf8;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.crmSendDraftBtn:hover:not(:disabled) {
+  background: #9f3c0d;
+}
+
+.crmSendDraftBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.crmDismissDraftBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid #dec7ae;
+  background: #fffcf8;
+  color: #6b5340;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.crmDismissDraftBtn:hover:not(:disabled) {
+  background: #f3e8da;
+  color: #372719;
+}
+
+.crmProposalRow {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.crmProposalBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #dfb996;
+  background: #fff4e8;
+  color: #9e390c;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.crmProposalBtn:hover:not(:disabled) {
+  background: #fde7d0;
+  border-color: #c99464;
+}
+
+.crmProposalBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.crmProposalStartedBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #c2d9be;
+  background: #e8f2e6;
+  color: #2c5b41;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.crmProposalStartedBtn:hover {
+  background: #dcead9;
+}
+
+.crmViewProposalBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #9f3c0d;
+  background: #b84a14;
+  color: #fffcf8;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease;
+}
+
+.crmViewProposalBtn:hover {
+  background: #9f3c0d;
+}
+
+/* ---------- Card Footer Controls ---------- */
+
+.crmCardFooter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px solid #f0e6d9;
+  min-width: 0;
+}
+
+.crmCardStageWrap {
+  flex: 1 1 124px;
+  min-width: 0;
+}
+
+.crmBoardRoot .crmCardStageWrap select,
+.crmBoardRoot .crmCardStageWrap select:not([multiple]):not([size]) {
+  min-height: 0;
+  height: 30px;
+  padding: 4px 23px 4px 8px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background-color: #faf4eb;
+  background-image: none;
+  border-color: #e2d3c1;
+}
+
+.crmCardStageWrap .crmSelectChevron {
+  right: 7px;
+}
+
+.crmEditBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid #e2d3c1;
+  background: #f5ede2;
+  color: #4f3a29;
+  font-size: 12px;
+  font-weight: 620;
+  cursor: pointer;
+  flex: none;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.crmEditBtn:hover {
+  background: #eaded0;
+  border-color: #cfb9a1;
+  color: #291c12;
+}
+
+/* ---------- List View ---------- */
+
+.crmListView {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.crmListRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fffcf8;
+  border: 1px solid #e3d8c9;
+  box-shadow: 0 1px 2px rgba(83, 54, 23, 0.04);
+  min-width: 0;
+}
+
+.crmListRow:hover {
+  border-color: #cfb498;
+}
+
+.crmListMain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.crmListTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.crmListControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: none;
+  width: 280px;
+  max-width: 100%;
+}
+
+/* ---------- Responsive Container Queries ---------- */
+
+@container crm-board (max-width: 1240px) {
+  .crmPipelineGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container crm-board (max-width: 800px) {
+  .crmFormGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crmPipelineGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .crmListRow {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .crmListControls {
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid #f0e6d9;
+  }
+}
+
+@container crm-board (max-width: 560px) {
+  .crmKpiGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .crmKpiCard {
+    padding: 12px 13px;
+  }
+  .crmKpiValue {
+    font-size: 21px;
+  }
+  .crmSearchWrap {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .crmToolbarRight {
+    width: 100%;
+  }
+  .crmToolbarRight > .crmSelectWrap {
+    flex: 1 1 130px;
+  }
+  .crmAddBtn {
+    flex: 1 1 auto;
+  }
+  .crmFormGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crmPipelineGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crmLeadForm {
+    padding: 14px;
+  }
+  .crmColEmpty {
+    padding: 12px 8px;
+  }
+}

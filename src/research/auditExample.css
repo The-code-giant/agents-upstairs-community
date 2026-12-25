@@ -1,0 +1,174 @@
+.workspace .tryAudit {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: auto;
+  min-height: 44px;
+  background: #fae6d3;
+  color: #913408;
+}
+#practiceSlot:empty { display: none; }
+.workPage:has(#practiceSlot > .auditExample) {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0,1fr);
+  grid-template-columns: minmax(0,1fr);
+}
+.workPage:has(#practiceSlot > .auditExample) > :is(.inner,.pageCrumb) { display: none; }
+.workPage #practiceSlot.workspace:not(:empty) { margin: 0; min-height: 0; display: block; }
+.workspace .auditExample {
+  height: 100%;
+  padding: 0 clamp(10px, 1.5vw, 24px) 16px;
+  box-sizing: border-box;
+  color: #271f19;
+  background: #fffaf3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 64px;
+}
+.auditExample .practiceHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 10px 0;
+  border-bottom: 1px solid #e3d4c5;
+  background: #fffaf3;
+}
+.practiceHeading strong {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+.practiceHeading small {
+  display: block;
+  font-size: 13px;
+}
+.workspace .practiceHeading button {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; max-width: 45%; white-space: normal; overflow-wrap: anywhere;
+  min-width: 44px;
+  min-height: 44px;
+}
+.auditExample .workEvidence article {
+  scroll-margin-block: 16px;
+}
+.auditExample .workEvidence article:focus-visible {
+  outline: 2px solid #ba440d;
+  outline-offset: 5px;
+}
+.auditExample .workEvidence article p[role="status"] {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .workspace .tryAudit {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+    margin: 0 0 8px;
+  }
+  .auditExample .practiceHeading {
+    padding: 6px 0;
+  }
+}
+.workspace .auditExample .reviewShortcuts button[aria-pressed="true"] {
+  background: #a93708;
+  color: white;
+}
+@media (min-width: 1120px) {
+  .auditExample .practiceHeading > div {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .auditExample .practiceHeading {
+    padding: 4px 0;
+  }
+  .workspace .auditExample {
+    padding: 0;
+  }
+  .auditExample .practiceHeading {
+    padding-inline: 22px;
+  }
+  .auditExample > :is(p, [role="alert"]) {
+    margin: 24px;
+  }
+  .workspace .auditExample .workGrid {
+    margin: 0;
+    gap: 0;
+  }
+  .workspace .auditExample .workGrid .projectPicker {
+    padding: 20px 14px;
+    border: 0;
+    top: 60px;
+  }
+  .workspace .auditExample .workGrid #goalProject {
+    min-height: calc(100dvh - 125px);
+    border: 0;
+    border-left: 1px solid #ddcbbb;
+    border-radius: 0;
+  }
+  .workspace .auditExample .workGrid .workEvidence {
+    border-radius: 0;
+    padding-block: 18px;
+  }
+
+  .workspace .auditExample .workEvidence .reviewAuthor {
+    padding: 4px 0 10px;
+    margin-bottom: 10px;
+  }
+  .workspace .auditExample .workEvidence .reviewShortcuts {
+    margin-block: 8px;
+    padding: 10px 0;
+  }
+  .workspace .auditExample .workEvidence .reviewSource {
+    margin: 8px 0;
+  }
+  .workspace .auditExample .workEvidence article > h3 {
+    margin-block: 4px;
+  }
+  .workspace .auditExample .workEvidence .workOutput {
+    margin-block: 6px;
+  }
+}
+
+.auditExample .sampleTaskBar {
+  order: -2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.auditExample .sampleTaskBar small { color: #654c39; font-size: 13px; }
+.workspace .auditExample .sampleTaskBar .backToTasks { margin: 0; }
+@media (max-width: 1020px) {
+  .studioShell .workPage:has(#practiceSlot > .auditExample) {
+    height: calc(100dvh - 64px - env(safe-area-inset-bottom));
+  }
+}
+@media (min-width:1120px) {
+  .workspace .auditExample .workGrid .workEvidence { padding-top: 6px; }
+  .workspace .auditExample .workEvidence .reviewFinding { padding: 10px 14px; margin-block: 10px; }
+  .workspace .auditExample .workEvidence .reviewFinding p { margin: 4px 0 0; }
+  .workspace .auditExample .workEvidence article h4 { margin-block: 8px 4px; }
+}
+.auditExample .practiceHeading > div { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-height: 850px) and (pointer: fine) {
+  @container workspace (min-width: 1040px) {
+    .workspace .auditExample .workEvidence .reviewAuthor .orgPortrait { width: 58px; height: 58px; }
+    .workspace .auditExample .workEvidence .reviewAuthor .orgPortrait i {
+      transform: scale(1.17);
+      margin: -4px 0 0 -22px;
+    }
+    .workspace .auditExample .workEvidence .reviewAuthor { margin-bottom: 6px; padding-block: 2px 6px; }
+    .workspace .auditExample .workEvidence .reviewAuthor small { margin-top: 1px; font-size: 13px; }
+    .workspace .auditExample .workEvidence .monthlyChart { padding-block: 6px; margin-block: 6px; }
+    .workspace .auditExample .workEvidence .reviewFinding { padding: 6px 12px; margin-block: 6px; }
+    .workspace .auditExample .workEvidence .reviewSource { margin-block: 4px; }
+    .workspace .auditExample .workEvidence .reviewShortcuts { padding-block: 6px; margin-block: 4px; }
+    .workspace .auditExample .workEvidence .sampleTaskBar button { min-height: 32px; padding-block: 4px; }
+  }
+}

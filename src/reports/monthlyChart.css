@@ -1,0 +1,114 @@
+.workspace .monthlyChart {
+  padding: 16px;
+  border: 1px solid #dfcdb9;
+  border-radius: 14px;
+  margin: 18px 0;
+  background: #fffdf8;
+  color: #35231c;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.monthlyChart figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  font-size: 17px;
+  align-items: center;
+}
+.monthlyChart figcaption span {
+  font-weight: 700;
+  color: #a0330c;
+  font-variant-numeric: tabular-nums;
+}
+.workspace .monthlyChart p,
+.workspace .monthlyChart small {
+  font-size: 13px;
+  color: #6d5947;
+  margin: 4px 0;
+}
+.workspace .monthlyChart table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 9px;
+  margin: 8px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.monthlyChart td,
+.monthlyChart th {
+  text-align: left;
+  border: 0;
+  white-space: nowrap;
+  padding: 0;
+  font-weight: 500;
+  width: 1%;
+}
+.monthlyChart td:last-child {
+  text-align: right;
+  font-weight: 650;
+}
+.monthlyChart td:nth-child(2) {
+  width: auto;
+  padding-inline: 10px;
+}
+.monthlyChart td div {
+  height: 24px;
+  background: #fcf1e6;
+  border-radius: 0 5px 5px 0;
+}
+.monthlyChart i {
+  display: block;
+  height: 100%;
+  background: #f2b38b;
+  border-radius: inherit;
+}
+.monthlyChart tr:last-child i {
+  background: #bf430f;
+}
+@container (max-width:325px) {
+  .monthlyChart tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .monthlyChart tr td:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    padding: 0;
+  }
+  .monthlyChart td div {
+    height: 16px;
+  }
+  .monthlyChart td:last-child {
+    width: auto;
+  }
+}
+.referenceFormat pre {
+  padding: 12px;
+  background: #f6ebdf;
+  border-radius: 7px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .workspace .monthlyChart {
+    margin: 10px 0;
+    padding: 12px;
+  }
+  .workspace .monthlyChart table {
+    margin: 4px 0;
+    border-spacing: 0 4px;
+  }
+  .workspace .monthlyChart tr {
+    margin-bottom: 6px;
+  }
+  .workspace .workEvidence article:has(.monthlyChart) .reviewShortcuts {
+    margin: 8px 0;
+    padding: 10px 0;
+  }
+  .workspace .workEvidence article:has(.monthlyChart) .reviewFinding {
+    padding: 9px 12px;
+  }
+}

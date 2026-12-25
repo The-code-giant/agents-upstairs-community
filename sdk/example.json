@@ -1,0 +1,34 @@
+{
+  "spec": {
+    "api": 1,
+    "publisher": "community",
+    "id": "decision-brief",
+    "version": "1.0.0",
+    "title": "Decision brief and risk review",
+    "permissions": [
+      "internal.prepare"
+    ],
+    "network": [],
+    "trigger": "manual",
+    "steps": [
+      {
+        "title": "Prepare brief",
+        "instruction": "Write a decision brief. Include the headings Evidence and Options. Label missing information explicitly.",
+        "required": [
+          "Evidence",
+          "Options"
+        ]
+      },
+      {
+        "title": "Review assumptions",
+        "instruction": "Challenge the first draft. Include sections headed Risks and Recommendation. State what evidence could change the decision.",
+        "required": [
+          "Risks",
+          "Recommendation"
+        ]
+      }
+    ]
+  },
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAycJRqSyLgDr0k3Djoa6scEOVzAWuWz1dj1LLCuZusH0=\n-----END PUBLIC KEY-----\n",
+  "signature": "ZnjSmTR/W87uJ8/YcHHdZ75Wy/gXjkBcznVJQfkx3Bp+Alew9HVfVJPyb8kPgQwRpn5otKRuXeFwBBCsHJZkCQ=="
+}

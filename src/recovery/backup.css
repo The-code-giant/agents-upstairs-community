@@ -1,0 +1,124 @@
+dialog.backupSheet {
+  background: #fffbf6;
+  color: #30241d;
+  border: 1px solid #d9c9b8;
+  border-radius: 20px;
+  width: min(580px, 95vw);
+  max-height: 92dvh;
+  padding: 0 22px 16px;
+  font: 15px/1.45 system-ui;
+  overscroll-behavior: contain;
+}
+.backupSheet::backdrop {
+  background: #25180f66;
+}
+.backupSheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fffbf6;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #e8ded3;
+}
+.backupSheet h2 {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.backupSheet fieldset {
+  min-width: 0;
+  border: 1px solid #e4d3c6;
+  border-radius: 14px;
+  margin: 16px 0;
+  padding: 14px;
+}
+.backupSheet legend {
+  font-size: 17px;
+  font-weight: 650;
+}
+.backupSheet label {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.backupSheet input {
+  width: 100%;
+  min-width: 0;
+}
+.backupSheet button {
+  background: #fff;
+  border: 1px solid #cdb9a6;
+  font-weight: 600;
+  color: inherit;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 4px 3px;
+  cursor: pointer;
+}
+.backupSheet .seal {
+  background: #b43408;
+  color: white;
+}
+.backupSheet [role="alert"] {
+  color: #9b2005;
+}
+.backupSheet [role="status"] {
+  color: #165341;
+}
+.backupSheet .historyProof {
+  border-block: 1px solid #d9c9b8;
+  padding: 0 0 12px;
+  margin: 12px 0;
+  color: #30241d;
+}
+.backupSheet .historyProof code {
+  display: block;
+  overflow-wrap: anywhere;
+  background: #f5ede1;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  user-select: all;
+}
+.backupSheet .historyProof summary {
+  margin-top: 10px;
+  cursor: pointer;
+}
+.backupSheet .backupGap {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #fff0df;
+  color: #623112;
+}
+.backupGap h3, .backupGap p, .backupGap dd { margin: 4px 0; }
+.backupGap dt { font-weight: 600; }
+.backupSheet .backupCopy { display: grid; gap: 4px; margin-top: 14px; }
+
+.backupSheet .keyHint {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #f4e9dc;
+  color: #5c3b24;
+  font: 600 13px/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.backupSheet .backupCopy {
+  border-top: 1px solid #e8d9ca;
+  padding-top: 14px;
+}
+
+.backupSheet .backupCheck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 6px 14px;
+  align-items: baseline;
+  margin: 18px 0;
+}
+.backupCheck dt { font-weight: 600; }
+.backupCheck dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 540px) {
+  .backupCheck dd { margin-bottom: 6px; }
+}

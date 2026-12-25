@@ -1,0 +1,89 @@
+.capacityGuide {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  grid-column: 1/-1;
+  padding: 16px 18px;
+  border: 1px solid #e5d4bd;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #fff9ee, #fffdf9);
+  color: #372821;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.capacityGuide .capacityCaption,
+.capacityGuide > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.capacityGuide .capacityCaption strong {
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.capacityCaption svg {
+  color: #a53e16;
+  flex-shrink: 0;
+}
+.capacityGuide > span {
+  color: #28634e;
+  font-weight: 600;
+}
+.studioShell .capacityGuide p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #655348;
+  margin: 6px 0 12px;
+}
+.capacityGuide dl {
+  margin: 0 0 12px;
+  padding: 10px 0;
+  border-block: 1px solid #e8dac7;
+  display: grid;
+  gap: 6px;
+}
+.capacityGuide dl div {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.capacityGuide dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.studioShell main .capacityGuide button {
+  min-height: 42px;
+  padding: 9px 14px;
+  color: #913711;
+  background: #ffeddc;
+  border-radius: 10px;
+  border: 1px solid #e9b991;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+  white-space: normal;
+  margin: 0;
+}
+.studioShell main .capacityGuide button:hover {
+  background: #ffdfc2;
+}
+.studioShell main .capacityGuide button:focus-visible {
+  outline: 2px solid #a23c13;
+  outline-offset: 2px;
+}
+@container (min-width:600px) {
+  .capacityGuide dl {
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 18px;
+  }
+  .capacityGuide dl div {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .capacityGuide dd {
+    font-size: 20px;
+  }
+}

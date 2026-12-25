@@ -1,0 +1,165 @@
+.workspace.knowledge .callLaunch {
+  color: #933408;
+  background: #fae7d5;
+  margin: 8px 0;
+}
+.workspace .callDesk {
+  padding: 0;
+  width: min(96vw, 1600px);
+  max-width: none;
+  max-height: 92dvh;
+  border: 1px solid #ddc9b7;
+  border-radius: 18px;
+  background: #fffaf3;
+  color: #31251c;
+  container: knowledge / inline-size;
+}
+.callDesk::backdrop {
+  background: #30201066;
+}
+.callDesk header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff8ef;
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+.callDesk > p {
+  padding: 24px;
+}
+.callDesk .callNames {
+  max-height: 51dvh;
+  overflow: auto;
+}
+.workspace .callDesk .callNames button {
+  width: 100%;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.callDesk :is(h2, .kTrail, strong, b) {
+  overflow-wrap: anywhere;
+}
+.callDesk pre {
+  padding: 12px 0;
+  background: #f8eee2;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.callDesk pre > span {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  padding: 0 10px;
+}
+.callDesk pre .lineNumber {
+  display: inline-block;
+  width: 2em;
+  color: #705643;
+  font-style: normal;
+}
+.callDesk pre > span[data-call="true"] {
+  background: #f8d8b9;
+}
+.callDesk :is(.callMap, .callList) {
+  display: grid;
+  gap: 10px;
+}
+.callDesk .callMap {
+  justify-items: center;
+  padding: 44px 0;
+  gap: 26px;
+}
+.callDesk .callMap strong {
+  border: 1px solid #c8631f;
+  background: #ffecd9;
+  padding: 12px 20px;
+  border-radius: 24px;
+}
+.workspace .callDesk :is(.callMap, .callList) button {
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 1px solid #decaba;
+  background: #fffcf7;
+  color: #382b21;
+  max-width: 100%;
+  min-width: 0;
+  position: relative;
+}
+.workspace .callDesk .callMap button {
+  border-radius: 22px;
+}
+
+.callBranches {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.callDesk .callMap {
+  background: radial-gradient(#e5d7c9 0.8px, transparent 1px) 0 0/16px 16px;
+  justify-items: start;
+  padding-inline: 12px;
+  gap: 0;
+}
+.callMap .callBranches {
+  gap: 0;
+  padding-left: 24px;
+}
+.callDesk .callMap .callBranches button {
+  margin: 24px 0 0 18px;
+  width: fit-content;
+  max-width: calc(100% - 18px);
+  justify-content: start;
+}
+.callMap button::before,
+.callMap button:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  width: 18px;
+  border-left: 1px solid #ae8667;
+}
+.callMap button::before {
+  bottom: 50%;
+  height: calc(50% + 26px);
+  border-bottom: 1px solid #ae8667;
+  border-bottom-left-radius: 10px;
+}
+.callMap button:not(:last-child)::after {
+  top: calc(50% - 10px);
+  height: calc(50% + 12px);
+}
+.callDesk .callMap strong {
+  background: #ffecd9;
+}
+.callDesk .callList button {
+  width: 100%;
+}
+.workspace .callDesk button:hover {
+  background: #f7e2ca;
+  color: #402315;
+}
+@container knowledge (max-width:780px) {
+  .callDesk .callNames {
+    max-height: 140px;
+  }
+  .callDesk .knowledgeGrid {
+    display: block;
+  }
+  .callDesk .kReader {
+    scroll-margin-top: 120px;
+  }
+  .callDesk h2 {
+    scroll-margin-top: 110px;
+  }
+  .callDesk .callMap {
+    padding: 14px 0;
+  }
+}

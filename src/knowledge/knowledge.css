@@ -1,0 +1,608 @@
+.knowledge {
+  --line: #dfd1c2;
+  container: knowledge / inline-size;
+}
+.knowledgeGrid {
+  display: grid;
+  grid-template-columns: minmax(218px, 21%) minmax(0, 1fr) minmax(0, 39%);
+  background: #fffbf6;
+  color: #30241b;
+  border-block: 1px solid var(--line);
+  min-height: 65dvh;
+}
+.knowledgeGrid > * {
+  min-width: 0;
+  padding: clamp(14px, 1.5vw, 28px);
+}
+.knowledgeGrid .shelves {
+  background: #fff8f0;
+  border-right: 1px solid var(--line);
+  padding-inline: 12px;
+}
+.knowledgeGrid
+  :is(
+    .kTop,
+    .kTop > div,
+    .kTabs,
+    .kTrail,
+    .kBadge,
+    .kNode,
+    .kSearch,
+    dt,
+    .kActions
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.knowledgeGrid .kTop {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.knowledge .kTop h2 {
+  font-size: clamp(18px, 1.44vw, 24px);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.knowledgeGrid svg {
+  flex: none;
+}
+.workspace.knowledge button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 0;
+}
+.knowledge :is(.shelves, .kTop) button {
+  background: none;
+  text-align: left;
+  color: #34291f;
+  padding: 8px 10px;
+}
+.knowledge .shelves button[aria-pressed="true"] {
+  color: #873306;
+  background: #fbe4d1;
+}
+.knowledge .shelves button small {
+  font-size: 12px;
+  margin: 3px 0 0;
+  color: #635041;
+}
+.knowledgeGrid .kTabs {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.kTabs b {
+  color: #a33504;
+  border-bottom: 2px solid;
+  padding: 12px 6px;
+}
+.knowledge .kSearch {
+  border: 1px solid #cbb9a8;
+  border-radius: 9px;
+  padding-inline: 10px;
+  background: #fffdfb;
+  margin-bottom: 12px;
+}
+.knowledge .kSearch input {
+  margin: 0;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.knowledge :is(.kShelves, .kResults) button {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.knowledgeGrid .kShelves span {
+  margin-left: auto;
+}
+.knowledgeGrid .kResults {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+  max-height: 52dvh;
+  overflow: auto;
+}
+.knowledgeGrid .kResults:empty {
+  display: none;
+}
+.knowledge .kReader {
+  padding: clamp(18px, 2vw, 36px);
+  scroll-margin-top: 90px;
+}
+.kReader:focus-visible,
+.knowledge button:focus-visible {
+  outline: 2px solid #a53908;
+  outline-offset: -2px;
+}
+.kReader .kTrail {
+  font-size: 14px;
+  color: #644f3f;
+  margin-bottom: 24px;
+}
+.knowledge .kReader h2 {
+  font-size: clamp(25px, 2.2vw, 36px);
+  line-height: 1.17;
+  letter-spacing: -0.04em;
+}
+.kReader form label {
+  font-weight: 600;
+}
+.knowledge .kReader :is(select, textarea) {
+  display: block;
+  font-weight: 400;
+  width: 100%;
+  margin: 8px 0 20px;
+}
+.knowledge .kReader textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+.knowledge .kReader .kBadge {
+  width: fit-content;
+  color: #773605;
+  background: #ffe4b5;
+  font-size: 14px;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 22px;
+}
+.knowledge .kReader .kBody,
+.knowledge .kReader .lessonEditor > p {
+  font-size: 17px;
+  line-height: 1.65;
+  margin: 18px 0;
+}
+.knowledge .kReader dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 17px 18px;
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+  font-size: 15px;
+}
+.knowledge .kReader dt svg {
+  width: 17px;
+  height: 17px;
+}
+.knowledge .kReader dd {
+  margin: 0;
+  color: #554336;
+}
+.kReader summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.knowledgeGrid .kActions {
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.knowledgeGrid .kRelations {
+  border-left: 1px solid var(--line);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.knowledge .kRelations .kTop {
+  border-bottom: 1px solid var(--line);
+  padding: 14px;
+  margin: 0;
+}
+.knowledge .kRelations .kTop > div {
+  border: 1px solid var(--line);
+  gap: 0;
+  border-radius: 25px;
+  padding: 3px;
+}
+.knowledge .kRelations .kTop button {
+  border-radius: 24px;
+  min-height: 36px;
+}
+.knowledge .kRelations button[aria-pressed="true"] {
+  background: #b23d0b;
+  color: white;
+}
+.kMap,
+.kEmpty {
+  background: radial-gradient(#decfbd 0.85px, transparent 0.95px) 0 0 / 16px
+    16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 16px;
+}
+.knowledgeGrid .kNode {
+  font-size: 15px;
+  padding: 12px 18px;
+  max-width: 100%;
+  line-height: 1.4;
+}
+.kNode > div {
+  min-width: 0;
+}
+.knowledge .kNode small {
+  margin: 0 0 2px;
+  font-size: 13px;
+}
+.kMap .kNode {
+  border: 1px solid #979a77;
+  border-radius: 28px;
+  position: relative;
+  background: #fffdf8;
+  max-width: 84%;
+  box-shadow: 0 4px 10px #38230008;
+}
+
+.kMap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  justify-items: center;
+  gap: 68px 12px;
+}
+.kMap .kNode {
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+}
+.kMap .kNode:nth-child(1),
+.kMap .kNode:nth-child(3) {
+  grid-row: 1;
+  align-self: end;
+}
+.kMap .kNode:nth-child(1) {
+  grid-column: 1;
+}
+.kMap .kNode:nth-child(3) {
+  grid-column: 2;
+}
+.kMap .kCentral {
+  grid-column: 1/-1;
+  grid-row: 2;
+}
+.kMap {
+  position: relative;
+}
+.kMap .kNode:nth-child(n + 4) {
+  grid-column: 1/-1;
+  width: 82%;
+  justify-self: end;
+}
+.kMap .kNode:nth-child(n + 5) {
+  margin-top: -34px;
+}
+.kMap .kEdges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.kMap .kNode {
+  z-index: 1;
+}
+.knowledgeGrid .kRelations {
+  container: relations / inline-size;
+}
+@container relations (max-width:425px) {
+  .kMap {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .kMap .kNode:nth-child(1),
+  .kMap .kNode:nth-child(3),
+  .kMap .kCentral,
+  .kMap .kNode:nth-child(n + 4) {
+    grid-column: 1;
+    grid-row: auto;
+    width: 87%;
+    justify-self: end;
+    margin: 0;
+  }
+  .kMap .kNode.kCentral {
+    grid-row: 1;
+  }
+}
+.kMap .kCentral {
+  border-color: #c67824;
+  background: #fff0d7;
+  min-height: 60px;
+  font-size: 17px;
+}
+.kNode .orgPortrait {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex: none;
+}
+.kNode .orgPortrait i {
+  transform: scale(0.85);
+  transform-origin: top left;
+  margin-left: -10px;
+}
+.kList .kNode {
+  border-bottom: 1px solid var(--line);
+}
+.kEmpty {
+  text-align: center;
+}
+.kEmpty p {
+  max-width: 32ch;
+  margin: 0;
+}
+.kEmpty h3 {
+  margin: 12px 0;
+}
+@container knowledge (max-width:1030px) {
+  .knowledgeGrid {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .knowledgeGrid .kRelations {
+    grid-column: 2;
+    border-top: 1px solid var(--line);
+    border-left: none;
+  }
+  .knowledgeGrid .shelves {
+    grid-row: span 2;
+  }
+}
+@container knowledge (max-width:650px) {
+  .knowledgeGrid {
+    display: block;
+  }
+  .knowledgeGrid .shelves {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .knowledgeGrid .kShelves {
+    display: flex;
+    overflow: auto;
+  }
+  .knowledge .kShelves button {
+    width: auto;
+    white-space: nowrap;
+    flex: none;
+  }
+  .knowledgeGrid .kResults {
+    max-height: 170px;
+  }
+  .knowledgeGrid .kNode {
+    max-width: 100%;
+  }
+  .knowledge .kReader dl {
+    font-size: 14px;
+    gap: 12px;
+  }
+}
+.inner:has(> .knowledge) > .heading {
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 6px;
+  justify-content: space-between;
+}
+.inner:has(> .knowledge) > .heading h1 {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.inner:has(> .knowledge) > .heading .kicker {
+  display: none;
+}
+.inner:has(> .knowledge) > .heading .btn {
+  font-size: 13px;
+  padding: 8px;
+  min-height: 40px;
+}
+.knowledge .shelves :is(.kResults, .kShelves) button {
+  justify-content: flex-start;
+}
+.knowledge .shelves .kResults button span {
+  min-width: 0;
+}
+@container knowledge (max-width:650px) {
+  .knowledge .kResults {
+    max-height: 125px;
+  }
+  .knowledgeGrid .kReader {
+    padding: 15px 12px;
+  }
+  .knowledge .kReader .kTrail {
+    margin-bottom: 12px;
+  }
+}
+
+.knowledge[hidden] {
+  display: none;
+}
+#company-library,
+#company-notebook {
+  scroll-margin-top: 80px;
+}
+.sharedFiles .kReader > details {
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+.sharedFiles .kReader > details > summary {
+  color: #993608;
+}
+.sharedFiles fieldset {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+.sharedFiles .kReader fieldset input {
+  width: 100%;
+  max-width: 100%;
+}
+.sharedFiles .kReader .kActions button {
+  white-space: normal;
+}
+.sharedFiles .kSearch button {
+  flex: none;
+}
+.sharedFiles .kPages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.sharedFiles .portableNotes {
+  padding: 16px 12px;
+}
+.sharedFiles .kReader [role="alert"] {
+  color: #95300b;
+}
+
+.knowledge:focus-visible {
+  outline: none;
+}
+.knowledge:focus-visible .kTabs b {
+  outline: 2px solid #a53908;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.sharedFiles .shelves button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.sharedFiles .shelves .kShelves button {
+  white-space: nowrap;
+}
+.knowledge .kNode b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.knowledge .exampleVisits {width:100%;border-collapse:collapse;margin:20px 0;text-align:left;font-size:15px}
+.knowledge .exampleVisits :is(td,th) {border:1px solid var(--line);padding:9px 12px}
+.knowledge .exampleVisits th {background:#edeadb;color:#423b2c}
+.knowledge .kReader .kActions {flex-wrap:wrap}
+@container relations (min-width:426px) {
+  .exampleMap.kMap .kNode:nth-child(n+4) {grid-column:auto;grid-row:3;width:auto;justify-self:center;margin:0}
+}
+
+@container knowledge (min-width:980px) {
+  #company-notebook .knowledgeGrid:has(.exampleVisits) {min-height:calc(100dvh - 145px)}
+}
+
+.knowledgeGrid .mapTools {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin: 12px 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #4e4036;
+}
+.knowledgeGrid .mapTools output {
+  font-size: 13px;
+  text-align: center;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.workspace .knowledgeGrid .mapTools button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+.workspace .knowledgeGrid .mapTools button:hover { background: #ffedd9 }
+.workspace .knowledgeGrid .mapTools button[aria-disabled=true] { color: #89776b }
+.knowledgeGrid .kMap .kNode {
+  zoom: var(--node-size, 1);
+  overflow-wrap: anywhere;
+}
+@container relations (max-width:320px) {
+  .knowledgeGrid .kMap .kNode { flex-wrap: wrap; padding-inline: 8px }
+}
+
+.knowledge .noteCorrection {
+  margin-block: 16px;
+  padding: clamp(12px, 2vw, 22px);
+  background: #fff6ea;
+  border: 1px solid #e3d3c2;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.noteCorrection .replacement {
+  white-space: pre-wrap;
+  border-inline-start: 3px solid #d8490b;
+  padding-inline-start: 12px;
+}
+.noteCorrection h3 { margin-top: 0 }
+.noteCorrection .kActions { flex-wrap: wrap }
+.knowledge .kReader:has(.noteCorrection) > .kActions,
+.knowledge .noteCorrection ~ .kActions { display: none }
+.noteCorrection h3:focus-visible { outline-offset: 3px; border-radius: 4px }
+.noteCorrection .replacement { margin-block: 14px }
+.kReader .lessonOutcomes {
+  margin:16px 0;
+  padding:14px;
+  background:#f5f7ef;
+  color:#344c34;
+  border:1px solid #cdd8c2;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.kReader .lessonOutcomes summary {cursor:pointer;font-weight:650}
+.kReader .lessonOutcomes article {display:grid;gap:6px;border-top:1px solid #cdd8c2;padding:12px 0 4px}
+.kReader .lessonOutcomes p,.kReader .lessonNoUse {font-size:14px;line-height:1.5;margin:10px 0}
+.kReader .lessonOutcomes small {font-size:13px;color:#505c48}
+.knowledge .kRelHeading {
+  min-width: 0;
+}
+.knowledge .kGraphMeta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #635041;
+}
+.knowledge .kNode > div {
+  overflow-wrap: anywhere;
+}
+.workspace.knowledge .kNode .taskLink {
+  max-width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #e5d4c5;
+  background: #fffaf4;
+  border-radius: 9px;
+  color: #7c300f;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.workspace.knowledge .kNode .taskLink:is(:focus-visible, :hover) {
+  background: #ffe7d3;
+}
+.workspace.knowledge .kNode .taskLink svg {
+  width: 14px;
+  height: 14px;
+}
+.knowledge .kNode.kDefect > svg {
+  color: #9a3412;
+}

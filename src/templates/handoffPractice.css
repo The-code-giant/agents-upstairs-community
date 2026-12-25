@@ -1,0 +1,83 @@
+.handoffPractice {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.handoffPractice summary,
+.routeStory strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+.handoffPractice summary {
+  cursor: pointer;
+  color: #a93c08;
+}
+.handoffPractice summary::after {
+  content: "+";
+  margin-left: auto;
+}
+.handoffPractice[open] summary::after {
+  content: "−";
+}
+.handoffPractice p {
+  font-size: 14px;
+  max-width: 76ch;
+  margin: 10px 0;
+}
+.practiceControls {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.practiceControls label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  min-width: 0;
+  font-weight: 600;
+}
+.practiceControls select {
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+}
+.routeStory {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f7f2e9;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.routeStory ol {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.routeStory li {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.routeStory li span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 660px) {
+  .practiceControls > * {
+    width: 100%;
+  }
+  .routeStory li {
+    grid-template-columns: 1fr auto;
+  }
+  .routeStory li b {
+    grid-column: 1/-1;
+  }
+}

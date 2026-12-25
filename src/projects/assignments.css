@@ -1,0 +1,206 @@
+.checklistAccess {
+  border: 1px solid #ddcaba;
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  min-width: 0;
+  background: #fffcf7;
+}
+.checklistAccess h3 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.checklistAccess p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #655444;
+}
+.checklistAccess form,
+.checklistAccess > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 0;
+}
+.checklistAccess select {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 180px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #d5c0ac;
+  padding: 10px;
+  font: inherit;
+  color: inherit;
+}
+
+.hireAccess, .personalAccess > div, .whoHasAccess {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+  background: #f4f6ec;
+  color: #33432c;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  margin-block: 6px;
+}
+.hireAccess .hirePacks label { background: #fffefb; }
+.hireAccess summary { cursor: pointer; font-weight: 600; }
+.personalAccess > div { justify-items: start; }
+.whoHasAccess small, .personalAccess small { color: #4b5b40; }
+
+.repoPicker, .skillSource {
+  margin: 14px 0;
+  padding: clamp(12px,2vw,20px);
+  background:#fbf5ea;
+  border:1px solid #e7d9c5;
+  border-radius:14px;
+  overflow-wrap:anywhere;
+  min-width:0;
+}
+.repoPicker summary, .skillSource summary {cursor:pointer;font-weight:600;}
+.repoPicker summary svg {vertical-align:middle;}
+.repoPicker > label, .skillSource, .repoChoices {display:grid; gap:8px; margin-block:12px; min-width:0;}
+.repoPicker input:not([type=checkbox]), .repoPicker textarea {width:100%;min-width:0;padding:10px;border:1px solid #d8c9b6;background:#fff;border-radius:8px;font:inherit;}
+.repoPicker .repoConsent {display:flex;align-items:flex-start;}
+.repoPicker input[type=checkbox] {width:18px;height:18px;flex:none;}
+.repoPicker .repoChoices {max-height:300px;overflow:auto;grid-template-columns:minmax(0,1fr);}
+.repoPicker .repoBatchBar {display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.repoPicker .repoChoiceRow {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;}
+.repoPicker .repoBatchInstall {display:grid;gap:10px;margin-top:12px;padding:12px;border-radius:10px;background:#fffaf2;border:1px solid #e4d3bf;}
+.repoPicker .btn,.repoPicker .primary {white-space:normal;overflow-wrap:anywhere;height:auto;min-height:40px;text-align:left;}
+.repoPicker pre {max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;}
+.repoPicker .skillSource {background:#fffefa;}
+.repoPicker [role=alert] {color:#932905;}
+.repoPicker h3 {margin: 20px 0 4px; font-size: 1.25rem;}
+.repoPicker > summary {font-size: 1rem; padding-block: 4px;}
+.repoPicker > p {max-width: 76ch; line-height:1.5;}
+.repoHashes small {display:block; margin-top:6px; font-family:monospace;}
+
+.skillRequirements {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 12px 0;
+  border: 1px solid #e4d3bf;
+  border-radius: 14px;
+  background: #fffaf2;
+  color: #33291e;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.skillRequirements p, .skillRequirements dl, .skillRequirements dd { margin: 0; }
+.skillRequirements dl {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0,1fr);
+  gap: 6px 14px;
+  font-size: .92rem;
+}
+.skillRequirements dt {color:#65523e;font-weight:600;}
+.skillRequirements dl > div {display: contents;}
+.skillRequirements small {color:#62513d;line-height:1.5;}
+.skillRequirements details summary {cursor:pointer;margin-bottom:6px;}
+
+:is(.groupAssignment,.managerPermission) {border-top:1px solid #e0ceba;padding-top:14px;margin-top:12px;overflow-wrap:anywhere}
+:is(.groupAssignment,.managerPermission) summary {cursor:pointer;font-weight:650}
+:is(.groupAssignment,.managerPermission) summary svg {vertical-align:middle;margin-right:4px}
+:is(.groupAssignment,.managerPermission) label {display:grid;gap:6px;grid-template-columns:minmax(0,1fr);font-size:14px;font-weight:600;margin-bottom:10px}
+:is(.groupAssignment,.managerPermission) select {width:100%;text-overflow:ellipsis}
+:is(.groupAssignment,.managerPermission) section {margin-top:14px}
+:is(.groupAssignment,.managerPermission) ul {list-style:none;padding:0;max-height:300px;overflow:auto;margin:8px 0}
+:is(.groupAssignment,.managerPermission) li {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 0;border-top:1px solid #eadfce}
+:is(.groupAssignment,.managerPermission) li small,:is(.groupAssignment,.managerPermission)>small:not(:empty) {display:block;margin-top:5px}
+:is(.groupAssignment,.managerPermission) li b {font-size:12px;border-radius:8px;color:#665344;background:#f6eee4;padding:5px 8px}
+:is(.groupAssignment,.managerPermission) li b[data-add=true] {background:#e1efdb;color:#2e5221}
+:is(.groupAssignment,.managerPermission) [role=alert]{color:#922d0a;margin-top:8px}
+:is(.groupAssignment,.managerPermission) button {white-space:normal;max-width:100%;height:auto;min-height:42px}
+.managerPermission[open] {padding:14px;border:1px solid #dbc8b5;border-radius:14px;background:#fff9f1}
+.managerPermission[open] > div {display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;margin:10px 0;border-radius:10px;background:#ecf2e6;color:#304d2c}
+.managerPermission select {background:#fff; font-weight:400}
+.managerPermission > small {display:block;line-height:1.5}
+.managerPermission summary {min-height:32px}
+
+.propertyEdit {
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  background: #f8f1e6;
+  border-radius: .75rem;
+  color: #4b382b;
+}
+.propertyEdit summary {cursor:pointer; font-weight:600;}
+.propertyEdit form {display:flex;align-items:end;flex-wrap:wrap;gap:.75rem;}
+.propertyEdit label {display:grid;gap:.35rem;min-width:0;}
+.propertyEdit input {min-width:0;width:100%;min-height:44px;}
+.readHistory {margin-block:1rem;}
+.readHistory summary {font-weight:600;cursor:pointer;}
+.readHistory > div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;padding:.8rem 0;border-top:1px solid #dfd3c6;}
+.readHistory small {grid-column:1/-1;}
+
+.repoPicker .revisionSummary, .repoPicker .revisionChoices {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f1eadc;
+  line-height: 1.45;
+}
+.repoPicker .revisionSummary small {font-family: monospace;}
+.repoPicker .revisionWarning {padding: 10px 14px; border-left: 3px solid #ba4b1b; background: #ffead4; color: #6a3219;}
+.repoPicker .revisionGrid {
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%, 360px),1fr));
+  align-items:start;
+  margin-block:16px;
+}
+.repoPicker .revisionGrid > div {margin:0; min-width:0;}
+
+.analyticsReview {
+  color: inherit;
+  background: #faf6ee;
+  border: 1px solid #e3d5c5;
+  border-radius: 14px;
+  padding: clamp(12px, 1.6vw, 22px);
+  line-height: 1.5;
+}
+.analyticsReview summary { cursor: pointer; font-weight: 600; }
+.analyticsReview > p { max-width: 72ch; margin: 12px 0; }
+.analyticsReview details {
+  background: #fffdfa;
+  border: 1px solid #e3d5c5;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.analyticsReview details[data-approved=true] summary { color: #225b49; }
+.analyticsReview code { display: block; padding: 10px; background: #f7f2ea; border-radius: 6px; font-size: 12px; }
+.analyticsReview section dl { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:8px; }
+.analyticsReview section dl div { background:#fffdf8; padding:10px; border-radius:8px; }
+.analyticsReview dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+
+.employeeChecks { margin: 14px 0; min-width: 0; overflow-wrap: anywhere }
+.employeeChecks section { margin-top: 10px; color: #392f27 }
+.employeeChecks header, .employeeChecks article > div {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between;
+}
+.employeeChecks article {
+  display: grid; gap: 7px; padding: 15px; margin: 8px 0;
+  background: #fffaf3; border: 1px solid #dfcdbb; border-radius: 16px;
+}
+.employeeChecks article b, .employeeChecks button {
+  display: inline-flex; align-items: center; gap: 6px; justify-self: start;
+}
+.employeeChecks article b { color: #405336; font-size: 14px }
+.employeeChecks button { min-height: 42px; white-space: normal }
+.employeeChecks .confirmAccess { background: #943912; color: white }
+.employeeChecks small, .employeeChecks p, .employeeChecks blockquote {
+  font-size: 14px; line-height: 1.5; color: #675347; margin: 0;
+}
+.employeeChecks blockquote {
+  border-left: 3px solid #ba5728; padding: 6px 10px; white-space: pre-wrap;
+  max-height: 14rem; overflow: auto;
+}
+.employeeChecks [role=status]:not(:empty) { color: #42583a; padding: 8px 0 }

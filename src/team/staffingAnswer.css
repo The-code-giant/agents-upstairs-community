@@ -1,0 +1,98 @@
+.threadContent .exchange .answer:has(.staffingAnswer) {
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  white-space: normal;
+  container-type: inline-size;
+}
+.staffingAnswer {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  color: #34281f;
+}
+.staffingAnswer > strong {
+  font-size: 18px;
+  line-height: 1.28;
+  display: block;
+  margin: 4px 0;
+}
+.staffingAnswer p {
+  margin: 4px 0 8px;
+  line-height: 1.4;
+}
+.staffingAnswer small {
+  display: block;
+  font-size: 12px;
+  color: #705d4f;
+  line-height: 1.45;
+}
+.staffingAnswer small svg {
+  vertical-align: middle;
+  color: #41653e;
+}
+.staffingCandidate {
+  border: 1px solid #ebdecf;
+  border-radius: 14px;
+  background: #fffdf9;
+  padding: 12px 14px;
+  margin-top: 8px;
+}
+.staffingCandidate[data-best="true"] {
+  background: #f3f5e9;
+  border-color: #c2d2ad;
+}
+.staffingName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.staffingName .orgPortrait {
+  flex: none;
+  width: 36px;
+  height: 38px;
+}
+.staffingName .orgPortrait i {
+  width: 58px;
+  height: 116px;
+  margin-left: -11px;
+}
+.staffingName strong {
+  font-size: 15px;
+}
+.thread .answer .staffingName button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin: 0 0 0 auto;
+  border-radius: 22px;
+  background: #fff9ef;
+  color: #903209;
+  font-weight: 650;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #e3c5a5;
+}
+.thread .answer .staffingName button:hover {
+  background: #ffddbb;
+}
+.staffingAnswer summary {
+  cursor: pointer;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #88381b;
+}
+@container (max-width:320px) {
+  .staffingName {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .staffingName > div {
+    flex: 1;
+    min-width: 95px;
+  }
+  .thread .answer .staffingName button {
+    min-height: 42px;
+  }
+}

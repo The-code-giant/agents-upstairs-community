@@ -1,0 +1,809 @@
+.studioShell {
+  --paper: #fff9f1;
+  --copper: #ac3b14;
+  --rim: #e5d6c6;
+  --gutter: clamp(14px, 1.2vw, 28px);
+  --rail: 228px;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  background: linear-gradient(112deg, #fffaf2, #fbf3e9);
+}
+.studioShell.slimRail {
+  --rail: 72px;
+}
+.studioShell > aside {
+  background: #f8efe3;
+  border-color: var(--rim);
+  padding: 0 12px 16px;
+  gap: 0;
+  min-width: 0;
+  z-index: 5;
+  height: 100dvh;
+}
+.studioShell .railBrand {
+  height: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.studioShell .railBrand .brandOS {
+  font-size: 20px;
+  gap: 6px;
+}
+.studioShell .menu {
+  padding-left: 12px;
+  margin: 20px 0 12px;
+}
+.studioShell nav button {
+  border-radius: 12px;
+  min-height: 44px;
+  font-size: 14px;
+  gap: 12px;
+}
+.studioShell nav svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+}
+.studioShell nav .active {
+  background: #ffddc3;
+  color: #973309;
+  box-shadow: inset 0 0 0 1px #dfaa793d;
+}
+.studioShell .foot {
+  padding: 18px 7px 0;
+}
+.studioShell .studioBar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px var(--gutter);
+  min-height: 72px;
+  background: #fff9f1f7;
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rim);
+}
+.studioBar .office {
+  min-width: 0;
+  margin: 0;
+  padding: 4px 2px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border: none;
+  flex: 1;
+}
+.studioBar .office span {
+  min-width: 0;
+  max-width: 100%;
+}
+.studioBar .office strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.05em;
+  font-size: clamp(19px, 2vw, 34px);
+  font-weight: 740;
+}
+.studioBar .office svg {
+  margin-left: 0;
+  flex: none;
+}
+.studioBar .office select {
+  cursor: pointer;
+}
+.studioBar .office:focus-within,
+.deskTools label:focus-within {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+.studioBar .viewBar {
+  display: contents;
+}
+.studioBar .viewBar > div {
+  order: 1;
+  flex: none;
+  border: 1px solid #d39d7e;
+  background: #fcf2e6;
+  gap: 1px;
+}
+.studioBar .viewBar > div button {
+  padding: 7px clamp(12px, 1.6vw, 36px);
+  min-height: 37px;
+  letter-spacing: -0.015em;
+  font-size: clamp(14px, 1.06vw, 18px);
+  border-radius: 30px;
+}
+.studioBar .viewBar > div button[aria-pressed="true"] {
+  background: linear-gradient(110deg, #a53713, #c04b1e);
+  box-shadow: 0 2px 4px #81280d15;
+}
+.studioBar .studioActions {
+  order: 2;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.studioActions .holdBar {
+  padding: 0;
+}
+.studioBar :is(.phoneToggle, .railToggle, .findTrigger, .questionBell),
+.studioActions .holdBar > .btn,
+.deskTools button {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  gap: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: #3b2a21;
+  cursor: pointer;
+}
+.studioBar :is(.phoneToggle, .railToggle, .findTrigger, .questionBell):hover,
+.studioActions .holdBar > .btn:hover,
+.deskTools button:hover {
+  background: #f3e6d8;
+}
+.studioActions .holdBar > .btn {
+  font-size: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.studioActions .holdBar > .btn[data-held="true"] {
+  background: #ffe7c0;
+  color: #a6380c;
+}
+.studioBar :is(.findTrigger, .questionBell, .railToggle, .phoneToggle) svg,
+.studioActions .holdBar > .btn svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+}
+.studioBar .findTrigger :is(span, kbd),
+.studioBar .phoneToggle {
+  display: none;
+}
+.studioBar .askOffice,
+.studioBar .viewBar > .askOffice {
+  order: 3;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fffbf5;
+  border: 1px solid #ba5129;
+  color: #9b350e;
+  min-height: 40px;
+  border-radius: 24px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 650;
+  max-width: min(210px, 18vw);
+}
+.studioBar .askOffice:hover {
+  background: #ffead9;
+}
+.askOffice span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.askOffice svg {
+  flex: none;
+}
+.studioShell .pageCrumb {
+  display: none;
+}
+.studioShell .hqPage .inner {
+  padding: 0 var(--gutter) 20px;
+}
+.studioShell .officeLayout .mapTitle {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 52px;
+  padding: 7px 0;
+  border: 0;
+  flex-wrap: nowrap;
+}
+.studioShell .officeLayout .mapTitle h1 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.studioShell .officeLayout {
+  row-gap: 4px;
+}
+.deskTools {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+  min-width: 0;
+}
+.deskTools label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rim);
+  background: #fffdf9;
+  border-radius: 30px;
+  padding: 0 14px;
+  flex: 1;
+  min-width: 0;
+}
+.deskTools input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.deskTools label svg {
+  flex: none;
+}
+.studioShell .hqDesk {
+  border-radius: 20px;
+  box-shadow: 0 5px 22px #693a1508;
+  scroll-margin-top: 88px;
+}
+.studioShell .mapFrame .panOffice {
+  border-radius: 18px;
+}
+.studioShell .hqStrip {
+  margin-top: 9px;
+}
+.deskHidden :is(.hqDesk, .officeDivider) {
+  display: none !important;
+}
+.studioShell .officeLayout.deskHidden :is(.mapFrame, .viewContent) {
+  grid-column: 1/-1;
+}
+.studioShell .officeLayout.deskHidden .mapFrame {
+  max-width: min(100%, 125dvh);
+  justify-self: center;
+}
+@media (min-width: 1021px) {
+  .slimRail .menu,
+  .slimRail .foot div,
+  .slimRail nav small {
+    display: none;
+  }
+  .slimRail .brandOS {
+    font-size: 0 !important;
+    gap: 0;
+  }
+  .slimRail .brandOS > span {
+    display: none;
+  }
+  .slimRail .brandOS img {
+    width: 28px;
+    height: 28px;
+  }
+  .studioShell.slimRail nav button {
+    display: flex;
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+    margin: 0;
+    padding: 5px;
+    width: 100%;
+  }
+  .studioShell.slimRail nav {
+    display: grid;
+    gap: 6px;
+  }
+  .slimRail .foot {
+    justify-content: center;
+  }
+  .wideRail .studioBar .viewBar > div button {
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 1021px) and (max-width: 1240px) {
+  .wideRail .studioBar .askOffice span {
+    display: none;
+  }
+  .wideRail .studioBar .askOffice {
+    padding: 10px;
+  }
+  .wideRail .studioBar .viewBar > div button {
+    padding-inline: 9px;
+  }
+  .wideRail .studioBar {
+    gap: 4px;
+  }
+}
+@media (max-width: 1020px) {
+  html:has(.studioShell) {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .studioShell {
+    display: block;
+    --gutter: 12px;
+    padding-bottom: calc(62px + env(safe-area-inset-bottom));
+  }
+  .studioShell > aside {
+    position: fixed;
+    inset: auto 0 0;
+    height: auto;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    border: 0;
+    border-top: 1px solid var(--rim);
+    background: #fff8ee;
+    z-index: 50;
+    display: block;
+  }
+  .studioShell aside :is(.menu, .foot, .railBrand),
+  .studioBar .railToggle {
+    display: none;
+  }
+  .studioBar .phoneToggle {
+    display: grid;
+  }
+  .studioShell nav {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+  .studioShell nav button {
+    padding: 7px 12px;
+    white-space: nowrap;
+    font-size: 13px;
+    flex: none;
+    margin: 0;
+  }
+  .studioShell.menuOpen > aside {
+    border-radius: 20px 20px 0 0;
+    max-height: 60dvh;
+    box-shadow: 0 -16px 52px #532c1426;
+    padding-top: 15px;
+  }
+  .studioShell.menuOpen nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studioShell.menuOpen nav button {
+    width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+  .studioShell.menuOpen nav svg {
+    display: block;
+  }
+  .studioBar .office strong {
+    font-size: 20px;
+  }
+  .studioShell .studioBar {
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 6px 10px;
+    min-height: 52px;
+  }
+  .studioBar .viewBar > div {
+    order: 4;
+    flex: auto;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .studioBar .viewBar > div button {
+    flex: 1;
+    padding: 6px;
+    min-height: 32px;
+    white-space: nowrap;
+  }
+  .studioBar .studioActions {
+    flex: none;
+    gap: 0;
+  }
+  .studioBar .askOffice,
+  .studioBar .viewBar > .askOffice {
+    padding: 8px 12px;
+    flex: none;
+    max-width: 25vw;
+  }
+  .studioShell .officeLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .officeLayout .deskTools {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 46%;
+  }
+  .studioShell .officeLayout .mapTitle {
+    width: 52%;
+    min-height: 44px;
+  }
+  .studioShell .hqDesk {
+    scroll-margin-top: 110px;
+  }
+  .studioShell .hqStrip {
+    margin-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  .studioBar .askOffice span,
+  .studioShell .mapTitle h1 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .studioBar .askOffice,
+  .studioBar .viewBar > .askOffice {
+    width: 39px;
+    max-width: 39px;
+    justify-content: center;
+    padding: 0;
+  }
+  .studioBar .office strong {
+    font-size: 17px;
+  }
+  .studioShell .studioBar {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .studioBar .viewBar > div button {
+    font-size: 13px;
+  }
+  .studioBar :is(.phoneToggle, .findTrigger, .questionBell),
+  .studioActions .holdBar > .btn {
+    width: 36px;
+  }
+  .studioShell .hqPage .inner {
+    padding-inline: 9px;
+  }
+  .studioShell .officeLayout .mapTitle {
+    min-height: 44px;
+    padding: 0;
+  }
+  .studioShell .officeLayout .mapTools button {
+    padding: 5px 7px;
+  }
+  .deskTools label {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .deskTools input {
+    font-size: 13px;
+    padding: 7px 0;
+  }
+  .studioShell .officeLayout {
+    row-gap: 6px;
+  }
+}
+.studioActions .holdBar > .btn[data-held="true"] {
+  width: auto;
+  min-width: 48px;
+  border-radius: 12px;
+  padding: 0 6px;
+}
+.studioActions .holdBar > .btn[data-problem="true"] {
+  background: #ffe0de;
+  color: #90211b;
+}
+.holdStatus {
+  font-size: 12px;
+  font-weight: 700;
+}
+@media (max-width: 1020px) {
+  .studioShell .directoryLayout .mapTitle {
+    width: 52%;
+    justify-content: flex-start;
+  }
+  .studioShell .directoryLayout .mapTitle h1 {
+    font-size: 16px;
+  }
+  .studioShell .directoryLayout .mapTitle .btn {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 6px;
+  }
+}
+
+.studioBar .directoryTrigger,.studioBar .quickSwitch {
+  display:flex; align-items:center; min-height:36px; min-width:0;
+  background:transparent; color:inherit; border:0; padding:0; cursor:pointer;
+}
+.studioBar .quickSwitch {position:relative; flex:0 0 32px; justify-content:center}
+.studioBar .office {gap:0}
+.directoryTrigger:hover strong {text-decoration:underline; text-underline-offset:4px}
+.companyDirectory {
+  width:min(540px,94vw); max-height:90dvh; padding:0; margin:auto;
+  background:#fffbf5; color:#241e19; border:1px solid #dfcdbb;
+  border-radius:18px; box-shadow:0 24px 90px #48250638; overscroll-behavior:contain;
+}
+.companyDirectory::backdrop {background:#291c124d}
+.companyDirectory>div {padding:clamp(14px,3vw,24px)}
+.companyDirectory header,.companyDirectory .switchRow,.companyDirectory button {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.companyDirectory h2 {font-size:21px; margin:0; letter-spacing:-.04em}
+.companyDirectory h3 {font-size:13px; color:#746151; margin:18px 0 4px; overflow-wrap:anywhere}
+.companyDirectory section>div {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px}
+.companyDirectory button,.companyDirectory select {
+  border:0; background:none; color:inherit; border-radius:8px; text-align:left;
+  font:inherit; font-size:14px; min-height:40px; padding:6px 10px; cursor:pointer;
+}
+.companyDirectory button svg {flex:none}
+.companyDirectory button:is(:hover,[aria-current]) {background:#ffe6d1; color:#983304}
+.companyDirectory .switchRow {margin-top:12px}
+.companyDirectory .switchRow button {background:#bd4006;color:white}
+.companyDirectory select {min-width:0; flex:1; border:1px solid #d7c4b2; font-size:16px}
+.companyDirectory :focus-visible {outline:2px solid #ac3800;outline-offset:-2px}
+@media(max-width:440px){.companyDirectory section>div {grid-template-columns:1fr}}
+
+/* Keep the view switch and all four zoom/artwork controls usable at narrow widths. */
+@media (max-width: 690px) {
+  .studioShell .officeLayout:has(.cameraSwitch) .mapTitle {
+    grid-row: 2;
+    width: 100%;
+    min-height: 38px;
+    padding: 0;
+    gap: 2px;
+  }
+  .studioShell .officeLayout:has(.cameraSwitch) .deskTools { width:100% }
+  .studioShell .officeLayout:has(.cameraSwitch) .mapFrame { grid-row:3 }
+  .studioShell .officeLayout:has(.cameraSwitch) .hqStrip { grid-row:4 }
+  .studioShell .officeLayout:has(.cameraSwitch) .hqDesk { grid-row:5 }
+  .studioShell .officeLayout:has(.cameraSwitch) .transfer { grid-row:6 }
+  .studioShell .officeLayout:has(.cameraSwitch) .mapTools button { min-width:32px; padding:5px }
+}
+
+/* ---------- Expandable Sidebar Apps Sub-Menu ---------- */
+
+.studioShell.wideRail > aside nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+
+.studioShell .navGroup {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.studioShell .navGroupRow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.studioShell nav button.navGroupMain {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  padding-right: 9px;
+}
+
+.studioShell .navLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.studioShell nav small.navCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ebd9c6;
+  color: #7a3412;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: auto;
+  flex: none;
+}
+
+.studioShell nav button.navGroupMain.active small.navCount {
+  background: #f5c7a0;
+  color: #7c2506;
+}
+
+.studioShell nav button.navExpandBtn {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  margin: 0;
+  gap: 0;
+  flex: none;
+  justify-content: center;
+  border-radius: 9px;
+  color: #79604d;
+  background: transparent;
+}
+
+.studioShell nav button.navExpandBtn:hover {
+  background: #efe1d1;
+  color: #8c310a;
+}
+
+.studioShell nav button.navExpandBtn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.studioShell .navChevron {
+  transition: transform 0.16s ease;
+}
+
+.studioShell .navChevron.open {
+  transform: rotate(90deg);
+}
+
+.studioShell .navSubmenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px 14px;
+  padding-left: 10px;
+  border-left: 1.5px solid var(--line, #e8dfd4);
+  min-width: 0;
+}
+
+.studioShell nav button.navSubItem {
+  min-height: 34px;
+  padding: 6px 10px;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 520;
+  gap: 9px;
+  color: #5e4b3c;
+  justify-content: flex-start;
+}
+
+.studioShell nav button.navSubItem svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.82;
+}
+
+.studioShell nav button.navSubItem:hover {
+  background: #f2e4d3;
+  color: #2d1f15;
+}
+
+.studioShell nav button.navSubItem.active {
+  background: #ffe3cb;
+  color: #973309;
+  font-weight: 640;
+  box-shadow: inset 0 0 0 1px #dfaa7944;
+}
+
+.studioShell nav button.navSubItem.active svg {
+  opacity: 1;
+  color: #ac3b14;
+}
+
+.studioShell .navSubLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.studioShell nav small.navSubCount {
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ece0d1;
+  color: #6f4c32;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.studioShell nav button.navSubItem.active small.navSubCount {
+  background: #f4c8a2;
+  color: #7c2506;
+}
+
+@media (min-width: 1021px) {
+  .studioShell.slimRail .navSubmenu,
+  .studioShell.slimRail nav button.navExpandBtn,
+  .studioShell.slimRail nav small.navCount,
+  .studioShell.slimRail .navLabel {
+    display: none;
+  }
+  .studioShell.slimRail .navGroup,
+  .studioShell.slimRail .navGroupRow {
+    display: block;
+    width: 100%;
+  }
+  .studioShell.slimRail nav button.navGroupMain {
+    width: 100%;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .studioShell:not(.menuOpen) .navSubmenu,
+  .studioShell:not(.menuOpen) nav button.navExpandBtn {
+    display: none;
+  }
+  .studioShell:not(.menuOpen) .navGroup,
+  .studioShell:not(.menuOpen) .navGroupRow {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .studioShell:not(.menuOpen) nav small.navCount {
+    margin-left: 4px;
+  }
+  .studioShell.menuOpen > aside {
+    overflow-y: auto;
+  }
+  .studioShell.menuOpen .navGroup {
+    grid-column: 1 / -1;
+  }
+  .studioShell.menuOpen .navGroupRow {
+    gap: 6px;
+  }
+  .studioShell.menuOpen nav button.navGroupMain {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  .studioShell.menuOpen nav button.navExpandBtn {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+    background: #f3e6d6;
+  }
+  .studioShell.menuOpen .navSubmenu {
+    margin: 4px 0 4px 12px;
+    padding-left: 10px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .studioShell.menuOpen nav button.navSubItem {
+    min-height: 38px;
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+}

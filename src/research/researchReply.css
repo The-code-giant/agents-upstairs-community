@@ -1,0 +1,48 @@
+.threadContent .exchange:has(.researchAnswer) { container-type:inline-size; }
+.threadContent .exchange .answer.researchAnswer {
+  background:transparent;
+  padding:0;
+  width:auto;
+  max-width:min(calc(100% - 46px),74ch);
+  color:#32291f;
+  font-size:15px;
+}
+.researchProse {
+  display:block;
+  white-space:normal;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+  text-align:left;
+}
+.researchProse .citeGroup {display:inline; white-space:normal}
+:is(.conversation .thread,.workOutput,.returnedProject) .researchProse .citeGroup button.sourceChip {
+  display:inline-flex;
+  vertical-align:middle;
+  gap:4px;
+  align-items:center;
+  width:auto;
+  min-height:24px;
+  cursor:pointer;
+  margin:0 2px;
+  padding:1px 7px;
+  color:#774126;
+  background:#f3e7d9;
+  border:0;
+  border-radius:16px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.25;
+  white-space:nowrap;
+}
+:is(.conversation .thread,.workOutput,.returnedProject) .researchProse .citeGroup button.sourceChip:is(:hover,[aria-expanded=true]) {background:#83360f;color:white}
+.researchProse .citeGroup .sourceChip:focus-visible {outline:2px solid #ab400f; outline-offset:2px}
+.researchProse .citeGroup .sourceExcerpt {display:block; padding:10px 14px; border-radius:0 10px 10px 0; font-size:14px; line-height:1.55; color:#3c3029}
+.researchProse .sourceGap,.researchProse .sourceQuote {display:block}
+.researchProse .sourceGap {color:#8b370d}
+.researchProse .sourceExcerpt > span+span {border-top:1px solid #ecdfd2; padding-top:8px;margin-top:8px}
+.researchProse .researchSource {display:flex;align-items:flex-start;gap:8px;border-top:1px solid #e5d8ca;padding-top:10px;margin-top:16px;font-size:13px;color:#665647}
+.researchSource svg {flex:none;margin-top:3px}
+.researchSource time {display:block; font-size:12px}
+@container (max-width:490px){
+  .threadContent .exchange .answer.researchAnswer {margin:10px 0 8px;max-width:100%}
+}

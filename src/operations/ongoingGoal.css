@@ -1,0 +1,110 @@
+.workspace .ongoingGoal {
+  border: 1px solid #dfcfb9;
+  background: #fffdf9;
+  border-radius: 16px;
+  margin: 0 0 18px;
+  scroll-margin-top: 80px;
+  overflow-wrap: anywhere;
+}
+.workspace button.ongoingToggle,
+.ongoingGoal .ongoingItem,
+.ongoingGoal .ongoingActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.workspace button.ongoingToggle {
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+}
+.ongoingToggle span {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: #775740;
+}
+.ongoingToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.workspace .ongoingBody {
+  padding: 0 clamp(12px, 2vw, 24px) 18px;
+}
+.workspace .ongoingBody h3 {
+  margin: 4px 0;
+  font-size: 19px;
+}
+.workspace .ongoingBody p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+  color: #624d40;
+}
+.workspace .ongoingBody p[role="alert"] {
+  color: #a2360d;
+}
+.workspace .ongoingSummary {
+  background: #edf2e9;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 8px 0 12px;
+  color: #294531;
+}
+.workspace .ongoingSummary :is(small, p) {
+  margin: 4px 0 0;
+  color: #46604e;
+}
+.workspace .ongoingActions {
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+.workspace .ongoingActions button {
+  margin: 0;
+  flex-shrink: 0;
+}
+.workspace .ongoingActions small {
+  flex: 1 1 220px;
+  min-width: 0;
+  color: #624d40;
+}
+.workspace .ongoingItems {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+.workspace .ongoingItem {
+  justify-content: space-between;
+  border-bottom: 1px solid #eee1d0;
+  padding-bottom: 6px;
+}
+.workspace .ongoingItem button {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  background: transparent;
+  text-align: left;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.workspace .ongoingOptIn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 12px;
+  font-size: 13px;
+}
+.workspace .ongoingOptIn input {
+  width: auto;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.workspace .ongoingGoal button:focus-visible {
+  outline: 2px solid #b43b08;
+  outline-offset: 2px;
+}

@@ -1,0 +1,56 @@
+.thread .ownerBrief {
+  max-width: 66ch;
+  font-size: 14px;
+  margin: 2px 0 16px;
+  padding: 10px 14px;
+  background: #f7f4eb;
+  color: #302820;
+  border-radius: 14px;
+}
+.thread .ownerBrief header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.thread .ownerBrief header button {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+  background: none;
+  padding: 7px 2px;
+  color: #715340;
+  border: 0;
+}
+.thread .ownerBrief > button {
+  display: grid;
+  grid-template-columns: 18px 1fr auto 16px;
+  text-align: left;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 11px 2px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #ded8c9;
+  color: #373027;
+}
+.thread .ownerBrief button:is(:hover, :focus-visible) {
+  color: #96350e;
+  text-decoration: underline;
+}
+.thread .ownerBrief b {
+  color: #96350e;
+  font-variant-numeric: tabular-nums;
+}
+.thread .ownerBrief small,
+.thread .ownerBrief p {
+  display: block;
+  margin: 6px 0;
+  color: #675b4b;
+}
+.thread .ownerBrief [role="alert"] {
+  color: #9b280e;
+}

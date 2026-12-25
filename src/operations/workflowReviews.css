@@ -1,0 +1,73 @@
+.flowQueue {
+  background: #fffaf3;
+  color: #302820;
+  border: 1px solid #e4d8c8;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.flowQueue div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.flowQueue button,
+.flowQueue summary {
+  font: inherit;
+  color: #84350f;
+  cursor: pointer;
+  min-height: 42px;
+  padding: 10px 12px;
+  background: #f6ecdf;
+  border-radius: 10px;
+  border: none;
+}
+.flowQueue button[aria-expanded] {
+  font-size: 18px;
+  font-weight: 650;
+  margin-right: auto;
+  background: transparent;
+  color: #302820;
+  padding-left: 0;
+}
+.flowQueue button:disabled {
+  opacity: 0.65;
+}
+.flowQueue article {
+  border-top: 1px solid #e4d8c8;
+  padding: 16px 0;
+}
+.flowQueue h3 {
+  margin: 6px 0 12px;
+}
+.flowQueue details {
+  margin-top: 8px;
+}
+.flowQueue details[open] {
+  padding-bottom: 12px;
+}
+.flowQueue p {
+  max-width: 72ch;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  margin: 8px 0 16px;
+}
+.flowQueue p:empty {
+  display: none;
+}
+.flowQueue details button:nth-child(2) {
+  background: #923610;
+  color: white;
+}
+.flowQueue :focus-visible {
+  outline: 3px solid #af430f;
+  outline-offset: 2px;
+}
+.staffingQueue>details>summary{color:#302820;font-size:18px;font-weight:650;background:none;padding-left:0}
+.staffingQueue select{max-width:100%;min-height:42px;border:1px solid #d6caba;color:#433024;background:#fffdf8;border-radius:9px;padding:6px}
+.staffingQueue label{min-width:0}
+.staffingQueue details button:nth-child(2){background:#f6ecdf;color:#84350f}
+.staffingQueue article {margin-top:12px}

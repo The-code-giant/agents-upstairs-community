@@ -1,0 +1,186 @@
+.firstRun .openRestore {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #8b380e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.restoreDialog {
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #d7c2ae;
+  border-radius: 22px;
+  color: #30241d;
+  background: #fffaf3;
+  overscroll-behavior: contain;
+  font: 15px/1.42 system-ui;
+}
+.restoreDialog::backdrop {
+  background: #2d180f78;
+}
+.restoreDialog form {
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: clamp(16px, 4vw, 28px);
+  overflow-wrap: anywhere;
+}
+.restoreDialog h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+  margin: 0 0 16px;
+}
+.restoreDialog h2:focus {
+  outline: none;
+}
+.restoreDialog fieldset {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.restoreDialog legend,
+.restoreDialog h4,
+.restoreDialog summary,
+.restored summary {
+  font-weight: 650;
+}
+.restoreDialog p,
+.restoreDialog h4,
+.restored p {
+  margin: 8px 0 14px;
+}
+.restoreDialog label {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.restoreDialog input:not([type="checkbox"]),
+.restored select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ceb9a5;
+  border-radius: 10px;
+  padding: 9px;
+  background: #fff;
+  font: 14px system-ui;
+  color: inherit;
+}
+.restoreDialog input::file-selector-button {
+  border: 0;
+  background: #f8e7d7;
+  padding: 5px 9px;
+  color: #472711;
+  font: inherit;
+  border-radius: 5px;
+}
+.restoreDialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+.restoreDialog button {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-weight: 650;
+  background: #f4e8dc;
+  color: #412814;
+  border: 0;
+  font-size: 14px;
+}
+.restoreDialog button.primary {
+  background: #af3e08;
+  color: white;
+}
+.restoreDialog button:disabled {
+  background: #efe4d9;
+  color: #675348;
+  cursor: not-allowed;
+}
+.restoreDialog [role="alert"],
+.restored [role="alert"] {
+  color: #a62007;
+}
+.restore-head h3 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.restore-status,
+.restore-warning,
+.restored {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7e9db;
+}
+.restore-status {
+  color: #315032;
+  background: #e5efdf;
+}
+.restore-meta,
+.restore-counts,
+.restore-roster {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.restore-row,
+.restore-count {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.restore-row dd,
+.restored dd {
+  margin: 0;
+}
+.restore-row dt,
+.restored dt {
+  font-weight: 600;
+}
+.restore-person,
+.restored dl {
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid #e2cdb8;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.restore-person strong {
+  font-size: 16px;
+}
+.restoreDialog .restore-attest {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+.restore-check {
+  min-height: 0;
+  flex: none;
+  accent-color: #ad4006;
+  width: 19px;
+  height: 19px;
+}
+.restoreDialog summary,
+.restored summary {
+  cursor: pointer;
+}
+.restored dd {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+}
+.restored dt {
+  text-transform: capitalize;
+}

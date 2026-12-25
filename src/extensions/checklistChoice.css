@@ -1,0 +1,47 @@
+.checklistChoice {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  background: #fff9f1;
+  color: #382d25;
+  border: 1px solid #e6d5c0;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+.checklistChoice :is(label, select) {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+.checklistChoice select {
+  margin-top: 6px;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.checklistChoice strong {
+  color: #266047;
+}
+.checklistChoice div {
+  padding-top: 8px;
+  border-top: 1px solid #e6d5c0;
+}
+.checklistChoice small {
+  display: block;
+  color: #685343;
+  line-height: 1.5;
+}
+.checklistChoice p {
+  margin: 0;
+}
+.checklistChoice .checklistIdentity {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: #685343;
+  line-height: 1.45;
+}

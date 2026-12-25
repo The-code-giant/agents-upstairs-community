@@ -1,0 +1,74 @@
+.templateReview {
+  box-sizing: border-box;
+  width: min(720px, 96vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 20px;
+  background: #fffaf3;
+  color: #302416;
+  border: 1px solid #ddc6ab;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.templateReview::backdrop {
+  background: #22150875;
+}
+.templateReview header {
+  background: inherit;
+  position: sticky;
+  top: 0;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #dfcdb9;
+  font-size: 19px;
+}
+.templateReview fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.templateReview section,
+.templateReview fieldset > label {
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  background: white;
+  border: 1px solid #e6d5c2;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+.templateReview section div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.templateReview small {
+  display: block;
+  color: #79634e;
+}
+.templateReview input,
+.templateReview select {
+  display: block;
+  max-width: 100%;
+  margin-top: 6px;
+}
+.templateReview [role="alert"] {
+  color: #9b300c;
+}
+@media (max-width: 580px) {
+  .templateReview section div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}

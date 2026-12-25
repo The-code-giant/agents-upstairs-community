@@ -1,0 +1,190 @@
+.findDesk .top,
+.findDesk .tray article,
+.findDesk .sourceIntro {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.findDesk > :not(.top, dialog) {
+  margin: clamp(1rem, 2cqw, 1.5rem);
+}
+.findDesk h3,
+.findDesk p {
+  margin: 0.4rem 0 0.65rem;
+}
+.findDesk .sourceQuote,
+.findDesk .directorySearch {
+  padding: clamp(1rem, 2cqw, 1.75rem);
+  background: #f6eee3;
+  border-radius: 14px;
+  display: block;
+}
+.findDesk .sourceQuote .kicker {
+  color: #853719;
+}
+.findDesk .sourceIntro {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.findDesk .sourceIntro svg {
+  margin-top: 0.35rem;
+  color: #a43e16;
+}
+.findDesk .sourceIntro div {
+  flex: 1;
+  min-width: 0;
+}
+.findDesk .findInputs,
+.directoryResults {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  align-items: end;
+  margin-top: 1rem;
+}
+.findDesk .directorySearch label,
+.findDesk .findInputs input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.findDesk .directorySearch input {
+  margin: 0.35rem 0 0;
+  background: #fffcf7;
+}
+.findDesk .salesCallout p {
+  color: #f8eee2;
+  margin: 0;
+}
+.directoryResults label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  height: 100%;
+  min-width: 0;
+}
+.directoryResults input[type="checkbox"] {
+  min-height: 0;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.directoryResults label:has(:checked) {
+  background: #ffebd8;
+  border-color: #c74d20;
+}
+.findDesk .tray,
+.findDesk .tray article {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.findDesk summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+.findDesk :focus-visible {
+  outline: 3px solid #b64d20;
+  outline-offset: 2px;
+}
+.reviewWebsite {
+  box-sizing: border-box;
+  width: min(740px, 94vw);
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  background: #fffaf3;
+  color: #352b23;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: auto;
+}
+.reviewWebsite::backdrop {
+  background: #24190988;
+  backdrop-filter: blur(3px);
+}
+.reviewWebsite header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  position: static;
+  height: auto;
+  background: none;
+}
+.reviewWebsite header h2 {
+  margin: 0;
+}
+.reviewWebsite select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0.35rem;
+}
+.reviewWebsite > section {
+  margin-top: 1rem;
+}
+.reviewWebsite .topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr));
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+.reviewWebsite .topics section {
+  background: #f6eee3;
+  border-radius: 12px;
+  padding: 1rem;
+}
+.reviewWebsite h4 {
+  margin: 0 0 0.5rem;
+}
+.reviewWebsite .topics label {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  line-height: 1.45;
+  margin-block: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+.reviewWebsite .topics input[type="radio"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0.15rem 0;
+  accent-color: #ba430f;
+}
+.reviewWebsite .topics small {
+  display: inline;
+  margin: 0;
+  color: #365342;
+  font-weight: 650;
+}
+.reviewWebsite .topics .uncertain {
+  color: #953611;
+}
+.reviewWebsite > section > .salesChoices {
+  position: sticky;
+  bottom: 0;
+  background: #fffaf3;
+  padding-block: 0.55rem;
+  margin-bottom: 0;
+}
+.reviewWebsite {
+  scroll-padding-bottom: 8rem;
+}

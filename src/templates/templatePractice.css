@@ -1,0 +1,46 @@
+.practiceTeams summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.practiceTeams details[open] > summary {
+  margin-bottom: 12px;
+}
+.practiceTeams .intake {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr));
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 14px;
+  background: #a36e3210;
+  margin: 16px 0;
+}
+.practiceTeams .intake > label {
+  display: grid;
+  gap: 6px;
+}
+.practiceTeams .intake :is(input,select) {
+  width: 100%;
+  min-width: 0;
+}
+.practiceTeams label:has(input[type="checkbox"]) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-height: 32px;
+  cursor: pointer;
+}
+.practiceTeams label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  flex: none;
+  margin: 0;
+  accent-color: #c64200;
+}
+.practiceTeams button {
+  margin-block: 5px;
+}
+.practiceTeams h3 {
+  margin-top: 20px;
+}

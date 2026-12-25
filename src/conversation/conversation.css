@@ -1,0 +1,571 @@
+.conversation {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-wrap: anywhere;
+  gap: 10px;
+  height: clamp(420px, 55dvh, 900px);
+  margin-top: 14px;
+}
+.conversation.compact {
+  height: auto;
+  margin: 0;
+  flex: 1;
+  padding: 10px;
+}
+.thread {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 8px 6px;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.thread .suggestions strong {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+.thread .suggestions p {
+  margin: 6px 0 12px;
+  color: #715e51;
+  line-height: 1.5;
+}
+.thread .suggestions button,
+.thread .answer button {
+  border: 1px solid #e8dacc;
+  padding: 8px 12px;
+  margin: 4px 6px 4px 0;
+  text-align: left;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.thread .question,
+.thread .answer {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  max-width: min(88%, 72ch);
+  width: fit-content;
+  padding: 10px 14px;
+  margin: 4px 0 14px;
+  border-radius: 4px 16px 16px;
+  background: #f5eee4;
+}
+.thread .question {
+  background: #ffe1c9;
+  margin-left: auto;
+  border-radius: 16px 4px 16px 16px;
+}
+.thread small,
+.replying {
+  font-size: 12px;
+  color: #715e51;
+}
+.replying i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ce4508;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .replying i {
+    animation: replyPulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes replyPulse {
+    to {
+      opacity: 0.35;
+    }
+  }
+}
+.conversation .composer {
+  border: 1px solid #ddcbb6;
+  background: white;
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin: 0;
+  display: block;
+}
+.conversation .composer:focus-within {
+  border-color: #bd490e;
+  box-shadow: 0 0 0 2px #ed874622;
+}
+.conversation .composer textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  min-height: 48px;
+  height: 56px;
+  max-height: 18dvh;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+}
+.conversation .composer > div,
+.conversation .composer label,
+.conversation .composer button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+}
+.conversation .composer > div {
+  justify-content: space-between;
+}
+.conversation .composer input[type="checkbox"] {
+  margin: 0;
+  accent-color: #cd4308;
+  width: 15px;
+  height: 15px;
+}
+.conversation .composer button {
+  background: #c84306;
+  color: white;
+  padding: 9px 14px;
+  border-radius: 10px;
+}
+.conversation .composer button:disabled {
+  opacity: 0.55;
+}
+.chatLimit {
+  font-size: 13px;
+  color: #793508;
+  background: #fff0db;
+  border-radius: 10px;
+  padding: 8px 10px;
+  max-height: 25%;
+  overflow: auto;
+}
+.conversation .chatLimit button {
+  color: inherit;
+  padding: 2px;
+  text-decoration: underline;
+  font-size: inherit;
+  margin: 0;
+}
+@media (max-width: 720px) {
+  .conversation .composer textarea {
+    font-size: 16px;
+  }
+}
+.otherActions {
+  border-top: 1px solid #eadac8;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.otherActions summary {
+  color: #674f40;
+  cursor: pointer;
+  font-size: 14px;
+}
+.thread .messageAction {
+  display: inline-flex;
+  font-size: 12px;
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  color: #874016;
+  background: #fff6eb;
+  border: 1px solid #e6d6c3;
+  border-radius: 20px;
+}
+.thread .threadWork {
+  margin: 12px 0;
+  background: transparent;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+.thread .threadWork > small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+}
+.conversation .thread .threadWork .returnedProject,
+.workspace .returnNotice {
+  border: 1px solid #e4d4be;
+  background: #fff9f1;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 8px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.conversation .thread .threadWork .returnedProject p {
+  white-space: pre-wrap;
+  margin: 0;
+  line-height: 1.55;
+}
+.thread .threadWork .returnedProject summary {
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5px 0;
+}
+.conversation .thread .threadWork .returnedProject button:not(.sourceChip),
+.workspace .returnNotice button,
+.workspace .returnLink {
+  justify-self: start;
+  background: #f4e7d5;
+  color: #603116;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.workspace .reviewStop {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 10px;
+  background: #fff5e8;
+  border: 1px solid #e3c4a3;
+  color: #3c2b1e;
+  border-radius: 14px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.workspace .reviewStop > div {
+  padding: 10px 12px;
+  border-left: 3px solid #bf480a;
+  background: #fffdf9;
+  border-radius: 0 8px 8px 0;
+}
+.workspace .reviewStop > div p {
+  white-space: pre-wrap;
+  margin: 5px 0 0;
+  line-height: 1.45;
+}
+.workspace .reviewStop small {
+  color: #6a503a;
+}
+.workspace .reviewStop label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+.workspace .reviewStop label input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #b54608;
+}
+.workspace .reviewStop label.runIncrease {
+  display: grid;
+  gap: 6px;
+}
+.workspace .reviewStop select {
+  width: 100%;
+  min-width: 0;
+}
+.threadWork .sourceStamp {
+  display: block;
+  margin: 0.6rem 0;
+  padding-left: 0.7rem;
+  border-left: 2px solid currentColor;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.thread .workSnapshot {
+  max-width: 66ch;
+  margin: -6px 0 16px;
+  font-size: 14px;
+}
+.thread .workSnapshot summary {
+  color: #983309;
+  cursor: pointer;
+  font-weight: 650;
+  padding: 6px 0;
+}
+.thread .workSnapshot button {
+  width: 100%;
+  background: #fffaf4;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #e8dacc;
+  border-radius: 12px;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.thread .workSnapshot button:hover,
+.thread .workSnapshot button:focus-visible {
+  border-color: #bf470f;
+  background: #fff1e4;
+}
+.memoryReceipt {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0;
+  color: #604835;
+}
+.memoryReceipt strong {
+  display: block;
+  color: #923710;
+}
+.memoryReceipt button {
+  font-weight: 600;
+  color: #853106;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.memoryReceipt .memorySource {
+  margin: 6px 0;
+  border-left: 3px solid #cc7645;
+  background: #fff7eb;
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+}
+.memoryReceipt small {
+  display: block;
+  font-size: 12px;
+}
+.memoryReceipt p {
+  white-space: pre-wrap;
+  margin: 5px 0;
+}
+.threadContent {
+  display: flow-root;
+}
+.thread:focus-visible {
+  outline: 2px solid #aa461e;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+.conversation .jumpLatest {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #753315;
+  background: #fff6eb;
+  border: 1px solid #e4b894;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  margin: 0;
+  min-height: 34px;
+}
+.conversation .jumpLatest:hover {
+  background: #ffe4cc;
+}
+.conversation .deliveryIssue {
+  color: #863e1b;
+  padding: 6px 10px;
+  background: #fff1df;
+  border-radius: 9px;
+}
+@media (min-width: 1021px) {
+  .studioShell .officeLayout.focusLayout .hqDesk {
+    min-height: clamp(490px, calc(100dvh - 242px), 1050px);
+  }
+}
+.conversation .threadContent .senderLabel {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+.conversation .threadContent .exchange {
+  margin-bottom: 20px;
+}
+.threadContent .exchange .question {
+  background: #f0efd7;
+  color: #353121;
+  border: 1px solid #e2dfc0;
+  margin-bottom: 18px;
+}
+.threadContent .replyBy {
+  display: block;
+  position: relative;
+  padding-left: 46px;
+  min-height: 22px;
+  line-height: 1.55;
+}
+.threadContent .replyBy strong {
+  color: #302418;
+  font-size: 14px;
+}
+.threadContent .replyBy .orgPortrait {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 38px;
+  border-radius: 50%;
+}
+.threadContent .replyBy .orgPortrait i {
+  width: 58px;
+  height: 116px;
+  margin-left: -11px;
+}
+.threadContent .exchange .answer {
+  margin: 5px 0 6px 46px;
+  max-width: min(calc(100% - 46px), 72ch);
+}
+.threadContent .exchange .answer + small {
+  margin-left: 46px;
+}
+.conversation .composer {
+  container-type: inline-size;
+}
+@container (max-width:335px) {
+  .conversation .composer > div {
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  .conversation .composer button,
+  .conversation .composer button.planTask {
+    padding: 9px 7px;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .conversation .composer label {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .conversation .composer button.planTask svg {
+    display: none;
+  }
+}
+@container (max-width:260px) {
+  .conversation .composer > div {
+    flex-wrap: wrap;
+  }
+}
+.thread .inlineRequests {
+  display: grid;
+  gap: 8px;
+  max-width: 66ch;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.thread .inlineRequests button {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-content: stretch;
+  justify-items: start;
+  gap: 5px;
+  text-align: left;
+  background: #fff8ee;
+  border: 1px solid #e5cdb3;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #342518;
+  overflow-wrap: anywhere;
+}
+.thread .inlineRequests button:hover,
+.thread .inlineRequests button:focus-visible { border-color: #b13a0d; background: #ffefdd }
+.thread .inlineRequests b { color: #9b350d }
+.thread .inlineRequests small { color: #695348 }
+.thread .inlineRequests [role=alert] { color: #9f3109 }
+
+.thread .inlineRequests button:has(.orgPortrait) {grid-template-columns:38px minmax(0,1fr);column-gap:12px}
+.thread .inlineRequests button .orgPortrait {grid-column:1;grid-row:1/4;width:38px;height:38px}
+.thread .inlineRequests button > span:not(.orgPortrait) {font-weight:650;line-height:1.35}
+
+.thread .currentHandoff {
+  max-width: 66ch;
+  scroll-margin-block: 12px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 6px;
+  margin: 6px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #dfcfba;
+  border-left: 4px solid #b74b17;
+  background: #fffaf4;
+  border-radius: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.thread .currentHandoff small { color: #685341; font-size: 13px }
+.thread .currentHandoff button {
+  color: #933809;
+  font-weight: 650;
+  justify-self: start;
+  padding: 4px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.thread .currentHandoff button:hover { text-decoration: underline }
+.thread .scheduleLinks {
+  max-width: 62ch;
+  font-size: 14px;
+  margin: 8px 0 18px;
+}
+.thread .scheduleLinks ul {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+.thread .scheduleLinks button {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 4px;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 6px;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #decab7;
+  background: #fffaf4;
+  color: #412814;
+  font: inherit;
+  overflow-wrap:anywhere;
+  cursor: pointer;
+}
+.thread .scheduleLinks button strong {color:#92380c}
+.thread .scheduleLinks button:is(:hover,:focus-visible) {
+  border-color: #bf470f;
+  background: #fff1e4;
+}
+
+.thread .readerBrief summary {
+  padding: 10px 0;
+  color: #873811;
+  font-weight: 650;
+  cursor: pointer;
+}
+.thread .readerBrief > div {
+  border-top: 1px solid #e8dac7;
+  padding-block: 10px;
+  line-height: 1.45;
+}
+.thread .readerBrief small { display: block; margin-top: 4px }
+.thread .readerBrief p { margin: 6px 0 0; white-space: pre-wrap }
+.workspace .reviewStop .useFinding {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: #fffdf7;
+  border: 1px solid #e7ceb4;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.workspace .useFinding .btn {
+  justify-self: start;
+  min-height: 44px;
+  white-space: normal;
+  background: #a83c0f;
+  color: white;
+}
+.workspace .useFinding .btn:hover { background: #86320e; }

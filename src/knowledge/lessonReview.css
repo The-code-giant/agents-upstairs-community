@@ -1,0 +1,369 @@
+.workspace article.lessonReview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace .lessonReview label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.workspace .lessonReview textarea {
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  padding: 12px;
+  border: 1px solid #bb9f88;
+  border-radius: 10px;
+  background: #fffcf8;
+  color: #302117;
+}
+.workspace .lessonReview small {
+  display: block;
+  color: #675044;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.workspace .lessonReview .scopeResult {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #edf1df;
+  color: #324421;
+}
+.workspace .lessonReview .scopeResult details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.workspace .lessonReview :is(summary, button) {
+  min-height: 44px;
+  align-content: center;
+}
+.workspace .lessonReview [role="alert"] {
+  color: #962a11;
+}
+@container knowledge (min-width:1031px) {
+  .knowledgeGrid:has(.lessonReview) :is(.shelves, .kRelations) {
+    position: sticky;
+    top: 74px;
+    max-height: calc(100dvh - 82px);
+    overflow: auto;
+    align-self: start;
+  }
+  .knowledgeGrid:has(.lessonReview) .kRelations {
+    min-height: min(68dvh, 760px);
+  }
+}
+.knowledge .kReader .lessonReview textarea {
+  min-height: 88px;
+}
+.knowledge .knowledgeGrid[hidden] {
+  display: none;
+}
+.knowledge .shelves .sampleLesson {
+  margin: 0 0 12px;
+  background: #fbe5d0;
+  color: #883306;
+}
+.lessonPractice .kReader h2 {
+  margin: 22px 0 10px;
+}
+.lessonPractice .kReader h3 {
+  margin: 22px 0 6px;
+  font-size: 16px;
+}
+.lessonPractice .kReader p {
+  line-height: 1.5;
+  margin: 8px 0 14px;
+}
+.lessonPractice table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin: 12px 0;
+  color: #36271a;
+}
+.lessonPractice table :is(th, td) {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #dfd1c2;
+  white-space: normal;
+}
+.lessonPractice table td {
+  text-align: right;
+}
+.lessonPractice caption {
+  text-align: left;
+  font-weight: 600;
+  background: #f7ebdc;
+  padding: 8px;
+}
+.lessonPractice .lessonActions {
+  margin: 20px 0;
+}
+.lessonPractice .kNode small {
+  display: block;
+}
+.lessonPractice .kReader .kTop {
+  flex-wrap: wrap;
+}
+.lessonPractice .kReader > small {
+  color: #675044;
+}
+.inner:has(.lessonPractice) > .heading a {
+  display: none;
+}
+.lessonPractice .kReader:focus-visible {
+  outline: none;
+}
+.lessonPractice .kReader:focus-visible .kBadge {
+  box-shadow:
+    0 0 0 2px #fffbf6,
+    0 0 0 4px #a53908;
+}
+@container knowledge (max-width:650px) {
+  .knowledgeGrid.lessonPractice .kShelves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .knowledgeGrid.lessonPractice .kShelves button {
+    min-width: 0;
+    white-space: normal;
+    font-size: 13px;
+    line-height: 1.3;
+    padding: 6px;
+    text-align: left;
+  }
+}
+.workspace .lessonReview .retainRule {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.workspace .lessonReview .retainRule input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+}
+.workspace .lessonReview .retainRule small {
+  margin-top: 4px;
+  font-weight: 400;
+}
+.knowledge .lessonRecovery {
+  border: 1px solid #ddc8b4;
+  background: #fff8ef;
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  margin-block: 16px;
+  overflow-wrap: anywhere;
+}
+.knowledge .lessonRecovery strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.knowledge .lessonRecovery small {
+  color: #624735;
+  font-size: 14px;
+}
+.knowledge .lessonRecovery .lessonActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.knowledge .lessonRecovery h3 {
+  margin-top: 4px;
+  font-size: 18px;
+}
+.knowledge .lessonRecovery p {
+  margin: 5px 0 14px;
+  line-height: 1.45;
+}
+.knowledge .lessonRecovery [tabindex]:focus-visible {
+  outline: 2px solid #983306;
+  outline-offset: 5px;
+}
+.knowledge .lessonRecovery [tabindex] {
+  scroll-margin-block: 100px;
+}
+.knowledge .lessonRecovery .ruleDiff {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.knowledge .lessonRecovery .ruleDiff > div {
+  padding: 10px 12px;
+  background: #f5e9df;
+  border-radius: 10px;
+}
+.knowledge .lessonRecovery .ruleDiff > div + div {
+  background: #e9efdb;
+}
+.knowledge .lessonRecovery .ruleDiff p {
+  margin: 4px 0 0;
+  color: #30251e;
+}
+.knowledge .lessonRecovery .taskLink {
+  margin-bottom: 10px;
+}
+.workspace .answerCompare,
+.workspace .scoreCard {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #decab6;
+  background: #fffbf6;
+  color: #32231b;
+  overflow-wrap: anywhere;
+}
+.workspace .answerCompare form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 0;
+}
+.workspace .answerCompare fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  padding: 6px 0;
+  margin: 0;
+}
+.workspace .answerCompare input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 4px;
+  font-size: 16px;
+}
+.workspace .answerCompare label {
+  margin: 0;
+  font-weight: 500;
+}
+.workspace .scoreCard table {
+  table-layout: fixed;
+  border-collapse: collapse;
+  width: 100%;
+  margin-block: 12px;
+}
+.workspace .scoreCard :is(th, td) {
+  padding: 8px 4px;
+  font-size: 14px;
+  text-align: left;
+  white-space: normal;
+  border-bottom: 1px solid #dfd1c2;
+}
+.workspace .scoreCard small {
+  display: block;
+  color: #624735;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.workspace .answerCompare .scoreCard {
+  padding: 0;
+  border: 0;
+}
+.workspace .answerCompare :is(.scoreCard, input) {
+  scroll-margin-block: 96px;
+}
+
+.lessonPractice [data-evidence] {
+  scroll-margin-block: 94px;
+}
+.lessonPractice [data-evidence]:focus {
+  outline: 2px solid #ae400b;
+  outline-offset: 3px;
+  background: #fff1d9;
+}
+.workspace .lessonPractice .kNode {
+  color: #33271b;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-weight: 600;
+}
+.workspace .lessonPractice .kNode small {
+  color: #70573e;
+  font-size: 12px;
+  font-weight: 450;
+}
+.workspace .lessonPractice .kNode > span { min-width: 0; }
+.workspace .lessonPractice .kList .kNode {
+  display: flex;
+  width: 100%;
+  border-radius: 0;
+  background: transparent;
+  padding: 14px;
+}
+.workspace .lessonPractice .kNode:is(:hover,:focus-visible) {
+  background: #ffedd9;
+  border-color: #c55a20;
+}
+@container relations (min-width:426px) {
+  .lessonPractice .kMap .kNode:nth-child(n+4) {
+    grid-column: auto;
+    grid-row: 3;
+    align-self: start;
+    justify-self: center;
+    margin: 0;
+    width: auto;
+  }
+}
+@container knowledge (min-width:1031px) {
+  .lessonPractice .kReader h2 {margin-top:14px}
+  .lessonPractice .kReader h3 {margin-top:15px}
+  .lessonPractice .kReader .lessonActions {margin-block:14px}
+  .lessonPractice .kReader p {margin-block:6px 10px}
+  .lessonPractice .kReader table :is(th,td) {padding:6px 10px}
+}
+.workspace.knowledge .lessonJump { display:none; }
+.lessonPractice .kRelations { scroll-margin-top:85px; }
+@container knowledge (max-width:1030px) {
+  .workspace.knowledge .lessonJump {
+    display:flex;
+    margin-top:10px;
+    padding:6px 0;
+    background:transparent;
+    color:#9a3307;
+  }
+}
+
+/* Keep the fictional walkthrough visually separate from workspace history. */
+.inner:has(#company-notebook:not([hidden]) .lessonPractice) > #company-library + .panel {
+  display: none;
+}
+#company-notebook .lessonPractice {
+  padding: 0;
+  border-inline: 0;
+  border-radius: 0;
+  align-items: stretch;
+}
+@media (min-width: 1021px) {
+  .studioShell .inner:has(#company-notebook:not([hidden]) .lessonPractice) {
+    padding: 0;
+  }
+  #company-notebook:has(.lessonPractice) {margin: 0}
+  .inner:has(#company-notebook:not([hidden]) .lessonPractice) > .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #company-notebook .lessonPractice {
+    min-height: calc(100dvh - 72px);
+  }
+}

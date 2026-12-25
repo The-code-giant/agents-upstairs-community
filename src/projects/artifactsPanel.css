@@ -1,0 +1,1159 @@
+.workspace .kbSwitch {
+  flex-wrap: wrap;
+}
+.workspace .kbSwitch .kbCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e7d9c7;
+  color: #6b4c35;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+.workspace .kbSwitch button[aria-pressed="true"] .kbCount {
+  background: #f5dfce;
+  color: #89320f;
+}
+
+.artifactsPanel {
+  container: artifacts-panel / inline-size;
+  margin: 18px 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ---------- Internal Apps Featured Launcher ---------- */
+
+.workspace section.artifactAppsSection,
+.extensionShelf section.artifactAppsSection,
+section.artifactAppsSection {
+  width: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 20px 22px 22px;
+  background: linear-gradient(180deg, #fffcf7 0%, #f9f2e6 100%);
+  border: 1px solid #e4d4c1;
+  border-radius: 18px;
+  box-shadow:
+    0 1px 2px rgba(83, 54, 23, 0.04),
+    0 6px 20px rgba(83, 54, 23, 0.045);
+  color: #2f2116;
+  min-width: 0;
+}
+
+.shell header.artifactAppsHeader,
+.workspace header.artifactAppsHeader,
+.extensionShelf header.artifactAppsHeader,
+header.artifactAppsHeader {
+  position: static;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 0 0 15px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #eadecf;
+  font-size: inherit;
+}
+
+.artifactAppsHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.artifactAppsIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #f5e2cf;
+  border: 1px solid #e8cbb0;
+  color: #9e390e;
+  flex: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.artifactAppsHeading h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #2b1e14;
+  line-height: 1.25;
+}
+
+.workspace .artifactAppsHeading p,
+.artifactAppsHeading p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: #6e5947;
+  line-height: 1.4;
+  white-space: normal;
+  max-width: none;
+}
+
+.artifactAppsCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #efe0ce;
+  border: 1px solid #e2cdb5;
+  color: #7c3512;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  flex: none;
+}
+
+.artifactAppsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.workspace article.artifactAppCard,
+.extensionShelf article.artifactAppCard,
+article.artifactAppCard {
+  margin: 0;
+  padding: 18px 20px;
+  background: #fffefb;
+  border: 1px solid #e5d7c6;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  box-shadow:
+    0 1px 2px rgba(83, 54, 23, 0.04),
+    0 3px 10px rgba(83, 54, 23, 0.04);
+  transition:
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.workspace article.artifactAppCard:hover,
+.extensionShelf article.artifactAppCard:hover,
+article.artifactAppCard:hover {
+  border-color: #cca886;
+  box-shadow:
+    0 2px 6px rgba(83, 54, 23, 0.07),
+    0 8px 18px rgba(83, 54, 23, 0.07);
+  transform: translateY(-1px);
+}
+
+.workspace article.artifactAppCard[data-active="true"],
+.extensionShelf article.artifactAppCard[data-active="true"],
+article.artifactAppCard[data-active="true"] {
+  border-color: #b84a14;
+  background: #fffaf3;
+  box-shadow:
+    0 0 0 3px rgba(184, 74, 20, 0.12),
+    0 4px 14px rgba(83, 54, 23, 0.08);
+}
+
+.artifactAppCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.artifactAppTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.artifactAppTitleGroup h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: #2b1e14;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.artifactAppPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #7b6554;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.artifactAppVerifyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex: none;
+}
+
+.artifactAppVerifyBadge[data-ok="true"] {
+  background: #e6efe3;
+  color: #29523b;
+  border: 1px solid #c7d9c0;
+}
+
+.artifactAppVerifyBadge[data-ok="false"] {
+  background: #fbf0dc;
+  color: #855312;
+  border: 1px solid #e6cfa1;
+}
+
+.artifactAppCardActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid #f0e6d9;
+}
+
+/* ---------- Action Buttons (Work & Tools) ---------- */
+
+.workspace .artifactActionBtn,
+.extensionShelf .artifactActionBtn,
+.artifactAppRunner button.artifactActionBtn,
+.artifactAppsSection button.artifactActionBtn,
+.toolsAppsSection .artifactActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  background: #f4ece1;
+  color: #4a3525;
+  border: 1px solid #e2d3c0;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.workspace .artifactActionBtn:hover,
+.extensionShelf .artifactActionBtn:hover,
+.artifactAppRunner button.artifactActionBtn:hover,
+.artifactAppsSection button.artifactActionBtn:hover,
+.toolsAppsSection .artifactActionBtn:hover {
+  background: #ebdfd0;
+  border-color: #d4bfa6;
+  color: #2b1e14;
+}
+
+.workspace .artifactPrimaryBtn,
+.extensionShelf .artifactPrimaryBtn,
+.artifactAppRunner button.artifactPrimaryBtn,
+.artifactAppsSection button.artifactPrimaryBtn,
+.toolsAppsSection button.artifactPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1;
+  background: #bc4108;
+  color: #fffaf3;
+  border: 1px solid #9f3305;
+  box-shadow: 0 1px 2px rgba(107, 38, 9, 0.22);
+  cursor: pointer;
+  transition:
+    background-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.workspace .artifactPrimaryBtn:hover,
+.extensionShelf .artifactPrimaryBtn:hover,
+.artifactAppRunner button.artifactPrimaryBtn:hover,
+.artifactAppsSection button.artifactPrimaryBtn:hover,
+.toolsAppsSection button.artifactPrimaryBtn:hover {
+  background: #9f3305;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(107, 38, 9, 0.26);
+}
+
+/* ---------- Live Sandboxed App Runner ---------- */
+
+.workspace section.artifactAppRunner,
+.extensionShelf section.artifactAppRunner,
+section.artifactAppRunner {
+  width: 100%;
+  align-self: stretch;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  background: #fffdf9;
+  border: 1px solid #d9bfa4;
+  border-radius: 18px;
+  box-shadow:
+    0 2px 6px rgba(83, 54, 23, 0.06),
+    0 12px 32px rgba(83, 54, 23, 0.1);
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shell header.artifactAppRunnerHeader,
+.workspace header.artifactAppRunnerHeader,
+.extensionShelf header.artifactAppRunnerHeader,
+header.artifactAppRunnerHeader {
+  position: static;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0;
+  padding: 15px 18px;
+  background: linear-gradient(180deg, #fffaf2 0%, #f9f1e4 100%);
+  border: 0;
+  border-bottom: 1px solid #e6d7c5;
+  flex-wrap: wrap;
+  font-size: inherit;
+}
+
+.artifactAppRunnerTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.artifactAppRunnerHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.artifactAppRunnerHeading svg {
+  flex: none;
+  color: #9e390e;
+}
+
+.artifactAppRunnerHeading h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  color: #2b1e14;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.artifactAppRunnerMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.artifactAppRunnerPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  color: #6e5947;
+  overflow-wrap: anywhere;
+}
+
+.artifactAppFilesBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f0e5d6;
+  color: #5b4331;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.artifactAppSandboxBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6efe3;
+  color: #29523b;
+  border: 1px solid #c7d9c0;
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.artifactAppRunnerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+}
+
+.artifactAppWarnings {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #fbf4e6;
+  border-bottom: 1px solid #eadcc5;
+  color: #77531d;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.artifactAppWarnings svg {
+  flex: none;
+  margin-top: 2px;
+  color: #9e6518;
+}
+
+.artifactAppWarningsText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.artifactAppRunnerBody {
+  background: #f5efe6;
+  min-width: 0;
+}
+
+.artifactAppFrame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(460px, 68vh, 760px);
+  border: 0;
+  background: #ffffff;
+}
+
+.artifactAppError {
+  padding: 24px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Search & Kind Filters Toolbar ---------- */
+
+.artifactsToolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.artifactsSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.workspace .artifactsSearchRow label {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 440px;
+  margin: 0;
+}
+
+.artifactsSearchRow svg {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  color: #795c4a;
+  pointer-events: none;
+}
+
+.workspace .artifactsSearchRow input {
+  width: 100%;
+  margin: 0;
+  height: 42px;
+  padding: 8px 14px 8px 38px;
+  font-size: 14px;
+  background: #fffdf9;
+  border: 1px solid #e0d3c3;
+  border-radius: 11px;
+  color: #2f2116;
+  box-shadow: inset 0 1px 2px rgba(83, 54, 23, 0.03);
+}
+
+.artifactsCount {
+  margin-left: auto;
+  font-size: 13px;
+  color: #705a48;
+  font-weight: 550;
+}
+
+.workspace .artifactsClearBtn {
+  color: #9e390e;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  padding: 6px 8px;
+}
+
+.artifactsFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.workspace .artifactsFilterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #f2e8da;
+  color: #6b4c35;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.workspace .artifactsFilterBtn:hover {
+  background: #eadcca;
+  color: #2f2116;
+}
+
+.workspace .artifactsFilterBtn[aria-pressed="true"] {
+  background: #fffcf7;
+  color: #89320f;
+  border-color: #dfbf9f;
+  box-shadow: 0 1px 3px rgba(104, 57, 16, 0.14);
+}
+
+.artifactsFilterCount {
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.78;
+}
+
+/* ---------- Artifacts File List & Source Inspector ---------- */
+
+.artifactsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.artifactsLayout[data-inspecting="true"] {
+  grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.28fr);
+}
+
+.artifactsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.workspace article.artifactCard,
+article.artifactCard {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fffefb;
+  border: 1px solid #e5d7c6;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(83, 54, 23, 0.04);
+  color: #2f2116;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.workspace article.artifactCard:hover,
+article.artifactCard:hover {
+  border-color: #cca886;
+  box-shadow: 0 4px 12px rgba(83, 54, 23, 0.07);
+}
+
+.workspace article.artifactCard[data-selected="true"],
+article.artifactCard[data-selected="true"] {
+  border-color: #b84a14;
+  box-shadow:
+    0 0 0 3px rgba(184, 74, 20, 0.12),
+    0 4px 12px rgba(83, 54, 23, 0.08);
+  background: #fffaf3;
+}
+
+.workspace .artifactCardMain {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 15px 18px 14px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  color: inherit;
+  font-weight: 450;
+  cursor: pointer;
+}
+
+.artifactCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.artifactPath {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 650;
+  color: #2b1e14;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.artifactPath svg {
+  flex: none;
+  color: #9e390e;
+}
+
+.artifactKind {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.25;
+  background: #f2ebe0;
+  color: #6b4c35;
+  flex: none;
+}
+
+.artifactKind[data-kind="code"] {
+  background: #f9e6d3;
+  color: #99410e;
+}
+
+.artifactKind[data-kind="design"] {
+  background: #eee8f2;
+  color: #5a467f;
+}
+
+.artifactKind[data-kind="test"] {
+  background: #e6efe3;
+  color: #29523b;
+}
+
+.artifactKind[data-kind="spec"],
+.artifactKind[data-kind="data"] {
+  background: #f2ebe0;
+  color: #725c47;
+}
+
+.artifactKind[data-kind="deliverable"] {
+  background: #fbf0dc;
+  color: #855312;
+}
+
+.workspace .artifactSummary,
+.artifactSummary {
+  margin: 0;
+  font-size: 13px;
+  color: #6c5746;
+  line-height: 1.45;
+  white-space: normal;
+  max-width: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.artifactMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 12.5px;
+  color: #76604e;
+  line-height: 1.35;
+}
+
+.artifactDept {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f4ece0;
+  border: 1px solid #e9dccb;
+  color: #5f4430;
+  font-weight: 620;
+  font-size: 11.5px;
+}
+
+.artifactCardAppBar {
+  border-top: 1px solid #efe6da;
+  padding: 10px 18px;
+  background: #fffaf3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.artifactVerifyRow {
+  border-top: 1px solid #efe6da;
+  padding: 10px 18px 12px;
+  background: #fbf6ee;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workspace .artifactVerifyToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.workspace .artifactVerifyToggle[data-ok="true"] {
+  background: #e6efe3;
+  color: #29523b;
+  border-color: #c7d9c0;
+}
+
+.workspace .artifactVerifyToggle[data-ok="false"] {
+  background: #fbf0dc;
+  color: #855312;
+  border-color: #e6cfa1;
+}
+
+.workspace .artifactVerifySummary,
+.artifactVerifySummary {
+  margin: 0;
+  font-size: 12.5px;
+  color: #6b5544;
+  line-height: 1.42;
+  white-space: normal;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.workspace ul.artifactChecksList,
+.extensionShelf ul.artifactChecksList,
+ul.artifactChecksList {
+  list-style: none;
+  border-left: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.workspace li.artifactCheckItem,
+.extensionShelf li.artifactCheckItem,
+li.artifactCheckItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.42;
+  background: #fffefb;
+  border: 1px solid #ece3d7;
+  color: #2f2116;
+  overflow-wrap: anywhere;
+}
+
+.artifactCheckItem[data-ok="true"] svg {
+  color: #2e6045;
+  flex: none;
+  margin-top: 2px;
+}
+
+.workspace li.artifactCheckItem[data-ok="false"],
+li.artifactCheckItem[data-ok="false"] {
+  background: #fdf4ef;
+  border-color: #ecc9ba;
+}
+
+.artifactCheckItem[data-ok="false"] svg {
+  color: #9e3729;
+  flex: none;
+  margin-top: 2px;
+}
+
+.artifactCheckBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.artifactCheckTitle {
+  font-weight: 650;
+  color: #2b1e14;
+}
+
+.artifactCheckPath {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: #77604f;
+}
+
+.artifactCheckDetail {
+  color: #6b5544;
+}
+
+.workspace ul.artifactCheckIssues,
+.extensionShelf ul.artifactCheckIssues,
+ul.artifactCheckIssues {
+  border-left: 0;
+  margin: 4px 0 0;
+  padding: 0 0 0 16px;
+  list-style: disc;
+  color: #8c2e20;
+  font-size: 11.5px;
+  line-height: 1.42;
+}
+
+.workspace ul.artifactCheckIssues li,
+ul.artifactCheckIssues li {
+  padding: 1px 0;
+}
+
+/* ---------- Source Code Viewer ---------- */
+
+.artifactViewer {
+  position: sticky;
+  top: 16px;
+  background: #fffefb;
+  border: 1px solid #e5d7c6;
+  border-radius: 16px;
+  box-shadow:
+    0 2px 6px rgba(83, 54, 23, 0.05),
+    0 10px 24px rgba(83, 54, 23, 0.06);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.shell header.artifactViewerHeader,
+.workspace header.artifactViewerHeader,
+header.artifactViewerHeader {
+  position: static;
+  height: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 15px 18px;
+  background: #fffaf2;
+  border: 0;
+  border-bottom: 1px solid #ece3d7;
+  flex-wrap: wrap;
+  font-size: inherit;
+}
+
+.artifactViewerTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.artifactViewerTitleWrap h3 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2b1e14;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.artifactViewerActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: none;
+}
+
+.workspace .artifactCloseBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #6b5544;
+  border: 1px solid transparent;
+}
+
+.workspace .artifactCloseBtn:hover {
+  background: #f2e8da;
+  color: #2b1e14;
+}
+
+.artifactViewerVerify {
+  padding: 12px 18px;
+  background: #fbf6ee;
+  border-bottom: 1px solid #ece3d7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.artifactViewerBody {
+  padding: 16px 18px;
+}
+
+.artifactCode {
+  margin: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #241c17;
+  color: #f7efe5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.58;
+  overflow-x: auto;
+  max-height: 62vh;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ---------- Tools -> Internal Apps Integration ---------- */
+
+.workspace section.toolsAppsSection,
+.extensionShelf section.toolsAppsSection,
+section.toolsAppsSection {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.toolsAppsIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ece1d3;
+}
+
+.toolsAppsIntro p {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 14px;
+  color: #655243;
+  line-height: 1.48;
+}
+
+.toolsAppsWorkLink {
+  flex: none;
+}
+
+/* ---------- Status & Empty States ---------- */
+
+.workspace .artifactStatusMsg,
+.artifactStatusMsg {
+  margin: 0;
+  padding: 22px 16px;
+  text-align: center;
+  color: #705a48;
+  font-size: 14px;
+  max-width: none;
+}
+
+.artifactStatusMsg[role="alert"] {
+  color: #9e3729;
+  background: #fdf4ef;
+  border-radius: 11px;
+}
+
+.artifactsEmpty {
+  padding: 40px 24px;
+  text-align: center;
+  background: #fffaf3;
+  border: 1px dashed #d9c8b4;
+  border-radius: 16px;
+  color: #6b5544;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.artifactsEmpty svg {
+  color: #9e390e;
+  opacity: 0.85;
+}
+
+.artifactsEmpty h3 {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: #2b1e14;
+}
+
+.workspace .artifactsEmpty p,
+.artifactsEmpty p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.artifactsPanel :focus-visible,
+.artifactAppRunner :focus-visible,
+.artifactAppsSection :focus-visible,
+.toolsAppsSection :focus-visible {
+  outline: 3px solid #9c400f;
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive Containers ---------- */
+
+@container artifacts-panel (max-width: 820px) {
+  .artifactsLayout[data-inspecting="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .artifactViewer {
+    position: static;
+    order: -1;
+  }
+}
+
+@container artifacts-panel (max-width: 540px) {
+  .workspace .artifactsSearchRow label {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .artifactsCount {
+    margin-left: 0;
+  }
+  .workspace section.artifactAppsSection,
+  section.artifactAppsSection {
+    padding: 14px;
+  }
+  .workspace article.artifactAppCard,
+  article.artifactAppCard {
+    padding: 15px 16px;
+  }
+  .shell header.artifactAppRunnerHeader,
+  header.artifactAppRunnerHeader {
+    padding: 13px 14px;
+  }
+  .artifactAppFrame {
+    height: clamp(360px, 58vh, 560px);
+  }
+  .shell header.artifactViewerHeader,
+  header.artifactViewerHeader {
+    padding: 13px 14px;
+  }
+  .artifactViewerBody {
+    padding: 14px;
+  }
+  .artifactCode {
+    padding: 12px;
+    font-size: 12px;
+    max-height: 52vh;
+  }
+}
+
+@media (max-width: 540px) {
+  .workspace article.artifactAppCard,
+  .extensionShelf article.artifactAppCard,
+  article.artifactAppCard {
+    padding: 15px 16px;
+  }
+  .shell header.artifactAppRunnerHeader,
+  header.artifactAppRunnerHeader {
+    padding: 13px 14px;
+  }
+  .artifactAppFrame {
+    height: clamp(360px, 58vh, 560px);
+  }
+}

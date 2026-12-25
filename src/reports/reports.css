@@ -1,0 +1,155 @@
+.orgInspector .reportSchedule {
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #dfccbb;
+  border-radius: 12px;
+  background: #fffefa;
+  overflow-wrap: anywhere;
+}
+.reportSchedule summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.reportSchedule summary svg {
+  vertical-align: middle;
+}
+.reportSchedule fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 12px 0;
+}
+.reportSchedule label,
+.reportSchedule small {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #694f3c;
+}
+.reportSchedule :is(select, input) {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #d9c4ae;
+  border-radius: 9px;
+  background: white;
+  color: inherit;
+}
+.reportDays,
+.reportActions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.orgInspector .reportDays button {
+  font-size: 12px;
+  padding: 8px 5px;
+  flex: 1;
+  border-radius: 8px;
+  background: #f4ebe0;
+}
+.orgInspector .reportDays button[aria-pressed="true"] {
+  background: #833816;
+  color: white;
+}
+.reportPreview {
+  background: #f7f1e6;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  border-radius: 10px;
+}
+.reportSchedule article {
+  border-top: 1px solid #d9c4ae;
+  margin-top: 12px;
+}
+.reportSchedule article p {
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+.reportQueue {
+  padding: 10px 16px;
+  border-top: 1px solid #e2d2bf;
+  background: #fffaf1;
+  overflow-wrap: anywhere;
+}
+.reportQueue summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.reportQueue > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #e2d2bf;
+}
+.reportQueue p {
+  white-space: pre-wrap;
+}
+.reportSchedule .reportOff {
+  padding-left: 10px;
+  border-left: 3px solid #d0ad85;
+}
+.reportPreview > strong:not(:first-child),
+.reportPreview .rehearsal {
+  display: block;
+  border-top: 1px solid #e0d2bf;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.reportPreview .rehearsal p {
+  font-weight: 600;
+  margin: 8px 0;
+}
+.metricInput,.metricKey{margin:14px 0;padding:12px;border:1px solid #d9c4ae;border-radius:10px;background:#fffdf9}
+.metricInput summary,.metricKey summary{color:#823408;font-weight:600}
+.metricKey textarea{width:100%;border:1px solid #d9c4ae;border-radius:8px;font:13px monospace;resize:vertical}
+.reportPreview code{overflow-wrap:anywhere;font-size:12px}
+.metricInput fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.metricInput label{min-width:0}
+.metricInput button{grid-column:1/-1}
+.metricInput form {display:block;padding:0;border:0;background:transparent}
+.metricInput fieldset{margin:0}
+.shiftTimes{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.shiftTimes input{min-width:0}
+.scheduleReviews{padding:14px;background:#fff0db;border:1px solid #e3c49f;border-radius:12px;margin:12px 0}
+.scheduleReviews h2{font-size:20px;margin:0 0 10px}
+.scheduleReviews button{margin:4px}
+.reportInbox {
+  background: #fffaf3;
+  border: 1px solid #e4d8c8;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  color: #302820;
+  overflow-wrap: anywhere;
+}
+.reportInbox .reportHeading {
+  text-align:left;
+  background:transparent;
+  border:none;
+  color:inherit;
+  font-size:18px;
+  font-weight:650;
+  padding:10px 0;
+}
+.reportInbox details {border-top:1px solid #e4d8c8;padding:6px 0}
+.reportInbox summary {padding:10px 0;color:#84350f}
+.reportInbox article {max-width:76ch;padding:10px 0}
+.reportInbox article small {display:block;line-height:1.6}
+.reportInbox :focus-visible {outline:3px solid #af430f;outline-offset:2px}
+.reportFilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
+.reportFilter select,.reportFilter button{max-width:100%;min-width:0;padding:9px;border-radius:9px;border:1px solid #d6caba;background:#fffdf8;color:#433024;font:inherit}
+
+.reportSchedule .missedReport {
+  padding: 16px;
+  margin-block: 14px;
+  border: 1px solid #e4bf97;
+  border-radius: 12px;
+  color: #58341b;
+  background: #fff3de;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.reportSchedule .missedReport strong { font-size: 16px; }
+.reportSchedule .missedReport p { margin: 6px 0; }
+.reportSchedule .missedReport button { min-height: 44px; white-space: normal; }

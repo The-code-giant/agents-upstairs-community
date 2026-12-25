@@ -1,0 +1,60 @@
+.conversation .recallTools > button {
+  color: #923300;
+  background: #fff0df;
+  padding: 5px 9px;
+  margin: 2px 0 8px;
+}
+.recallTools dialog {
+  width: min(490px, 92vw);
+  max-height: 84dvh;
+  overflow: auto;
+  border: 1px solid #dac7b4;
+  border-radius: 18px;
+  color: #31251c;
+  background: #fffaf4;
+  padding: 0 20px;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}
+.recallTools dialog::backdrop {
+  background: #2a170c70;
+}
+.conversation .recallTools header,
+.conversation .recallTools footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fffaf4;
+  position: sticky;
+  padding: 14px 0;
+  height: auto;
+  top: 0;
+  font-size: 18px;
+}
+.conversation .recallTools footer {
+  top: auto;
+  bottom: 0;
+  justify-content: flex-end;
+}
+.conversation .recallTools label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 4px;
+  border-block-start: 1px solid #ddcebe;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.conversation .recallTools label input {
+  flex: none;
+  margin-top: 4px;
+}
+.recallTools small {
+  display: block;
+  color: #755138;
+  margin: 3px 0;
+}
+.recallTools label span span {
+  white-space: pre-wrap;
+}

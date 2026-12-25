@@ -1,0 +1,40 @@
+{
+  "distribution": "public-mit-0.15.0",
+  "illustrations": {
+    "src/assets/department-rooms.png": "b002e0467d6ae71d18c7d04e7eec0bd71293a11ee308ad623e98aebbec7fd445",
+    "src/assets/juniper-studio.png": "9c614cc59f1fe9eded8852be00929878b653290f18c1c7d968a272eba81de79b",
+    "src/assets/office-floors.png": "587ea27a0e53bbed6acf71b7caf88c88f334087e114d52fce65efdfd2e873776",
+    "src/assets/office0.png": "63d94b8573801525547a08ab3a714c46aadf050fd3036f80ade551c5283bf65b",
+    "src/assets/office1.png": "ff26b2c7ed6eef3ec22d981d965081effbb5b7385200dd3f34a080da20192272",
+    "src/assets/office10.png": "afc825605b38f1b876d251b079ea08ff9ff290676810a8ea04a2aaa51e66421d",
+    "src/assets/office11.png": "bfba7cbcde4f92ac0344769ff6580eee213311dfd35ff58526e6adb105205530",
+    "src/assets/office12.png": "a36e042d95f7c06ac47b7d62b334109d95100063baa19e7ec4b2cba772d17d67",
+    "src/assets/office2.png": "bc13b7a930e3b32f658cd3d22dd1a08694870cfef1dddd8da502e8535bb3a37a",
+    "src/assets/office3.png": "ed03bba610c6347c394f557de6da19c9d6448437ae23d5666195a881c758c468",
+    "src/assets/office4.png": "6bd1ec05dd989b7707b7665f5e0efd74ae64560d05984a39df3e3b2f33dbb353",
+    "src/assets/office5.png": "0c3c38fb445336f92c7d4af555caf2382fec39d8dda5ff89d9642e5250038ba6",
+    "src/assets/office6.png": "c64efd21371d4f0dd19b995f7abd9609fc1b8045c0c11774faccf27945d10974",
+    "src/assets/office7.png": "300f47b1da7395111ad52f3398ecc4daed425f700108661879ac7b6dce7caaec",
+    "src/assets/office8.png": "094fb489d3bc9177a128e886b3c47820cd5f1221d29de1c1aa1db7a1ec071d2e",
+    "src/assets/office9.png": "77fc39eafc019969fb4a66bb5fb02bc84f64c6cc264cb97727763171bcda22e5",
+    "src/assets/pose-lunch.png": "f78be8abf1d7115fc032482ecfb91738166848a58cdcd833d1dd2ce8472d6b43",
+    "src/assets/pose-nap.png": "b4a9d22ad41a9ed7e1dae7a66a965074d08a051144e3b438bffdd61f2a1d4003",
+    "src/assets/pose-talk.png": "0f76282d9387d9b68d1e5a7756072cee81efbb308273115b18e5a0dacd517750",
+    "src/assets/pose-work.png": "bb06fac7ec9d2c32a0aad3f0ca27e79d819e3ec92f08a3cbd024785c57c9f1ad",
+    "src/assets/shared-studio.png": "5c813d7ee33a12cc5bab1cbf90cb7fd6825dffbde83ba9805fa687009d5d88a3",
+    "src/assets/teammates.png": "843e719b3a760929e45c5e2aa5557c8b331072bfc698fd99f63d331771ae5f13",
+    "src/brand.png": "1145332529f453c0af18103e9420f92989cb9904091fcb1713b1eb0921fb91e3",
+    "src/brand.svg": "ced8e2c4caaff51c92611b4d0c2fa919ed6cdf5e20f268e8f8748692b1e68bb0",
+    "src/headquarters.png": "5427d9e7ae46e0c8975c08892372520891972ba809743915a580293cd29311ec"
+  },
+  "optionalEvaluation": [
+    "harness2[render] @ https://github.com/google-research/harness2/archive/6868817518876de8fd170c6a8354daca273b6191.zip",
+    "et-xmlfile==2.0.0",
+    "lxml==6.2.1",
+    "openpyxl==3.1.5",
+    "pillow==13.0.0",
+    "python-pptx==1.0.2",
+    "typing-extensions==4.16.0",
+    "xlsxwriter==3.3.5"
+  ]
+}

@@ -1,0 +1,92 @@
+.patchReview {
+  padding: clamp(16px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.patchReview summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.patchReview :is(textarea, select, pre) {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-block: 8px 16px;
+}
+.patchReview :is(textarea, pre) {
+  font:
+    14px/1.6 ui-monospace,
+    monospace;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+  color: #31271f;
+}
+.patchReview pre {
+  max-height: 48vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.patchReview pre span {
+  display: block;
+}
+.patchReview .meta {
+  color: #725d47;
+}
+.patchReview .add {
+  background: #dff1e4;
+  color: #154426;
+}
+.patchReview .del {
+  background: #ffe3da;
+  color: #7d261a;
+}
+.patchReview label,
+.patchReview small {
+  display: block;
+  margin-block: 12px;
+}
+.patchReview button {
+  margin: 4px 6px 4px 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.patchReview :is(.checkOption, .checkReceipt) {
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #f7efe3;
+  margin-block: 14px;
+}
+.patchReview .checkOption label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 620;
+  margin: 0;
+}
+.patchReview .checkOption input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: #b33d0d;
+}
+.patchReview .checkReceipt {
+  display: grid;
+  gap: 6px;
+  background: #e7f4eb;
+  color: #175338;
+}
+.patchReview :is(.checkReceipt, .checkOption) small {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  color: inherit;
+}
+.patchReview .checkProgress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

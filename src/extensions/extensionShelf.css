@@ -1,0 +1,560 @@
+.extensionPage .pageCrumb,
+.extensionPage .inner > .heading {
+  display: none;
+}
+.extensionPage .inner {
+  padding-top: 0;
+}
+.extensionShelf {
+  container: knowledge / inline-size;
+  color: #261e17;
+}
+.shelfGrid {
+  background: #fffbf5;
+  border-bottom: 1px solid #e4d6c4;
+  margin-bottom: 24px;
+}
+.shelfGrid > div:not(.panelGrip) {
+  min-width: 0;
+  padding: clamp(14px, 1.7cqw, 34px);
+}
+.shelfGrid :is(h1, h2) {
+  font-size: clamp(21px, 1.85cqw, 34px);
+  letter-spacing: -0.045em;
+  margin: 0 0 12px;
+  line-height: 1.17;
+}
+.shelfGrid p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #5e5146;
+  margin: 10px 0 16px;
+}
+.shelfGrid button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  background: none;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 9px;
+}
+.shelfGrid button:disabled {
+  cursor: wait;
+}
+.shelfGrid button:hover {
+  background: #f8ecdc;
+}
+.shelfNav {
+  background: #fcf5eb;
+}
+.shelfNav button {
+  width: 100%;
+  font-weight: 550;
+}
+.shelfNav span {
+  margin-left: auto;
+  background: #ebe8d7;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+.shelfNav hr {
+  height: 1px;
+  border: 0;
+  background: #e0d5c7;
+  margin: 18px 0;
+}
+.shelfGrid button[aria-pressed="true"] {
+  background: #ffe3cb;
+  color: #82320d;
+}
+.shelfList {
+  border-inline: 1px solid #e4d6c4;
+}
+.shelfSearch {
+  display: flex;
+  gap: 8px;
+}
+.shelfGrid :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #c9b8a3;
+  border-radius: 8px;
+  padding: 9px;
+  background: #fffdf9;
+  font: inherit;
+  color: #39291f;
+}
+.shelfSearch select {
+  width: auto;
+}
+.shelfGrid .shelfItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  width: 100%;
+  padding: 16px 9px;
+  border: 1px solid transparent;
+  border-bottom-color: #e7dbca;
+}
+.shelfItem > svg {
+  color: #944d1e;
+  background: #fbe7be;
+  padding: 6px;
+  border-radius: 8px;
+}
+.shelfItem[aria-pressed="true"] {
+  border-color: #b74c17 !important;
+}
+.shelfItem small,
+.shelfGrid h2 small {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: #605043;
+  font-weight: 450;
+  margin-top: 4px;
+}
+.shelfItem em {
+  font: 500 12px system-ui;
+  background: #e8edd6;
+  color: #404526;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+.shelfArt {
+  aspect-ratio: 2/1;
+  background: url("../assets/office8.png") right 60% / 200% auto;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.shelfDetail dl {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 14px 10px;
+  align-items: center;
+  border-block: 1px solid #e4d6c4;
+  padding: 18px 0;
+  font-size: 15px;
+}
+.shelfDetail dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 550;
+}
+.shelfDetail .shelfNote {
+  background: #f0eddb;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.shelfDetail .primary {
+  background: #ad3d0b;
+  color: white;
+  font-weight: 600;
+  padding: 12px 20px;
+}
+.shelfDetail .primary:hover {
+  background: #852905;
+}
+.shelfOther {
+  margin: 18px 0;
+}
+.extensionPage :is(.panel, .skillfile, details, .shelfDetail, .shelfList) {
+  scroll-margin-top: 84px;
+}
+@container knowledge (min-width:1031px) {
+  .shelfGrid {
+    display: grid;
+    min-height: calc(100dvh - 85px);
+  }
+  .shelfGrid .shelfBack {
+    display: none;
+  }
+}
+@container knowledge (max-width:1030px) {
+  .shelfNav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .shelfNav h1 {
+    width: 100%;
+  }
+  .shelfNav button {
+    width: auto;
+    font-size: 14px;
+  }
+  .shelfNav hr {
+    display: none;
+  }
+  .shelfDetail {
+    border-top: 1px solid #e4d6c4;
+  }
+  .shelfArt {
+    max-width: 440px;
+  }
+}
+@container knowledge (max-width:1150px) {
+  .shelfGrid .shelfItem {
+    grid-template-columns: auto 1fr auto;
+  }
+  .shelfItem em {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+.shelfGrid .shelfNav h1 {
+  font-size: clamp(20px, 1.65cqw, 30px);
+  letter-spacing: -0.045em;
+  margin: 0 0 20px;
+}
+.shelfGrid .shelfNav button {
+  justify-content: flex-start;
+}
+.shelfItem > svg {
+  width: 36px;
+  height: 36px;
+}
+.shelfGrid .shelfSearch select {
+  width: 106px;
+  flex-shrink: 0;
+}
+.shelfDetail .shelfArt {
+  max-height: clamp(150px, 23vh, 290px);
+  background-position: right 54%;
+}
+.shelfDetail dl {
+  gap: 10px;
+  padding: 12px 0;
+}
+.shelfDetail p {
+  margin: 8px 0 12px;
+}
+.shelfDetail .shelfNote {
+  margin: 10px 0;
+}
+.extensionPage .inner:has(.extensionShelf) {
+  padding-top: 0;
+}
+.extensionTest {
+  flex: 1 1 100%;
+  padding: 16px;
+  background: #fcf6ec;
+  border: 1px solid #e9daca;
+  border-radius: 12px;
+  min-width: 0;
+}
+.extensionTest p {
+  margin: 6px 0 12px;
+}
+.extensionTest button {
+  margin: 0 10px 6px 0;
+  white-space: normal;
+  max-width: 100%;
+}
+.extensionTest [role="status"] {
+  padding: 12px;
+  margin-top: 8px;
+  background: #eeefdc;
+  color: #3a442a;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.extensionTest [role="alert"] {
+  color: #912b08;
+}
+.shelfReview .panel {
+  margin: 14px 0 0;
+  border-radius: 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+.shelfReview .panel .top {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+}
+.shelfReview .panel .top h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.shelfReview .panel article {
+  padding: 12px;
+}
+.shelfReview .actions {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.shelfReview .extensionTest {
+  padding: 12px;
+  min-width: 0;
+}
+.shelfReview .extensionTest button {
+  width: 100%;
+  justify-content: center;
+}
+.shelfReview .extensionTest .btn {
+  background: white;
+  border: 1px solid #c9b8a3;
+}
+.shelfReview button:disabled {
+  cursor: not-allowed;
+}
+.shelfDetail .reviewPerson {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 10px;
+}
+.shelfDetail .closeReview {
+  color: #903607;
+  padding: 6px 0;
+  min-height: 36px;
+}
+.shelfDetail .closeReview svg {
+  transform: rotate(180deg);
+}
+.shelfReview .reviewInstructions {
+  margin: 6px 0;
+  color: #5b4535;
+}
+.shelfReview .panel {
+  margin-top: 4px;
+}
+.installedReadiness {
+  border: 1px solid #dfd4c5;
+  background: #fffcf7;
+  padding: 14px;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.installedReadiness label {
+  font-weight: 600;
+  font-size: 15px;
+}
+.installedReadiness select {
+  display: block;
+  margin-top: 7px;
+}
+.installedReadiness strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+.installedReadiness small {
+  color: #655545;
+  line-height: 1.45;
+  margin: 4px 0;
+}
+.installedReadiness p {
+  font-size: 14px;
+}
+.installedReadiness .btn {
+  border: 1px solid #ae4b23;
+  color: #89310a;
+  justify-content: center;
+  width: 100%;
+}
+.shelfDetail:has(.installedReadiness) .shelfArt {
+  max-height: 140px;
+}
+.shelfTitle {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.shelfTitle h2 {
+  margin: 0;
+}
+.shelfToggles {
+  display: none;
+}
+@container knowledge (min-width:1031px) {
+  .shelfToggles {
+    display: flex;
+    flex: none;
+  }
+  .shelfToggles button {
+    padding: 8px;
+    min-height: 34px;
+    color: #6d503c;
+  }
+  .shelfToggles button[aria-expanded="false"] {
+    background: #f6e1cb;
+    color: #8c370e;
+  }
+  .shelfGrid[data-nav-hidden="true"] > .shelfNav,
+  .shelfGrid[data-detail-hidden="true"] > .shelfDetail {
+    display: none;
+  }
+  .shelfGrid[data-nav-hidden="true"][data-detail-hidden="false"] {
+    grid-template-columns: minmax(0, 1fr) var(--panel-right);
+  }
+  .shelfGrid[data-nav-hidden="false"][data-detail-hidden="true"] {
+    grid-template-columns: var(--panel-left) minmax(0, 1fr);
+  }
+  .shelfGrid[data-nav-hidden="true"][data-detail-hidden="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.shelfSearch {
+  position: relative;
+  align-items: center;
+}
+.shelfSearch > svg {
+  position: absolute;
+  left: 10px;
+  pointer-events: none;
+  color: #78604d;
+}
+.shelfSearch input[type="search"] {
+  padding-left: 34px;
+}
+@container knowledge (min-width:1700px) {
+  .shelfGrid {
+    font-size: clamp(16px, 0.89cqw, 20px);
+  }
+  .shelfGrid p,
+  .shelfDetail dl {
+    font-size: clamp(16px, 0.8cqw, 19px);
+  }
+  .shelfGrid .shelfItem {
+    gap: 16px;
+    padding: 20px 14px;
+  }
+  .shelfItem > svg {
+    width: 48px;
+    height: 48px;
+    padding: 9px;
+  }
+  .shelfItem small,
+  .shelfGrid h2 small,
+  .shelfItem em {
+    font-size: clamp(14px, 0.7cqw, 17px);
+  }
+  .shelfGrid .shelfSearch select {
+    width: 136px;
+  }
+  .shelfDetail .shelfArt {
+    max-height: 340px;
+  }
+  .shelfDetail dl {
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .shelfDetail .shelfNote {
+    margin: 20px 0;
+  }
+}
+.shelfGrid .shelfTypes {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.shelfGrid .shelfTypes button {
+  width: auto;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.shelfItem > svg[data-ink="olive"] {
+  background: #e6ebce;
+  color: #525f1f;
+}
+.shelfItem > svg[data-ink="clay"] {
+  background: #ffdfcb;
+  color: #a4411a;
+}
+@container knowledge (min-width:1151px) {
+  .shelfGrid .shelfItem {
+    padding-block: 10px;
+  }
+}
+
+.shelfNav .shelfSource {
+  display: grid;
+  gap: 7px;
+  padding: 8px;
+  color: #5e5146;
+  font-size: 14px;
+  min-width: 0;
+}
+.shelfSource select {
+  font: inherit;
+  background: #fffbf5;
+  border: 1px solid #d8c7b6;
+  border-radius: 9px;
+  min-height: 40px;
+  padding: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.shelfTypes button span { font-variant-numeric: tabular-nums; color: #675442 }
+.shelfGrid .shelfTypes button { gap: 6px }
+.shelfOrigin, .shelfItem small { overflow-wrap: anywhere }
+.extensionPage .extensionCapability { border-left: 3px solid #c7794b; padding-left: 10px }
+@container knowledge (max-width:1030px) {
+  .shelfNav .shelfSource { display: flex; align-items: center; max-width: 100% }
+}
+
+.privateCatalog {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  background: #f7f6ec;
+  border: 1px solid #ded8c7;
+  border-radius: 14px;
+}
+.privateCatalog > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: .8rem 0;
+  padding-top: .8rem;
+  border-top: 1px solid #ded8c7;
+}
+.privateCatalog > div > div { flex: 1 1 15rem; min-width: 0; }
+.privateCatalog small, .privateCatalog code { display: block; margin-top: .35rem; white-space: normal; }
+.privateCatalog p { margin: .5rem 0; }
+.privateCatalog summary { cursor: pointer; }
+.installedReadiness small { display:block; overflow-wrap:anywhere }
+.privateCatalog .catalogSkill {
+  font-size: .9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  border-left: 3px solid #cec5ab;
+  padding-left: .7rem;
+}
+.catalogInstall {
+  scroll-margin-block:100px;
+  min-width: 0;
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid #d0c6ab;
+  border-radius: 12px;
+  background: #fffcf6;
+  line-height: 1.5;
+}
+.catalogInstall legend { padding: 0 .4rem; font-weight: 700; }
+.catalogInstall label { display:block; font-weight:600; font-size:.9rem; }
+.catalogInstall textarea {
+  font: 14px/1.4 ui-monospace, monospace; overflow-wrap:anywhere; resize:vertical;
+  display:block; width:100%; min-width:0; padding:.75rem; margin-top:.4rem;
+  background:#fff; color:#2b241b; border:1px solid #cdbda7; border-radius:8px;
+}
+.catalogInstall [role=status] { margin-top:.75rem; padding:.75rem; border-radius:9px; background:#edf2e1; color:#324524; }
+.catalogInstall [role=alert] { color:#923411; }
+.catalogInstall button { margin:.75rem .4rem 0 0; min-height:44px; white-space:normal; }

@@ -1,0 +1,56 @@
+.localModel {
+  padding: clamp(16px, 2vw, 24px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.localModel summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.localModel [role="status"] {
+  margin: 16px 0;
+  padding: 14px;
+  background: #f7efe3;
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.localModel [role="status"] p {
+  margin: 4px 0;
+}
+.localModel blockquote {
+  margin: 10px 0 0;
+  white-space: pre-wrap;
+}
+.localModel textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-block: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+.localModel button {
+  max-width: 100%;
+  white-space: normal;
+  margin-top: 10px;
+}
+.localModel dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+}
+.localModel dt {
+  font-size: 0.8rem;
+  color: #695a51;
+}
+.localModel dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+.localModel .noteChoice {margin:12px 0;padding:12px;border:1px solid #d7c8b7;border-radius:12px}
+.localModel .noteChoice label {display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+.localModel .noteChoice input {width:18px;height:18px;flex:none;accent-color:#af3909;margin:1px 0}
+.localModel .noteChoice p {font-size:14px;line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}

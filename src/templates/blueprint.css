@@ -1,0 +1,74 @@
+.blueprintPanel, .blueprintDetails {display:grid; gap:12px; min-width:0; overflow-wrap:anywhere;}
+.blueprintPanel label {display:flex; flex-wrap:wrap; align-items:center; gap:8px;}
+.blueprintPanel input[type=checkbox]{width:auto;}
+.blueprintPanel pre {white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px;}
+.blueprintDetails ul {list-style:none; margin:0; padding:0; display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); max-height:350px; overflow:auto;}
+.blueprintDetails li {padding:12px; background:#faf5ec; border:1px solid #e7dbcb; border-radius:10px; line-height:1.5; font-size:14px;}
+.blueprintPanel .hot {justify-self:start;}
+.workspace .org .teamFiles .blueprintPanel {width:100%;box-sizing:border-box;}
+.workspace .org .blueprintDetails ul {padding:0; border:0;}
+.workspace .org .blueprintDetails li {padding:12px;}
+.blueprintDetails h4 {margin:4px 0;}
+.draftImport > summary {padding:16px;cursor:pointer;font-weight:650;}
+.draftImport fieldset {display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.draftImport fieldset > :is(h3,p,details,.blueprintDetails,label) {flex:1 0 100%;max-width:100%;min-width:0;margin-block:4px;}
+.draftImport fieldset label input {display:block;width:100%;box-sizing:border-box;margin-top:5px;}
+.draftImport fieldset h3 {margin-top:14px;}
+.draftStudio {flex:1 0 100%; min-width:0;max-width:100%;overflow-wrap:anywhere}
+.draftStudio>details,.draftDelta {background:#fffaf3;border:1px solid #e0ccb7;border-radius:14px;padding:14px}
+.draftStudio summary {font-weight:650;cursor:pointer}
+.draftColumns {display:grid;grid-template-columns:minmax(150px,30%) minmax(0,1fr);gap:18px;align-items:start}
+.draftStudio label {display:grid;gap:4px;margin:12px 0;min-width:0;font-size:14px}
+.draftStudio :is(select,input,textarea) {font:inherit;min-width:0;width:100%;padding:10px;box-sizing:border-box;border-radius:9px;border:1px solid #d3bdab;color:inherit;background:white}
+.draftRoster {display:grid;max-height:430px;overflow:auto;gap:5px;padding:3px}
+.draftRoster button,.draftSkills button {display:grid;text-align:left;background:white;color:#392819;border:1px solid #e4d4c2;border-radius:10px;padding:11px;gap:3px;overflow-wrap:anywhere;cursor:pointer}
+.draftRoster button[aria-pressed=true] {border-color:#be4a19;background:#ffe6ce;color:#8a2e0b}
+.draftSkills {display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.draftColumns section {min-width:0}
+.draftDelta {background:#f4f5e8;border-color:#c8d0b8;line-height:1.5;font-size:14px}
+.draftDelta ul {max-height:220px;overflow:auto;padding-left:20px}
+.draftRemoveBar {margin-top:14px;padding-top:12px;border-top:1px solid #e4d4c2}
+.draftRemove {margin-top:14px;padding:12px;border:1px solid #d7a68a;border-radius:12px;background:#fff4ea;display:grid;gap:8px;min-width:0;font-size:14px;line-height:1.5}
+.draftRemove ul {margin:0;padding-left:18px;display:grid;gap:4px}
+.draftRemove p {margin:0}
+.draftStudio label.draftConfirm {display:flex;align-items:flex-start;gap:8px;margin:4px 0;cursor:pointer}
+.draftStudio label.draftConfirm input[type=checkbox] {display:inline-block;width:auto;min-width:16px;height:16px;padding:0;margin:3px 0 0;flex:0 0 auto}
+.draftRemoveActions {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:720px){.draftColumns{grid-template-columns:minmax(0,1fr);gap:6px}.draftRoster{grid-template-columns:repeat(2,minmax(0,1fr));max-height:160px}}
+.juniperTry {border:1px solid #dfc9ad;border-radius:14px;overflow:hidden;background:#fffaf3;container-type:inline-size}
+.juniperTry summary {cursor:pointer;padding:14px;font-weight:650;color:#913a13}
+.juniperFrame {display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+.juniperArt {background:linear-gradient(transparent 45%,#311a0be0),url("../assets/juniper-studio.png") center/cover;min-height:190px;display:flex;flex-direction:column;justify-content:end;color:white;padding:18px;gap:4px}
+.juniperArt strong {font-size:24px}
+.juniperTry .juniperArt small{color:white}
+.juniperFrame section {padding:16px;min-width:0;line-height:1.5}
+.juniperFrame label {display:grid;gap:4px;margin:10px 0}
+.juniperFrame select {min-width:0;max-width:100%;background:white;border:1px solid #dfc9ad;padding:10px;border-radius:10px;color:inherit}
+.juniperFrame .btn {white-space:normal;margin:5px 6px 5px 0;max-width:100%}
+@container(max-width:680px){.juniperFrame{grid-template-columns:minmax(0,1fr)}.juniperArt{min-height:120px}}
+
+.draftImport .templateReady {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:18px;
+  padding:clamp(18px,3vw,36px);
+  background:linear-gradient(110deg,#fff2dd,#fffaf4 55%);
+  border-radius:inherit;
+  overflow-wrap:anywhere;
+}
+.templateReady > svg {color:#a43911;background:#ffe2c7;border-radius:14px;padding:12px;box-sizing:content-box}
+.templateReady h2 {font-size:clamp(22px,2vw,32px);line-height:1.16;letter-spacing:-.035em;margin:0 0 8px}
+.templateReady p {max-width:65ch;line-height:1.55;color:#5a4737;margin:8px 0}
+.templateReady .templateActions {display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.templateReady button {display:inline-flex;align-items:center;gap:8px;min-height:44px}
+@media(max-width:600px) {
+  .draftImport .templateReady {grid-template-columns:minmax(0,1fr);gap:10px}
+  .templateReady .templateActions {gap:6px}
+}
+
+.templateReady .templateSecondary {border-top:1px solid #e6d6c4;max-width:65ch;padding-top:8px;gap:8px 16px}
+.templateReady .templateSecondary .subtle {font-weight:600;color:#77462a;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px) {
+  .templateReady .templateSecondary {display:grid;grid-template-columns:1fr;gap:0}
+  .templateReady .templateSecondary .subtle {justify-content:flex-start;padding:0}
+}

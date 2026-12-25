@@ -1,0 +1,20 @@
+.managerViews {display:flex;align-items:center;gap:4px;border-bottom:1px solid #eadaca;margin-bottom:12px}
+.managerViews button {display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 0 -1px;padding:12px 14px;border:0;border-radius:8px 8px 0 0;border-bottom:2px solid transparent;background:transparent;color:#6c5b4d;font-size:14px;font-weight:600;white-space:nowrap}
+.managerViews button:hover {background:#f8ede1}
+.managerViews button[aria-pressed=true] {color:#a83908;border-color:#d94a0c}
+.managerViews + .workspace {margin-top:0}
+.managerViews + .workspace > section {padding-block:16px}
+.managerViews + .workspace .conversation {height:clamp(420px,calc(100dvh - 245px),1150px)}
+.managerTasks {margin-top:1rem}
+@media(max-width:600px){
+  .managerViews button {flex:1;padding:11px 4px;font-size:13px}
+  .managerViews button svg {display:none}
+  .managerViews + .workspace .conversation {height:clamp(385px,calc(100dvh - 270px),900px)}
+}
+.managerViews .managerTitle {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.managerViews button.managerReload {flex:none;margin-left:auto;padding-inline:8px}
+.managerViews button.managerReload svg {display:block}
+@media(max-width:1021px){
+  .managerViews + .workspace .conversation {height:clamp(340px,calc(100dvh - 310px - env(safe-area-inset-bottom)),900px)}
+}
+@media(max-width:360px){.managerViews button {font-size:12px;padding-inline:2px}}

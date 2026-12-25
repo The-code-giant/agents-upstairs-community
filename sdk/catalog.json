@@ -1,0 +1,172 @@
+[
+  {
+    "spec": {
+      "api": 1,
+      "publisher": "community",
+      "id": "engineering",
+      "version": "1.0.0",
+      "title": "Release readiness",
+      "permissions": [
+        "internal.prepare"
+      ],
+      "network": [],
+      "trigger": "manual",
+      "steps": [
+        {
+          "title": "Change analysis",
+          "instruction": "Map code changes, dependencies and failure modes. Separate observed tests from suggested tests. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        },
+        {
+          "title": "Release review",
+          "instruction": "Propose a release decision with regression tests, blockers and a rollback plan. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        }
+      ]
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAChEFEYs908bzRdyaiixygvvWRhucM7Hmv/ZYkTkAXHQ=\n-----END PUBLIC KEY-----\n",
+    "signature": "i9zygjEACTSK15NLauOo6bHC18DrVMgxqoVnXtJpa6ns1yOgnY2QTtyYXClPcaT3RsP5BTCPhTVqCfol3ALIDg=="
+  },
+  {
+    "spec": {
+      "api": 1,
+      "publisher": "community",
+      "id": "support",
+      "version": "1.0.0",
+      "title": "Support triage",
+      "permissions": [
+        "internal.prepare"
+      ],
+      "network": [],
+      "trigger": "manual",
+      "steps": [
+        {
+          "title": "Incident analysis",
+          "instruction": "Classify the customer issue, impact and missing diagnostic information. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        },
+        {
+          "title": "Response review",
+          "instruction": "Draft a customer response for review. Include escalation criteria and avoid promises. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        }
+      ]
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAChEFEYs908bzRdyaiixygvvWRhucM7Hmv/ZYkTkAXHQ=\n-----END PUBLIC KEY-----\n",
+    "signature": "fwHPT5j37M86cp5i4MkY4NvWzjqsERd46nbQF3+pNG+2GqbursFK/jcPQU3QKQgO9ciUpnLDzBKkd4rYVQSECw=="
+  },
+  {
+    "spec": {
+      "api": 1,
+      "publisher": "community",
+      "id": "research",
+      "version": "1.0.0",
+      "title": "Research synthesis",
+      "permissions": [
+        "internal.prepare"
+      ],
+      "network": [],
+      "trigger": "manual",
+      "steps": [
+        {
+          "title": "Evidence review",
+          "instruction": "Extract facts from the sources and note contradictions. Mark unsupported claims. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        },
+        {
+          "title": "Synthesis",
+          "instruction": "Compare interpretations, cite supplied sources and suggest a discriminating experiment. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        }
+      ]
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAChEFEYs908bzRdyaiixygvvWRhucM7Hmv/ZYkTkAXHQ=\n-----END PUBLIC KEY-----\n",
+    "signature": "OLeb5rJTTf1W0duZ1Do4G7q335otc0pB/wyr718c7fIIj9ta7vMpPP0kML41cA1PtoSRSmm/92qfvlYUBbIOBw=="
+  },
+  {
+    "spec": {
+      "api": 1,
+      "publisher": "community",
+      "id": "inventory",
+      "version": "1.0.0",
+      "title": "Inventory planning",
+      "permissions": [
+        "internal.prepare"
+      ],
+      "network": [],
+      "trigger": "manual",
+      "steps": [
+        {
+          "title": "Demand review",
+          "instruction": "Check stock, demand and lead time. Flag missing figures. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        },
+        {
+          "title": "Restock recommendation",
+          "instruction": "Show a reorder calculation with assumptions, alternatives and uncertainty. Never place an order. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        }
+      ]
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAChEFEYs908bzRdyaiixygvvWRhucM7Hmv/ZYkTkAXHQ=\n-----END PUBLIC KEY-----\n",
+    "signature": "IddJ+ki1iPt6EIStRfHa4nFNcyWu+Jc5gYQIkEV3W1OafwwWxudnev+JOJEkyIb/TMIO9U6uDg1azRgAtKYSCw=="
+  },
+  {
+    "spec": {
+      "api": 1,
+      "publisher": "community",
+      "id": "project",
+      "version": "1.0.0",
+      "title": "Project planning",
+      "permissions": [
+        "internal.prepare"
+      ],
+      "network": [],
+      "trigger": "manual",
+      "steps": [
+        {
+          "title": "Scope analysis",
+          "instruction": "Break the goal into measurable milestones, risks and dependencies. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        },
+        {
+          "title": "Delivery plan",
+          "instruction": "Sequence the milestones with suggested owners and acceptance tests. Flag decisions needing approval. Include Evidence and Risks headings.",
+          "required": [
+            "Evidence",
+            "Risks"
+          ]
+        }
+      ]
+    },
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAChEFEYs908bzRdyaiixygvvWRhucM7Hmv/ZYkTkAXHQ=\n-----END PUBLIC KEY-----\n",
+    "signature": "lVX7hoSAiIJfEfGjy7iK4W2+za5CW98HXbWhycXbarOSAi83eebUEcEHFlAzHOQq3v+GurIioAKfVb5I+U4PCA=="
+  }
+]

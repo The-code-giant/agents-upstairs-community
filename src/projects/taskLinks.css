@@ -1,0 +1,224 @@
+.relatedTasks {
+  margin: 0;
+  border-top: 1px dashed #eadccc;
+  padding: 2px 11px 8px;
+}
+.relatedTasks summary,
+.taskThread > summary {
+  color: #8b3b14;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.relatedTasks svg,
+.taskLink svg {
+  vertical-align: middle;
+}
+.taskLink,
+.workspace .copyWork button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border: 1px solid #e5d4c5;
+  background: #fffaf4;
+  border-radius: 8px;
+  color: #7c300f;
+  font-size: 12px;
+  line-height: 1.38;
+  font-weight: 560;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.taskLink svg {
+  flex-shrink: 0;
+}
+.taskLink:is(:focus-visible, :hover),
+.workspace .copyWork button:hover {
+  background: #ffe7d3;
+}
+.relatedTasks .taskLink {
+  display: flex;
+  text-align: left;
+  justify-content: space-between;
+  margin: 4px 0 0;
+}
+.workLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.workspace article.targetTicket {
+  border: 1px solid #d5925e;
+  border-left: 4px solid #bd440d;
+  background: #fffdf9;
+  border-radius: 12px;
+  padding: clamp(12px, 2vw, 22px);
+}
+.taskThread {
+  margin: 12px 0;
+}
+.workspace .taskThread details {
+  border-top: 1px solid #e8d9c7;
+  padding: 8px 0;
+}
+.taskThread summary {
+  cursor: pointer;
+}
+.workspace .taskThread summary span {
+  display: block;
+}
+.workUnavailable {
+  max-width: 64ch;
+}
+.personProject {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #fffaf4;
+  border: 1px solid #eadccc;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.personProject:hover {
+  border-color: #d6beaa;
+  background: #fffdf9;
+}
+.personProject .hqProject {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 11px;
+  border: 0;
+  background: transparent;
+  white-space: normal;
+  cursor: pointer;
+}
+.hqProjectMeta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.hqStatusPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.hqStatusPill.tone-ready {
+  background: #e6f4ea;
+  color: #1f6237;
+  border: 1px solid #c4e3cd;
+}
+.hqStatusPill.tone-attention {
+  background: #ffebd9;
+  color: #9b370b;
+  border: 1px solid #f0c5a0;
+}
+.hqStatusPill.tone-active {
+  background: #eef2fb;
+  color: #2c4b87;
+  border: 1px solid #cdd9f2;
+}
+.hqStatusPill.tone-muted {
+  background: #f2ece5;
+  color: #6a5e54;
+  border: 1px solid #e1d6ca;
+}
+.hqDeptChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.3;
+  background: #f5ede3;
+  color: #655243;
+}
+.hqMetaTrail {
+  font-size: 11px;
+  color: #7d6d5f;
+  font-weight: 500;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.hqProjectTitle {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #241a13;
+}
+.hqFilterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 10px;
+}
+.hqFilterPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #e5d8ca;
+  background: #fffdf9;
+  color: #645547;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hqFilterPill small {
+  font-size: 10.5px;
+  color: inherit;
+  opacity: 0.78;
+}
+.hqFilterPill[aria-pressed="true"] {
+  background: #bd440d;
+  border-color: #bd440d;
+  color: #fffdf9;
+}
+.hqFilterPill[aria-pressed="true"] small {
+  color: #fffdf9;
+  opacity: 0.92;
+}
+.hqEmptyFilter {
+  font-size: 12.5px;
+  color: #78695c;
+  margin: 6px 0 12px;
+}
+.hqMoreProjects {
+  margin: 6px 0 10px;
+}
+.hqMoreProjects > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 620;
+  color: #8b3b14;
+  padding: 5px 2px;
+}
+.workUnavailable .taskLink {
+  margin-right: 10px;
+}

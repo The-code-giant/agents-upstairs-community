@@ -1,0 +1,130 @@
+.providerProof {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.proofGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+.proofGrid > div {
+  background: #fffaf4;
+  padding: 17px;
+  color: #675342;
+  font-size: 13px;
+}
+.proofGrid svg {
+  display: block;
+  color: #ae400b;
+  margin-bottom: 12px;
+}
+.proofGrid strong,
+.proofGrid small {
+  display: block;
+}
+.proofGrid strong {
+  color: #25211e;
+  font-size: 16px;
+  margin: 4px 0;
+}
+.providerProof details {
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.providerProof summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.testActions,
+.otherProgram {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.testActions label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  font-size: 13px;
+}
+.testActions select {
+  background: white;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.testReview {
+  border-radius: 14px;
+  background: #f8efe3;
+  padding: 17px;
+  margin-top: 15px;
+}
+.testReview blockquote {
+  margin: 14px 0;
+  border-left: 3px solid #bf4b12;
+  padding-left: 14px;
+}
+.otherProgram {
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.providerProof [role="status"]:not(:empty) {
+  margin-top: 14px;
+  font-weight: 650;
+}
+@container (max-width:820px) {
+  .proofGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:440px) {
+  .proofGrid > div {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .proofGrid strong {
+    font-size: 14px;
+  }
+  .testActions label {
+    width: 100%;
+  }
+}
+.providerPanel > :is(p, .providerProof, .handoffPractice) {
+  margin-inline: clamp(14px, 2vw, 24px);
+}
+.providerPanel > p:not(:empty) {
+  margin-block: 12px;
+  line-height: 1.55;
+}
+.providerPanel > p:empty {
+  display: none;
+}
+.providerPanel .providerProof p {
+  margin: 12px 0 16px;
+}
+.providerProof .testReview {
+  max-width: 720px;
+}
+.providerProof .testActions label {
+  width: min(290px, 100%);
+}
+.providerProof .proofGrid small {
+  line-height: 1.45;
+  color: #705f51;
+}
+.providerProof .proofGrid {
+  margin-bottom: 15px;
+}
+.providerPanel .handoffPractice {
+  margin-top: 0;
+}

@@ -1,0 +1,279 @@
+.conversation button.requestBar,
+.requestPanel .requestTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  margin: 0;
+  width: 100%;
+  border-radius: 13px;
+  background: #ffecd7;
+  color: #82350e;
+  border: 1px solid #edc6a1;
+  text-align: left;
+}
+.requestBar span {
+  flex: 1;
+  min-width: 0;
+}
+.requestBar small,
+.requestPanel small,
+.ownerAnswer small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #695844;
+  font-weight: 400;
+  margin: 3px 0;
+}
+.conversation.responding:not(.focusWide .conversation) > :not(.requestPanel) {
+  display: none !important;
+}
+.conversation.responding:not(.compact) {
+  height: auto;
+}
+.conversation .requestPanel {
+  overflow: auto;
+  min-height: 0;
+  padding: 0 4px 12px;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.requestPanel .requestTop {
+  justify-content: space-between;
+  background: #f9eddb;
+  color: #352b24;
+  border-color: #ecdac4;
+}
+.requestPanel .requestBody,
+.requestPanel > p {
+  padding: 14px 2px 0;
+  font-size: 15px;
+}
+.requestPanel button:not(.btn) {
+  font-size: 13px;
+  color: #824020;
+  background: #fff8ed;
+  border: 1px solid #e2d0bb;
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.requestPanel .requestRow {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+}
+.ownerAnswer {
+  background: #fffefa;
+  padding: clamp(12px, 1.4vw, 20px);
+  margin: 12px 0;
+  border: 1px solid #e9d7c1;
+  border-radius: 15px;
+  color: #342a21;
+  font-size: 14px;
+}
+.ownerAnswer blockquote {
+  white-space: pre-wrap;
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  margin: 12px 0;
+  padding: 3px 12px;
+  border-left: 3px solid #c74a13;
+}
+.ownerAnswer label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.ownerAnswer textarea,
+.ownerAnswer select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-weight: 400;
+  padding: 11px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #d9c9b6;
+  background: #fff;
+  color: #241e1b;
+}
+.ownerAnswer .answerLimit {
+  padding: 2px 14px 12px;
+  background: #fbefde;
+  border-radius: 10px;
+}
+.ownerAnswer .btn {
+  margin-top: 12px;
+}
+.requestPanel button:disabled,
+.ownerAnswer button:disabled {
+  opacity: 0.55;
+}
+.requestPanel :focus-visible,
+.ownerAnswer :focus-visible {
+  outline: 2px solid #bf470f;
+  outline-offset: 1px;
+}
+.ownerAnswer .answerLimit label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ownerAnswer .answerLimit input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: #bd440d;
+}
+.ownerAnswer .inlineExcerpt { margin:16px 0 0; overflow-wrap:anywhere; }
+.ownerAnswer .inlineExcerpt legend { font-weight:700; padding:0; color:#85451a; }
+.ownerAnswer .inlineExcerpt .privateDoc { padding:12px; margin:10px 0; }
+.ownerAnswer .localReportStatus { color:#29653c; font-size:13px; }
+.ownerAnswer .excerptDrop input[hidden] { display:none }
+.ownerAnswer .inlineExcerpt .docConfirm { display:flex; gap:8px; align-items:center; }
+.ownerAnswer .inlineExcerpt .docConfirm input { flex:none; width:18px; height:18px; }
+.ownerAnswer .inlineExcerpt button { min-height:40px; margin:4px 6px 4px 0; }
+.ownerAnswer .btn[hidden]{display:none}
+.reportHandoff {margin:12px 0;color:#664832}
+.reportHandoff summary {cursor:pointer;font-weight:600}
+.reportHandoff select {max-width:100%}
+.ownerAnswer .inlineExcerpt legend{margin-bottom:6px}
+.ownerAnswer .inlineExcerpt .privateDoc input[type="file"]:not([hidden]){padding:9px 0}
+.ownerAnswer .inlineExcerpt .privateDoc .lineRange input{min-height:38px;padding:6px;border-radius:8px;border:1px solid #deceba}
+.conversation .requestPanel .ownerAnswer .btn:not([hidden]){display:flex;justify-content:center;width:100%;background:#b43d0a;color:white;border:0;min-height:44px;border-radius:10px;font-weight:650}
+
+/* Keep the selected text, attribution and consent within the same review pane. */
+.ownerAnswer[data-report=true] {
+  padding:0;
+  background:none;
+  border:0;
+  margin:10px 0;
+}
+.ownerAnswer[data-report=true] blockquote {
+  margin:5px 0;
+  padding:3px 9px;
+  font-size:14px;
+  border-color:#db903d;
+}
+.ownerAnswer[data-report=true] .inlineExcerpt {margin-top:10px}
+.ownerAnswer[data-report=true] .inlineExcerpt .privateDoc {
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.ownerAnswer[data-report=true] .excerptDrop {
+  background:#fffdfa;
+  padding:8px 12px;
+  border:1px solid #e4d3c2;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.ownerAnswer[data-report=true] .excerptDrop small {margin:0}
+.ownerAnswer[data-report=true] .lineRange {margin:8px 0 0;font-size:13px}
+.ownerAnswer .privateDoc .localPreview {
+  border:1px solid #e7d9ca;
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  margin:9px 0;
+  box-shadow:0 4px 12px #74480409;
+}
+.localPreview figure { margin:6px 0;display:grid;gap:6px;font-size:13px}
+.localPreview figcaption {color:#694628}
+.localPreview figure div {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:10px;
+  font-variant-numeric:tabular-nums;
+}
+.localPreview figure span {display:block;background:#f8efdf;border-radius:4px}
+.localPreview figure i {display:block;background:#efb460;height:14px;border-radius:4px}
+.localPreview figure div:last-child i {background:#c44a18}
+.ownerAnswer .privateDoc .localPreview pre {
+  margin:8px 0 0;
+  padding:8px 0 0;
+  border:0;
+  border-top:1px solid #eddfce;
+  border-radius:0;
+  font-size:12px;
+  max-height:110px;
+  white-space:pre-wrap;
+  overflow:auto;
+}
+.ownerAnswer .inlineExcerpt .privateDoc .reviewReport {
+  display:block;
+  width:100%;
+  background:#ad380e;
+  border:none;
+  color:white;
+  font-weight:650;
+  border-radius:10px;
+  padding:10px;
+}
+.reportAudience {padding:12px;background:#f5eadb;border-radius:10px;margin:10px 0}
+.reportAudience p {margin:5px 0 0;line-height:1.45}
+.ownerAnswer .inlineExcerpt .docConfirm {padding:10px;background:#ffefdc;border-radius:10px}
+.ownerAnswer .inlineExcerpt .docConfirm input {accent-color:#ae3d12}
+.requestPanel:has(.ownerAnswer[data-report=true]) .requestTop strong {
+  font-size:20px;letter-spacing:-.025em;overflow-wrap:anywhere
+}
+.requestPanel:has(.ownerAnswer[data-report=true]) .requestTop button {flex:none}
+.requestPanel .requestBody:has(.ownerAnswer[data-report=true]) {padding-top:0}
+.requestPanel .ownerAnswer[data-report=true] .inlineExcerpt {margin-top:5px}
+.requestPanel .ownerAnswer[data-report=true] .localPreview {padding:10px 12px;margin:6px 0}
+.requestPanel .ownerAnswer[data-report=true] .localPreview pre {margin-top:6px;padding-top:5px}
+
+.ownerAnswer .peerQuestion {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d5dec5;
+  background: #f6f7ed;
+  color: #364225;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ownerAnswer .peerQuestion p {margin: 6px 0 12px; line-height: 1.5}
+.ownerAnswer .peerReference {white-space:pre-wrap}
+.ownerAnswer .peerQuestion select {width:100%;min-width:0}
+.ownerAnswer .peerQuestion summary {padding-block: 6px;}
+.ownerAnswer .teamDecision {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-block: 16px;
+}
+.ownerAnswer .teamDecision small { font-size: 14px; line-height: 1.5; }
+
+.requestPanel .requestBrief {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.requestPanel .requestBrief summary {
+  color: #863809;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.requestPanel .requestBrief summary strong {
+  color: #352b24;
+  font-size: 17px;
+}
+.requestPanel .requestBrief summary span {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.requestPanel .requestBrief p {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.55;
+  margin: 10px 0;
+}

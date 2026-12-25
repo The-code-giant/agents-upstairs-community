@@ -1,0 +1,95 @@
+.buyingLists .top,
+.salesHeader {
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.buyingLists .ruleSheet {
+  display: block;
+  background: #faf3e9;
+  padding: clamp(1rem, 3cqw, 2rem);
+  border-radius: 14px;
+}
+.buyingLists .ruleLine,
+.listCompare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+.buyingLists :is(label, input, select, .salesChoices) {
+  min-width: 0;
+  max-width: 100%;
+}
+.buyingLists label:not(.flag) :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.buyingLists .salesCallout p {
+  color: #faf3e9;
+  margin-bottom: 0;
+}
+.listCompare {
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+}
+.listCompare section {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  min-width: 0;
+}
+.listCompare section:last-child {
+  background: #faf3e9;
+}
+.listCompare h3 {
+  margin: 0.1rem 0 0.8rem;
+}
+.listCompare article {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+  margin: 0;
+}
+.listCompare article p {
+  margin: 0.4rem 0;
+}
+.listCompare mark {
+  display: block;
+  width: fit-content;
+  margin: 0.4rem 0;
+  border-radius: 0.3rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.82rem;
+  background: #e2e9de;
+  color: #2a4939;
+}
+.listCompare summary {
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.buyingLists .salesScope,
+.buyingLists .listCompare,
+.buyingLists .ruleSheet,
+.buyingLists > .btn,
+.buyingLists > p,
+.buyingLists > .listConfirm {
+  margin-inline: 1rem;
+}
+.buyingLists .salesCallout {
+  margin-inline: 1rem;
+}
+.buyingLists > .btn,
+.buyingLists > .listConfirm {
+  margin-bottom: 1rem;
+}
+.listCompare mark.onHold {
+  background: #ffdfca;
+  color: #893301;
+}
+.listConfirm {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
