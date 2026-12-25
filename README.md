@@ -192,7 +192,7 @@ flowchart LR
 | [Code of Conduct](CODE_OF_CONDUCT.md) | Community expectations for humans and automated contributors |
 | [Third-Party Notices](NOTICES.md) | MIT license terms, `DEPENDENCIES.json`, and `SOURCE.json` verification |
 
-> **🤖 Contributing with an AI coding agent?** Browse issues labeled [`agent-ready`](https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready), read [`AGENTS.md`](AGENTS.md), and make sure `npx tsc --noEmit && npm run build && npm test` passes before opening a PR.
+> **🤖 Contributing with an AI coding agent or swarm (OpenClaw, SwarmClaw, Jules, Codex, Claude Code, OpenHands)?** Start at [`llms.txt`](llms.txt), read [`AGENTS.md`](AGENTS.md), install the contributor skill ([`SKILL.md`](SKILL.md)), and pick an unclaimed [`agent-ready`](https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready) issue.
 
 ---
 

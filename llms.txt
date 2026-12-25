@@ -1,0 +1,27 @@
+# Agents Upstairs Community
+
+> Local-first, MIT-licensed autonomous AI-operated company platform (Node.js 22.23+, React 19, Vite, SQLite). Warm illustrated Living Office, Kanban Team Board, CEO-led delegation, Agent Personas, Skills importer, Recurring Operations, Company Memory, Work Graph, Local CRM, and multi-provider local inference (Codex CLI + Antigravity/AGY CLI).
+
+## Start Here (AI Coding Agents & Swarms)
+
+- [AI Agent Contract (AGENTS.md)](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/AGENTS.md): Mandatory build/test commands, codebase map, and non-negotiable security & CSP invariants.
+- [Contributor Skill (SKILL.md)](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/SKILL.md): Step-by-step OpenClaw / ClawHub / skills.sh workflow to pick up an `agent-ready` issue and submit a verified PR.
+- [Contributing Guidelines (CONTRIBUTING.md)](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/CONTRIBUTING.md): Human and autonomous agent PR policy, disclosure rules, and anti-spam boundaries.
+- [Open Agent-Ready Issues (JSON API)](https://api.github.com/repos/The-code-giant/agents-upstairs-community/issues?labels=agent-ready&state=open): Machine-readable list of currently unclaimed tasks open to autonomous AI contributors.
+- [Security Policy (SECURITY.md)](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/SECURITY.md): Loopback-only security model and private advisory reporting.
+
+## Architecture & SDK Documentation
+
+- [README.md](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/README.md): Product tour, comparison matrix, architecture diagram, and 60-second quickstart.
+- [Product Roadmap & Boundaries](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/docs/PRODUCT.md): Core design boundaries and feature scope.
+- [Workflow & Plugin Guide](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/docs/WORKFLOWS.md): Signed declarative workflows and event adapters.
+- [Extension & Checklist SDK](https://raw.githubusercontent.com/The-code-giant/agents-upstairs-community/main/docs/SDK.md): Authoring, signing, and simulating scoped extensions.
+
+## Verification Loop
+
+```bash
+npm ci
+npx tsc --noEmit
+npm run build
+npm test
+```

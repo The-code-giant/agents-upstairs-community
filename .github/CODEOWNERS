@@ -1,0 +1,14 @@
+# Require maintainer review on governance, agent rules, licensing, and security boundaries
+/AGENTS.md @The-code-giant
+/CONTRIBUTING.md @The-code-giant
+/SECURITY.md @The-code-giant
+/CODE_OF_CONDUCT.md @The-code-giant
+/LICENSE @The-code-giant
+/SKILL.md @The-code-giant
+/llms.txt @The-code-giant
+/.github/ @The-code-giant
+/server/http.ts @The-code-giant
+/server/workspace/ @The-code-giant
+/server/extensions/googleTools.ts @The-code-giant
+/server/extensions/managedAuth.ts @The-code-giant
+/server/extensions/nativeAuth.ts @The-code-giant
