@@ -6,7 +6,9 @@ import { PatchDesk, gitTarget, patchCommand } from "../../../server/research/pat
 import { Lab } from "../../../server/lab.ts";
 import { Runner } from "../../../server/runtime/runner.ts";
 
-const file = "docs/COMMUNITY-LICENSE",
+const file = existsSync("docs/COMMUNITY-LICENSE")
+    ? "docs/COMMUNITY-LICENSE"
+    : "LICENSE",
   target = { root: process.cwd(), file };
 async function setup(t: { after: (fn: () => void) => void }, sample = true) {
   const lab = new Lab(":memory:");
