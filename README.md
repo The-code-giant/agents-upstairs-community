@@ -11,6 +11,7 @@
 <p>
   <a href="https://www.agentsupstairs.com"><img src="https://img.shields.io/badge/Website-agentsupstairs.com-123F36?style=flat-square" alt="Website" /></a>
   <a href="https://youtu.be/jC6Xp93y9Ks"><img src="https://img.shields.io/badge/Watch-70s%20Walkthrough-BD411E?style=flat-square&logo=youtube&logoColor=white" alt="Watch 70s Walkthrough on YouTube" /></a>
+  <a href="https://www.producthunt.com/products/agents-upstairs"><img src="https://img.shields.io/badge/Product%20Hunt-Agents%20Upstairs-DA552F?style=flat-square&logo=producthunt&logoColor=white" alt="Agents Upstairs on Product Hunt" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/releases/tag/v0.15.0"><img src="https://img.shields.io/github/v/release/The-code-giant/agents-upstairs-community?color=b84a1c&style=flat-square" alt="Release v0.15.0" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/The-code-giant/agents-upstairs-community/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT License" /></a>
@@ -23,6 +24,7 @@
 <p>
   <a href="https://www.agentsupstairs.com"><strong>Website</strong></a> ·
   <a href="https://youtu.be/jC6Xp93y9Ks"><strong>70s Video Walkthrough</strong></a> ·
+  <a href="https://www.producthunt.com/products/agents-upstairs"><strong>Product Hunt</strong></a> ·
   <a href="#-live-walkthrough"><strong>Demo</strong></a> ·
   <a href="#-60-second-quickstart"><strong>Quickstart</strong></a> ·
   <a href="#-product-tour"><strong>Product Tour</strong></a> ·
