@@ -33,6 +33,12 @@
   <a href="CONTRIBUTING.md"><strong>Contributing</strong></a>
 </p>
 
+<p>
+  <a href="https://www.producthunt.com/products/agents-upstairs?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-agents-upstairs" target="_blank" rel="noopener noreferrer">
+    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1383471&theme=neutral" alt="Agents Upstairs - A local-first living office for your AI team | Product Hunt" width="250" height="54" />
+  </a>
+</p>
+
 </div>
 
 ---
