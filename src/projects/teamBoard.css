@@ -181,6 +181,29 @@
   margin: 0;
   padding: 6px;
 }
+.kbSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.workspace .kbSummary button {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--edge, #e5d6c6);
+  border-radius: 999px;
+  background: var(--paper, #fff9f1);
+  color: #6b4c35;
+  font-size: 13px;
+}
+.workspace .kbSummary button[aria-pressed="true"] {
+  background: var(--copper, #ac3b14);
+  color: white;
+}
+.workspace .kbSummary button:focus-visible {
+  outline: 2px solid var(--copper, #ac3b14);
+  outline-offset: 2px;
+}
 .kbGrid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

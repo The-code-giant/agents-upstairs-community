@@ -11,7 +11,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Face } from "../office/Face";
-import { kanbanMeta, kanbanStatus } from "./kanban";
+import { countByLane, kanbanMeta, kanbanStatus } from "./kanban";
 import { projectTitle, workTitle } from "./WorkReview";
 import type { WorkProject } from "./taskHandoff";
 import "./teamBoard.css";
@@ -127,7 +127,9 @@ export function TeamBoard({
     if (!text.toLowerCase().includes(query.trim().toLowerCase())) return [];
     return [{ p, task, title, ...status, detail, meta }];
   });
-  const count = cards.filter((c) => !lane || lane === c.lane).length;
+  // Keep other columns discoverable when a single lane is selected.
+  const counts = countByLane(cards);
+  const count = lane ? (counts.get(lane) ?? 0) : cards.length;
 
   const assignedCount = ongoingGoal
     ? (ongoingGoal.projects?.length ?? 0) +
@@ -234,6 +236,24 @@ export function TeamBoard({
             Clear filters
           </button>
         )}
+      </div>
+      <div className="kbSummary" role="group" aria-label="Filter by column">
+        {lanes.map(([label]) => {
+          const active = lane === label;
+          const total = counts.get(label) ?? 0;
+          const action = active ? "Clear column filter" : "Show only this column";
+          return (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={active}
+              title={`${label}: ${total} matching assignment${total === 1 ? "" : "s"}. ${action}`}
+              onClick={() => change({ ...filters, lane: active ? "" : label })}
+            >
+              {label} <strong>{total}</strong>
+            </button>
+          );
+        })}
       </div>
       {!count ? (
         <p className="pause">

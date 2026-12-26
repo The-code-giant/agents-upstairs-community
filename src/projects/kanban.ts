@@ -8,6 +8,14 @@ export type KanbanLane =
   | "Blocked"
   | "Closed";
 
+export function countByLane(cards: readonly { lane: KanbanLane }[]) {
+  const counts = new Map<string, number>();
+  for (const { lane } of cards) {
+    counts.set(lane, (counts.get(lane) ?? 0) + 1);
+  }
+  return counts;
+}
+
 export type KanbanStatus = {
   lane: KanbanLane;
   detail: string;
