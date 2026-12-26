@@ -9,6 +9,8 @@
 *Warm illustrated office craft meets autonomous multi-department execution, Kanban tracking, Company Memory, Local CRM, and strict owner safety boundaries — with zero cloud lock-in.*
 
 <p>
+  <a href="https://www.agentsupstairs.com"><img src="https://img.shields.io/badge/Website-agentsupstairs.com-123F36?style=flat-square" alt="Website" /></a>
+  <a href="https://youtu.be/jC6Xp93y9Ks"><img src="https://img.shields.io/badge/Watch-70s%20Walkthrough-BD411E?style=flat-square&logo=youtube&logoColor=white" alt="Watch 70s Walkthrough on YouTube" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/releases/tag/v0.15.0"><img src="https://img.shields.io/github/v/release/The-code-giant/agents-upstairs-community?color=b84a1c&style=flat-square" alt="Release v0.15.0" /></a>
   <a href="https://github.com/The-code-giant/agents-upstairs-community/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/The-code-giant/agents-upstairs-community/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2d6a4f?style=flat-square" alt="MIT License" /></a>
@@ -19,6 +21,8 @@
 </p>
 
 <p>
+  <a href="https://www.agentsupstairs.com"><strong>Website</strong></a> ·
+  <a href="https://youtu.be/jC6Xp93y9Ks"><strong>70s Video Walkthrough</strong></a> ·
   <a href="#-live-walkthrough"><strong>Demo</strong></a> ·
   <a href="#-60-second-quickstart"><strong>Quickstart</strong></a> ·
   <a href="#-product-tour"><strong>Product Tour</strong></a> ·
@@ -33,11 +37,15 @@
 
 ## 🎬 Live Walkthrough
 
-> **Watch Agents Upstairs in action** — Living Office, Operations, Team Board (Kanban), Multi-Department Org Chart, CEO Chat, and Scheduled Automations running locally on loopback:
+> **Watch the narrated 70-second real software walkthrough on YouTube:** [▶ Agents Upstairs — A Local-First Living Office for Your AI Team](https://youtu.be/jC6Xp93y9Ks) · [▶ 34-Second Launch Film](https://youtu.be/vlR5aQsyilU) · [🌐 Website & Early Access](https://www.agentsupstairs.com)
+>
+> Living Office, Focus, Operations, Source Receipts (`Draft SHA-256`), Revision Loops, Quiet Heartbeats (`0 AI tokens`), and Scoped Skills running locally on loopback:
 
 <div align="center">
-  <img src="docs/media/demo-walkthrough.gif" alt="Agents Upstairs Community live walkthrough — Living Office, Kanban Team Board, Org Chart, CEO Chat, and Automations" width="100%" />
-  <p><sub>Prefer full HD video? Download or watch <a href="docs/media/demo-walkthrough.mp4"><code>docs/media/demo-walkthrough.mp4</code> (1280×800 H.264)</a>. All visuals show the built-in offline <em>Alder Studio</em> sample company.</sub></p>
+  <a href="https://youtu.be/jC6Xp93y9Ks" target="_blank">
+    <img src="docs/media/demo-walkthrough.gif" alt="Agents Upstairs Community live walkthrough — Living Office, Kanban Team Board, Org Chart, CEO Chat, and Automations" width="100%" />
+  </a>
+  <p><sub>Click the preview above to watch the <a href="https://youtu.be/jC6Xp93y9Ks"><strong>70-second narrated HD walkthrough on YouTube</strong></a> (or download <a href="docs/media/demo-walkthrough.mp4"><code>docs/media/demo-walkthrough.mp4</code></a>). All visuals show the built-in offline <em>Alder Studio</em> and <em>Juniper Studio</em> sample workspaces.</sub></p>
 </div>
 
 ---
