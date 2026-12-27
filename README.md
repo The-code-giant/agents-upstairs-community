@@ -241,6 +241,20 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
       </a><br />
       <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/10">PR #10 · Team Board counts</a></sub>
     </td>
+    <td align="center" width="160">
+      <a href="https://github.com/mohcenparsa">
+        <img src="https://github.com/mohcenparsa.png?size=96" width="64" height="64" alt="KellerMan (@mohcenparsa)" /><br />
+        <sub><b>KellerMan</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/15">PR #15 · Theme CSS &amp; CSP guards</a></sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/Cr-coder0527">
+        <img src="https://github.com/Cr-coder0527.png?size=96" width="64" height="64" alt="Cr-coder0527 (@Cr-coder0527)" /><br />
+        <sub><b>Cr-coder0527</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/16">PR #16 · HTTPS skill URL guards</a></sub>
+    </td>
   </tr>
 </table>
 
