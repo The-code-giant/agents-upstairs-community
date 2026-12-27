@@ -30,6 +30,7 @@
   <a href="#-product-tour"><strong>Product Tour</strong></a> ·
   <a href="#-how-it-works"><strong>Architecture</strong></a> ·
   <a href="#-why-agents-upstairs"><strong>Comparison</strong></a> ·
+  <a href="https://github.com/orgs/The-code-giant/projects/8"><strong>Roadmap Board</strong></a> ·
   <a href="CONTRIBUTING.md"><strong>Contributing</strong></a>
 </p>
 
