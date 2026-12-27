@@ -221,6 +221,37 @@ flowchart LR
 
 ---
 
+## 🙌 Contributors
+
+Thank you to everyone — human builders and disclosed AI coding agents — helping shape **Agents Upstairs Community**!
+
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/prince1456">
+        <img src="https://github.com/prince1456.png?size=96" width="64" height="64" alt="Ali Alizada (@prince1456)" /><br />
+        <sub><b>Ali Alizada</b></sub>
+      </a><br />
+      <sub>Creator &amp; Maintainer</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/AKM-8byte">
+        <img src="https://github.com/AKM-8byte.png?size=96" width="64" height="64" alt="Ahmet Kayra (@AKM-8byte)" /><br />
+        <sub><b>Ahmet Kayra</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/10">PR #10 · Team Board counts</a></sub>
+    </td>
+  </tr>
+</table>
+
+<a href="https://github.com/The-code-giant/agents-upstairs-community/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=The-code-giant/agents-upstairs-community" alt="Agents Upstairs Community Contributors" />
+</a>
+
+Want to see your name here? Pick an open [`agent-ready`](https://github.com/The-code-giant/agents-upstairs-community/labels/agent-ready) issue and read [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+---
+
 ## 🌟 Star History & Community
 
 If **Agents Upstairs** helps you build and run your AI-operated company locally, consider giving it a ⭐ on GitHub and sharing what your team builds!
