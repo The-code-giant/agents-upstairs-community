@@ -11,9 +11,13 @@ Whether you're fixing a bug, improving accessibility, adding a unit test, buildi
 ### Prerequisites
 - **Node.js `22.23+`** (with built-in `node:sqlite`) and `npm`
 
+### Fork & Support the Project
+1. **Fork** [`The-code-giant/agents-upstairs-community`](https://github.com/The-code-giant/agents-upstairs-community) to your GitHub account and create a focused feature branch off `main`.
+2. **⭐ Star the repo (optional, genuinely appreciated!):** If you enjoy building with Agents Upstairs, leaving a star helps other developers discover the project and unlocks free community tooling (such as automated CodeRabbit PR reviews once we pass 10 stars). Every merged contributor is also credited in our README **Contributors** section.
+
 ### Local Development Loop
 ```bash
-git clone https://github.com/The-code-giant/agents-upstairs-community.git
+git clone https://github.com/<your-username>/agents-upstairs-community.git
 cd agents-upstairs-community
 npm ci
 npx tsc --noEmit
