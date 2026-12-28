@@ -21,10 +21,19 @@ export function hostPath(path = process.env.PATH ?? "") {
 }
 // No shell, subprocess, version query, credential probe or network request.
 export function discover(path: string) {
+  return findPrograms(path, executables).map(({ name, bin }) => ({
+    name, installed: Boolean(bin), enabled: false,
+  }));
+}
+
+export function discoverForReport(path: string) {
+  return findPrograms(path, { ...executables, "LM Studio": "lms" });
+}
+
+function findPrograms(path: string, programs: Record<string, string>) {
   const roots = path.split(delimiter).filter((p) => isAbsolute(p));
-  return Object.entries(executables).map(([name, file]) => {
-    const installed = roots.some((root) => {
-      const bin = join(root, file);
+  return Object.entries(programs).map(([name, file]) => {
+    const bin = roots.map((root) => join(root, file)).find((bin) => {
       try {
         accessSync(bin, constants.X_OK);
         return statSync(bin).isFile();
@@ -32,6 +41,6 @@ export function discover(path: string) {
         return false;
       }
     });
-    return { name, installed, enabled: false };
+    return { name, file, bin };
   });
 }
