@@ -80,6 +80,57 @@ const categories: Record<string, string> = {
   owner: "Personal",
   preference: "Preferences",
 };
+type NotebookRecord = {
+  title: string;
+  body: string;
+  shelf: string;
+  person?: { name: string };
+  note?: Pick<Desk["notes"][number], "scope" | "target" | "source">;
+  lesson?: { goal?: string };
+};
+
+export function filterNotebook<T extends NotebookRecord>(
+  records: readonly T[],
+  term: string,
+  department: string,
+  availableDepartments: readonly string[],
+) {
+  const query = term.trim().toLowerCase();
+  const departments = new Set([...availableDepartments, department].filter(Boolean));
+  const filtered: T[] = [];
+  for (const r of records) {
+    const target = r.note?.scope === "department" ? r.note.target : "";
+    if (target) departments.add(target);
+    if (department && target !== department) continue;
+    if (
+      !query ||
+      [r.title, r.body, r.person?.name, r.note?.source, r.shelf, target, r.lesson?.goal]
+        .join(" ")
+        .toLowerCase()
+        .includes(query)
+    ) {
+      filtered.push(r);
+    }
+  }
+  return {
+    filtered,
+    departments: [...departments].sort((a, b) => a.localeCompare(b)),
+    filterCount: Number(query !== "") + Number(department !== ""),
+  };
+}
+
+// Native focus scrolling can leave controls behind the sticky workspace bars.
+function revealFilter({ currentTarget: control }: React.FocusEvent<HTMLElement>) {
+  requestAnimationFrame(() => {
+    if (document.activeElement !== control) return;
+    const { left, width, top, bottom } = control.getBoundingClientRect();
+    const visible = (y: number) =>
+      control.contains(document.elementFromPoint(left + width / 2, y));
+    if (!visible(top + 1) || !visible(bottom - 1))
+      control.scrollIntoView({ block: "center" });
+  });
+}
+
 export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
   const panels=usePanelWidths("notebook");
   const { people } = data;
@@ -88,6 +139,8 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
   const [selected, pick] = useState<string>();
   const [shelf, choose] = useState(shelves[0]);
   const [term, search] = useState("");
+  const [department, setDepartment] = useState("");
+  const searchInput = useRef<HTMLInputElement>(null);
   const [editorVersion,resetEditor]=useState(0);
   const [graph, toggle] = useState(true);
   const [now, clock] = useState(Date.now);
@@ -99,7 +152,6 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
   })));
   const empty = !data.notes.length && !data.lessons.length && !proposals.length;
   const [draft, compose] = useState(empty && !data.auditExampleAvailable);
-  const example = data.auditExampleAvailable && empty && !draft && !term && shelf===shelves[0];
   const [scope, audience] = useState(JSON.stringify(["owner", "owner"]));
   useEffect(() => {
     const next = Math.min(
@@ -144,20 +196,10 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
             : undefined,
       })),
   ];
-  const filtered = records.filter((r) =>
-    [
-      r.title,
-      r.body,
-      r.person?.name,
-      r.note?.source,
-      r.shelf,
-      r.note?.scope === "department" ? r.note.target : "",
-      r.lesson?.goal,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(term.trim().toLowerCase()),
+  const { filtered, departments, filterCount } = filterNotebook(
+    records, term, department, data.departments,
   );
+  const example = data.auditExampleAvailable && empty && !draft && !filterCount && shelf===shelves[0];
   const visible = filtered.filter(
     (r) => shelf === shelves[0] || r.shelf === shelf,
   );
@@ -224,6 +266,10 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
     });
   };
   const headline = n && !/^(## |- |\|)|[*`]/.test(n.note.split("\n")[0]) && n.note.includes("\n") && n.note.indexOf("\n") <= 52;
+  function clearFilters() {
+    search("");
+    setDepartment("");
+  }
   function select(id?: string) {
     compose(!id);
     pick(id);
@@ -262,6 +308,8 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
           <label className="kSearch">
             <Search size={17} />
             <input
+              ref={searchInput}
+              onFocus={revealFilter}
               type="search"
               aria-label="Search notebook"
               placeholder="Find notes and lessons"
@@ -273,6 +321,38 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
               }}
             />
           </label>
+          <select
+            aria-label="Filter by department"
+            onFocus={revealFilter}
+            value={department}
+            onChange={(e) => {
+              setDepartment(e.target.value);
+              compose(false);
+              pick(undefined);
+            }}
+          >
+            <option value="">All departments</option>
+            {departments.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+          {filterCount > 0 && (
+            <div className="kTop">
+              <small role="status">
+                {filterCount} active {filterCount === 1 ? "filter" : "filters"}
+              </small>
+              <button
+                type="button"
+                onFocus={revealFilter}
+                onClick={() => {
+                  clearFilters();
+                  searchInput.current?.focus({ preventScroll: true });
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
           <div className="kShelves">
             {shelves.map((s) => {
               const count =
@@ -299,7 +379,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
             })}
           </div>
           <div className="kResults">
-            {empty && data.auditExampleAvailable && !term && <button aria-pressed={example} onClick={() => {compose(false);choose(shelves[0]);focus()}}>
+            {empty && data.auditExampleAvailable && !filterCount && <button aria-pressed={example} onClick={() => {compose(false);choose(shelves[0]);focus()}}>
               <FileText size={17}/><span>Compare full months<small>Sample · not saved</small></span>
             </button>}
             {visible.map((r) => (
@@ -340,7 +420,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
                   form.reset();
                   resetEditor(v=>v+1);
                   audience(JSON.stringify(["owner", "owner"]));
-                  search("");
+                  clearFilters();
                   choose(shelves[0]);
                   select(next.notes[0]?.id);
                 }
@@ -419,7 +499,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
           </>}
           {!example && !draft && !active && (
             <div>
-              <h2>{term ? "No matches" : "No notes here"}</h2>
+              <h2>{filterCount ? "No matches" : "No notes here"}</h2>
               <p>Try another shelf or add a note.</p>
               <button className="btn" onClick={() => select()}>
                 Create a note
@@ -451,7 +531,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
               {proposal ? <LessonReview {...proposal} data={data} office={office} busy={busy} send={async a=>{
                 const next=await send(a);
                 if(next){
-                  search("");
+                  clearFilters();
                   const approved=next.lessons.find(x=>!x.ended&&x.project===proposal.p.id&&x.ticket===proposal.l.ticket);
                   const state=next.projects.find(x=>x.id===proposal.p.id)?.lessons.find(x=>x.ticket===proposal.l.ticket)?.state;
                   if(state==="Approved"&&approved){choose("Lessons");pick(approved.id)}
@@ -546,7 +626,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
               {l && <LessonOutcomes office={office} lesson={l} projects={uses}/>}
               {l?.evaluations.map(score=><ScoreCard key={score.id} score={score}/>)}
               {l?.recovery && <LessonRecovery key={l.id+":"+l.usable} lesson={l} {...{office,who,busy,send}}
-                select={id=>{search("");choose("Lessons");select(id)}}/>}
+                select={id=>{clearFilters();choose("Lessons");select(id)}}/>}
               {n && ["Owner note","Founder preference","Owner handover"].includes(n.source) &&
                 <CorrectNote key={office+n.id} office={office} id={n.id} original={n.note} busy={busy}
                   audience={who+" · "+(n.expires?date(n.expires):"No expiry")}
@@ -554,7 +634,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
                     const next=await send({kind:"correctNote",id:n.id,text,digest,confirm:true});
                     const saved=next?.notes.find(item=>item.note===text&&item.scope===n.scope&&item.target===n.target&&!data.notes.some(old=>old.id===item.id));
                     if(!saved)return false;
-                    search("");choose(shelves[0]);select(saved.id);
+                    clearFilters();choose(shelves[0]);select(saved.id);
                     return true;
                   }}/>}
               {n && uses.length > 0 && (
@@ -773,7 +853,7 @@ export function KnowledgeDesk({ data, office, busy, error, send }: Props) {
                           className="taskLink"
                           title={rn.label || targetRecord.title}
                           onClick={() => {
-                            if (term) search("");
+                            clearFilters();
                             if (
                               shelf !== shelves[0] &&
                               targetRecord.shelf !== shelf
