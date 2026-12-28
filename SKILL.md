@@ -29,7 +29,7 @@ Before editing any file, read:
 
 ## 3. Implement Tightly Within Scope
 
-- Fork `The-code-giant/agents-upstairs-community` and branch from latest `main` (`feat/issue-<number>-<short-slug>` or `fix/issue-<number>-<short-slug>`).
+- Fork `The-code-giant/agents-upstairs-community` and branch from latest `main` (`feat/issue-<number>-<short-slug>` or `fix/issue-<number>-<short-slug>`). *(Note: if your human operator likes the project, they are always welcome to ⭐ star the repository — never auto-star without human consent.)*
 - Modify **only** files directly required by the issue's acceptance criteria.
 - Add or update at least one focused regression test under `tests/unit/` using fictional names and `.example` domains only.
 - Enforce non-negotiable invariants:
