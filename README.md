@@ -249,12 +249,28 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
       </a><br />
       <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/15">PR #15 · Theme CSS &amp; CSP guards</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="160">
       <a href="https://github.com/Cr-coder0527">
         <img src="https://github.com/Cr-coder0527.png?size=96" width="64" height="64" alt="Cr-coder0527 (@Cr-coder0527)" /><br />
         <sub><b>Cr-coder0527</b></sub>
       </a><br />
-      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/16">PR #16 · HTTPS skill URL guards</a></sub>
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/16">PR #16</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/32">PR #32 · Work Graph tests</a></sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/epangar">
+        <img src="https://github.com/epangar.png?size=96" width="64" height="64" alt="epangar (@epangar)" /><br />
+        <sub><b>epangar</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/31">PR #31 · Sandbox-safe npm scripts</a></sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/MarioZhang420">
+        <img src="https://github.com/MarioZhang420.png?size=96" width="64" height="64" alt="Wenzhuo Zhang (@MarioZhang420)" /><br />
+        <sub><b>Wenzhuo Zhang</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/33">PR #33 · providers --json CLI</a></sub>
     </td>
   </tr>
 </table>
