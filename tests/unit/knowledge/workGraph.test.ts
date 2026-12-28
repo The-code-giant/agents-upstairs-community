@@ -258,6 +258,119 @@ test("WorkGraph.indexArtifacts creates artifact nodes, symbols, and resolved imp
   }
 });
 
+test("WorkGraph.indexProject deduplicates dependency edges and rejects self-dependencies", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    const graph = new WorkGraph(db, { python: "" });
+    const task = makeProject({
+      id: "task-a",
+      dependsOnProjects: ["task-b", "task-b", "task-a", "", "task-c"],
+    });
+    graph.indexProject("studio", task);
+    graph.indexProject("studio", task);
+
+    const rows = db.prepare(
+      "SELECT src, rel, dst FROM company_graph_edges WHERE office = ? ORDER BY rel, dst",
+    ).all("studio");
+    assert.deepEqual(rows.map((row) => ({ ...row })), [
+      { src: "task:task-a", rel: "belongs_to", dst: "goal:goal-roi-demo" },
+      { src: "task:task-a", rel: "depends_on", dst: "task:task-b" },
+      { src: "task:task-a", rel: "depends_on", dst: "task:task-c" },
+      { src: "task:task-a", rel: "owned_by", dst: "dept:engineering" },
+    ]);
+    assert.deepEqual(graph.officeStats("studio"), {
+      engine: "static",
+      nodes: 3,
+      edges: 4,
+      openDefects: 0,
+      indexedArtifacts: 0,
+    });
+  } finally {
+    db.close();
+  }
+});
+
+test("WorkGraph.contextForProject traverses cyclic task and import links deterministically", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    const graph = new WorkGraph(db, { python: "" });
+    const a = makeProject({ id: "task-a", dependsOnProjects: ["task-b"] });
+    const b = makeProject({ id: "task-b", dependsOnProjects: ["task-c"] });
+    const c = makeProject({ id: "task-c", dependsOnProjects: ["task-a"] });
+    const other = makeProject({ id: "task-other" });
+    const artifact = (name: string, imports: string) => ({
+      path: `cycle/${name}.js`,
+      kind: "code",
+      department: "Engineering",
+      summary: `Sample module ${name}`,
+      content: imports + `\nexport const ${name} = 1;`,
+    });
+    const aFile = artifact("alpha", 'import "./beta.js";');
+    const bFile = artifact("beta", 'import "./gamma.js";');
+    const cFile = artifact("gamma", 'import "./alpha.js";\nimport "./delta.js";\nimport "./gamma.js";');
+    const dFile = artifact("delta", "");
+    const eFile = artifact("epsilon", "");
+
+    // Index separately so the earlier imports are back-resolved when their targets arrive.
+    graph.indexArtifacts("studio", a, [aFile]);
+    graph.indexArtifacts("studio", b, [bFile]);
+    graph.indexArtifacts("studio", c, [cFile]);
+    graph.indexArtifacts("studio", other, [dFile, eFile]);
+
+    const rows = db.prepare(
+      "SELECT src, dst FROM company_graph_edges WHERE office = ? AND rel = ? ORDER BY src, dst",
+    );
+    assert.deepEqual(rows.all("studio", "depends_on").map((row) => ({ ...row })), [
+      { src: "task:task-a", dst: "task:task-b" },
+      { src: "task:task-b", dst: "task:task-c" },
+      { src: "task:task-c", dst: "task:task-a" },
+    ]);
+    assert.deepEqual(rows.all("studio", "imports").map((row) => ({ ...row })), [
+      { src: "artifact:cycle/alpha.js", dst: "artifact:cycle/beta.js" },
+      { src: "artifact:cycle/beta.js", dst: "artifact:cycle/gamma.js" },
+      { src: "artifact:cycle/gamma.js", dst: "artifact:cycle/alpha.js" },
+      { src: "artifact:cycle/gamma.js", dst: "artifact:cycle/delta.js" },
+    ]);
+
+    // A depends on B, so beta is the seed. Both directions along its import cycle
+    // are included once; delta is another hop away and epsilon is unrelated.
+    const goalFiles = [dFile, cFile, aFile, eFile, bFile];
+    const opts = { department: "Engineering", goalFiles };
+    const before = graph.officeStats("studio");
+    const first = graph.contextForProject("studio", a, opts);
+    assert.ok(first);
+    assert.equal(first.isTechnical, true);
+    assert.deepEqual(first.focusArtifactPaths, [cFile.path, aFile.path, bFile.path]);
+    assert.deepEqual(first.prunedArtifactPaths, [dFile.path, eFile.path]);
+    assert.equal(first.savedCharsEstimate, dFile.content.length + eFile.content.length);
+    assert.deepEqual(graph.contextForProject("studio", a, opts), first);
+    assert.deepEqual(graph.officeStats("studio"), before);
+  } finally {
+    db.close();
+  }
+});
+
+test("WorkGraph.officeStats reports every counter as zero for an empty office", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    const graph = new WorkGraph(db, { python: "" });
+    const empty = {
+      engine: "static",
+      nodes: 0,
+      edges: 0,
+      openDefects: 0,
+      indexedArtifacts: 0,
+    };
+    assert.deepEqual(graph.officeStats("studio"), empty);
+    graph.indexProject("studio", makeProject());
+    assert.ok(graph.officeStats("studio").nodes > 0);
+    assert.ok(graph.officeStats("studio").edges > 0);
+    assert.deepEqual(graph.officeStats("cloud"), empty);
+  } finally {
+    db.close();
+  }
+});
+
 test("WorkGraph.indexVerification opens defects on failure and resolves them on clean pass", () => {
   const db = new DatabaseSync(":memory:");
   try {
