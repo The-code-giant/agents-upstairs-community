@@ -8,6 +8,7 @@ import {
   CRM_DOMAIN,
   CRM_STAGES,
   crmCsvDomain,
+  crmLeadTextLimit,
   normalizeCrmCsvRow,
 } from "./crmCsv.ts";
 import type { ServiceConnections, ServiceView } from "./serviceConnections.ts";
@@ -118,21 +119,23 @@ function screened(value: string) {
     return false;
   }
 }
-const phrase = z
+const phraseText = z
   .string()
   .trim()
   .min(1)
-  .max(220)
-  .regex(/^[^\p{C}<>]+$/u)
+  .regex(/^[^\p{C}<>]+$/u);
+const phrase = phraseText.max(220).refine(screened);
+const leadText = phraseText
+  .refine((value) => value.length <= crmLeadTextLimit(value))
   .refine(screened);
 const lead = z.object({
   domain,
-  company: phrase.optional(),
+  company: leadText.optional(),
   stage: z.enum(CRM_STAGES),
-  serviceFit: phrase.optional(),
-  source: phrase.optional(),
+  serviceFit: leadText.optional(),
+  source: leadText.optional(),
   owner: phrase.optional(),
-  next: phrase,
+  next: leadText,
   proposalProjectId: z
     .string()
     .trim()
@@ -167,7 +170,7 @@ const senderAliasValue = z
     "Enter a valid email address or leave blank.",
   );
 const version = z.string().max(40);
-const csvText = z.string().max(220).optional();
+const csvText = z.string().max(221).optional();
 const csvBatch = z.strictObject({
   op: z.literal("previewCsv"),
   version,
@@ -178,7 +181,7 @@ const csvBatch = z.strictObject({
       z.strictObject({
         domain: z.string().max(2048),
         company: csvText,
-        stage: csvText,
+        stage: z.string().max(220).optional(),
         serviceFit: csvText,
         next: csvText,
         source: csvText,

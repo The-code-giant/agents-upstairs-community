@@ -37,6 +37,13 @@ export function crmCsvDomain(raw: string): string {
   return host.length <= 253 && CRM_DOMAIN.test(host) ? host : "";
 }
 
+const formulaStart = /^[=+@\-＝＋－＠|−]/u;
+
+// The CSV export can add one protective apostrophe to a full-length field.
+export function crmLeadTextLimit(value: string) {
+  return value.startsWith("'") && formulaStart.test(value[1] ?? "") ? 221 : 220;
+}
+
 export function normalizeCrmCsvRow(row: CrmCsvRow): CrmCsvRow | null {
   const domain = crmCsvDomain(row.domain);
   if (!domain) return null;
@@ -50,8 +57,9 @@ export function normalizeCrmCsvRow(row: CrmCsvRow): CrmCsvRow | null {
     // Lead phrases are single-line. Quoting a cell alone won't stop a formula.
     let text = row[key]?.trim().replace(/[\r\n\t]+/g, " ");
     if (!text) continue;
-    if (/^[=+@\-＝＋－＠|−]/u.test(text)) text = "'" + text;
-    if (text.length > 220 || /[\p{C}<>]/u.test(text)) return null;
+    if (formulaStart.test(text)) text = "'" + text;
+    if (text.length > crmLeadTextLimit(text) || /[\p{C}<>]/u.test(text))
+      return null;
     clean[key] = text;
   }
   return clean;

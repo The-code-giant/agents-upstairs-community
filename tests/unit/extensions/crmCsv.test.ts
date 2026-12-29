@@ -115,6 +115,54 @@ function confirm({ id, version }: CrmCsvPreview) {
   return { op: "importCsv", id, version, confirm: true } as const;
 }
 
+test("CRM CSV keeps a full-length field and its single formula guard through import and export", (t) => {
+  const { tools, version } = setup(t);
+  const tail = "x".repeat(219);
+  const original = {
+    domain: "limit.example",
+    stage: "Research" as const,
+    company: "=" + tail,
+    serviceFit: "+" + tail,
+    next: "-" + tail,
+    source: "@" + tail,
+  };
+  const csv = serializeCrmLeadsCsv([original]);
+  const rows = parseCrmCsv(csv);
+  assert.deepEqual(rows, [{
+    ...original,
+    company: "'=" + tail,
+    serviceFit: "'+" + tail,
+    next: "'-" + tail,
+    source: "'@" + tail,
+  }]);
+  assert.deepEqual(parseCrmCsv("domain,company\nlimit.example,=" + tail), [
+    { domain: original.domain, company: "'=" + tail },
+  ]);
+  const preview = tools.act("studio", {
+    op: "previewCsv", version, rows, total: rows.length,
+  });
+  assert.equal(preview.add, 1);
+  const saved = tools.act("studio", confirm(preview));
+  assert.deepEqual(saved.leads, rows);
+  assert.equal(serializeCrmLeadsCsv(saved.leads), csv);
+  const edited = tools.act("studio", {
+    op: "save", version: saved.version, ...saved.leads[0],
+  });
+  assert.deepEqual(edited.leads, rows);
+  assert.equal(serializeCrmLeadsCsv(edited.leads), csv);
+});
+
+test("CRM CSV never grants an extra character to the underlying phrase", (t) => {
+  const { tools, version } = setup(t);
+  const tail = "x".repeat(220);
+  for (const company of ["x" + tail, "'" + tail, "=" + tail, "'=" + tail]) {
+    assert.deepEqual(parseCrmCsv("domain,company\nlong.example," + company), [null]);
+    assert.throws(() => tools.act("studio", {
+      op: "save", version, domain: "long.example", stage: "Research", next: "Call", company,
+    }));
+  }
+});
+
 test("preview is read-only and counts same-office duplicates, suppressed and invalid rows once", (t) => {
   const { tools, db, version } = setup(t);
   const before = tools.act("studio", {

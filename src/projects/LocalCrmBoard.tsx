@@ -32,6 +32,7 @@ import {
   CRM_STAGES as STAGES,
   CrmCsvError,
   crmCsvBatches,
+  crmLeadTextLimit,
   parseCrmCsv,
 } from "../../server/extensions/crmCsv";
 import type {
@@ -454,6 +455,14 @@ export function LocalCrmBoard({
   const [importOpen, setImportOpen] = useState(false);
   const [importResult, setImportResult] = useState("");
   const importButton = useRef<HTMLButtonElement>(null);
+  const wasImportOpen = useRef(false);
+
+  // The button is disabled until React commits the closed panel.
+  useEffect(() => {
+    if (wasImportOpen.current && !importOpen) importButton.current?.focus();
+    wasImportOpen.current = importOpen;
+  }, [importOpen]);
+
   const [stageFilter, setStageFilter] = useState<"" | LeadStage>("");
   const [layout, setLayout] = useState<"pipeline" | "list">("pipeline");
 
@@ -936,7 +945,6 @@ export function LocalCrmBoard({
               setImportResult(
                 `Imported ${added} ${added === 1 ? "lead" : "leads"}.`,
               );
-            window.requestAnimationFrame(() => importButton.current?.focus());
           }}
         />
       )}
@@ -1015,7 +1023,7 @@ export function LocalCrmBoard({
               <span>Company name</span>
               <input
                 type="text"
-                maxLength={editingLead ? 220 : 120}
+                maxLength={editingLead ? crmLeadTextLimit(formCompany) : 120}
                 placeholder="e.g. Acme Corp"
                 value={formCompany}
                 onChange={(e) => setFormCompany(e.target.value)}
@@ -1062,7 +1070,7 @@ export function LocalCrmBoard({
               <span>Service fit</span>
               <input
                 type="text"
-                maxLength={220}
+                maxLength={crmLeadTextLimit(formServiceFit)}
                 placeholder="e.g. Custom web app & SEO modernization"
                 value={formServiceFit}
                 onChange={(e) => setFormServiceFit(e.target.value)}
@@ -1074,7 +1082,7 @@ export function LocalCrmBoard({
               <span>Source</span>
               <input
                 type="text"
-                maxLength={220}
+                maxLength={crmLeadTextLimit(formSource)}
                 placeholder="e.g. Founder referral or Recurring research"
                 value={formSource}
                 onChange={(e) => setFormSource(e.target.value)}
@@ -1086,7 +1094,7 @@ export function LocalCrmBoard({
               <span>Next step</span>
               <input
                 type="text"
-                maxLength={220}
+                maxLength={crmLeadTextLimit(formNext)}
                 placeholder={DEFAULT_NEXT_STEP}
                 value={formNext}
                 onChange={(e) => setFormNext(e.target.value)}
