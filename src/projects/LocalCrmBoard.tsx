@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronUp,
   Columns3,
+  Download,
   ExternalLink,
   FileText,
   List,
@@ -22,6 +23,7 @@ import type {
   RecurringOperationView,
   RecurringOutreachDraftView,
 } from "../../server/operations/recurringOperations";
+import { serializeCrmLeadsCsv } from "./localCrmCsv";
 import "./localCrmBoard.css";
 
 export type LeadStage =
@@ -401,6 +403,24 @@ export function LocalCrmBoard({
 
   const hasFilters = Boolean(search.trim() || stageFilter);
 
+  function handleExportCsv() {
+    setBoardError("");
+    try {
+      const file = new Blob([serializeCrmLeadsCsv(filteredLeads)], {
+        type: "text/csv;charset=utf-8",
+      });
+      const link = document.createElement("a");
+      link.download = "local-crm-leads.csv";
+      const url = URL.createObjectURL(file);
+      // Give the browser time to start reading the file, even on slower devices.
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      link.href = url;
+      link.click();
+    } catch {
+      setBoardError("Could not start the CSV download.");
+    }
+  }
+
   function openAddForm() {
     if (formOpen && !editingLead) {
       setFormOpen(false);
@@ -672,6 +692,16 @@ export function LocalCrmBoard({
               <span>List</span>
             </button>
           </div>
+
+          <button
+            type="button"
+            className="caSecondaryBtn crmExportBtn"
+            disabled={filteredLeads.length === 0}
+            onClick={handleExportCsv}
+          >
+            <Download size={15} aria-hidden />
+            <span>Export CSV</span>
+          </button>
 
           <button
             type="button"
