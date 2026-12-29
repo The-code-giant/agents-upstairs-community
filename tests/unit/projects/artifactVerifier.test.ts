@@ -11,6 +11,7 @@ import {
   formatTestFailure,
   summarizeTestFailure,
   verifyArtifacts,
+  MAX_TEST_FAILURE_DETAIL_CHARS
 } from "../../../server/projects/artifactVerifier.ts";
 
 function makeArtifact(
@@ -278,10 +279,37 @@ test("verifyArtifacts runs sandboxed pure-JS unit tests and captures passing and
   );
   assert.ok(unitFail);
   assert.equal(unitFail.ok, false);
-  assert.ok(unitFail.detail.length > 0 && unitFail.detail.length <= 240);
+  assert.ok(unitFail.detail.length > 0 && unitFail.detail.length <= MAX_TEST_FAILURE_DETAIL_CHARS );
   assert.match(unitFail.detail, /AssertionError|4|5|fail/i);
   assert.ok(unitFail.issues && unitFail.issues.length === 1);
 });
+
+test("verifyArtifacts truncates very long (>600-char) unit test failure details to MAX_TEST_FAILURE_DETAIL_CHARS", () => {
+  const longActual = "a".repeat(700);
+  const longExpected = "b".repeat(700);
+  const longFailingTest = makeArtifact(
+    "src/long-fail.test.mjs",
+    [
+      'import { test } from "node:test";',
+      'import assert from "node:assert/strict";',
+      'test("fails with huge diff", () => {',
+      `  assert.equal(${JSON.stringify(longActual)}, ${JSON.stringify(longExpected)});`,
+      "});",
+    ].join("\n"),
+    "test",
+  );
+
+  const report = verifyArtifacts("studio", "proj-unit-long-fail", [longFailingTest]);
+  assert.equal(report.ok, false);
+
+  const unitFail = report.checks.find(
+    (c) => c.path === "src/long-fail.test.mjs" && c.check === "unit-test",
+  );
+  assert.ok(unitFail);
+  assert.equal(unitFail.ok, false);
+  assert.ok(unitFail.detail.length > 0 && unitFail.detail.length <= MAX_TEST_FAILURE_DETAIL_CHARS);
+});
+
 
 test("verifyArtifacts blocks sandboxed unit test execution when restricted runtime APIs appear in test or sibling JS files", (t) => {
   const markerPath = join(tmpdir(), `au-verify-blocked-${randomUUID()}.txt`);
