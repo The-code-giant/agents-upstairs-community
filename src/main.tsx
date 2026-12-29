@@ -7,6 +7,7 @@ import { Component, type ReactNode } from "react";
 import { UsageOverview } from "./execution/UsageOverview";
 import {PreviewUpdate,previewName} from "./app/PreviewUpdate";
 import { Finder } from "./research/Finder";
+import { KeyboardShortcuts } from "./app/KeyboardShortcuts";
 import { RunControls } from "./execution/RunControls";
 import "./app/views.css";
 import { LearningReport } from "./knowledge/LearningReport";
@@ -758,6 +759,7 @@ function Workspace({
         (menu ? " menuOpen" : "")
       }
     >
+      <KeyboardShortcuts />
       <aside aria-label="Workspace navigation">
         <div className="railBrand">
           <Brand />
