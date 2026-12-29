@@ -263,8 +263,13 @@
   box-shadow: 0 1px 2px rgba(83, 54, 23, 0.08);
 }
 
+.crmExportBtn,
 .crmAddBtn {
   min-height: 38px;
+}
+
+.crmExportBtn:disabled {
+  cursor: not-allowed;
 }
 
 .crmFilterBar {
@@ -1150,6 +1155,7 @@
   .crmToolbarRight > .crmSelectWrap {
     flex: 1 1 130px;
   }
+  .crmExportBtn,
   .crmAddBtn {
     flex: 1 1 auto;
   }
