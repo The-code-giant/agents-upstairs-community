@@ -249,8 +249,6 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
       </a><br />
       <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/15">PR #15 · Theme CSS &amp; CSP guards</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="160">
       <a href="https://github.com/Cr-coder0527">
         <img src="https://github.com/Cr-coder0527.png?size=96" width="64" height="64" alt="Cr-coder0527 (@Cr-coder0527)" /><br />
@@ -258,12 +256,14 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
       </a><br />
       <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/16">PR #16</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/32">PR #32 · Work Graph tests</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="160">
       <a href="https://github.com/epangar">
         <img src="https://github.com/epangar.png?size=96" width="64" height="64" alt="epangar (@epangar)" /><br />
         <sub><b>epangar</b></sub>
       </a><br />
-      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/31">PR #31 · Sandbox-safe npm scripts</a></sub>
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/31">PR #31</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/35">PR #35 · Node 24 verifier</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://github.com/MarioZhang420">
@@ -271,6 +271,20 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
         <sub><b>Wenzhuo Zhang</b></sub>
       </a><br />
       <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/33">PR #33 · providers --json CLI</a></sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/hphugosm">
+        <img src="https://github.com/hphugosm.png?size=96" width="64" height="64" alt="Hugo Kubíček (@hphugosm)" /><br />
+        <sub><b>Hugo Kubíček</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/45">PR #45</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/46">PR #46 · Memory filter &amp; CRM CSV</a></sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/Pybsama">
+        <img src="https://github.com/Pybsama.png?size=96" width="64" height="64" alt="sama Pyb (@Pybsama)" /><br />
+        <sub><b>sama Pyb</b></sub>
+      </a><br />
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/47">PR #47 · Keyboard shortcuts guide</a></sub>
     </td>
   </tr>
 </table>
