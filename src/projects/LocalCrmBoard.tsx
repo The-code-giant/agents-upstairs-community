@@ -477,6 +477,17 @@ export function LocalCrmBoard({
   const [formNext, setFormNext] = useState("");
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  // A native maxLength based on the old text truncates a pasted CSV guard
+  // before React can see it. Validate the whole replacement instead.
+  const tooLong = [
+    ["Company name", formCompany],
+    ["Service fit", formServiceFit],
+    ["Source", formSource],
+    ["Next step", formNext],
+  ].find(([, value]) => value.length > crmLeadTextLimit(value));
+  const leadError = tooLong
+    ? `${tooLong[0]} must be ${crmLeadTextLimit(tooLong[1])} characters or fewer.`
+    : formError;
 
   // Per-lead inline stage save state, draft dispatch & proposal kickoff state
   const [savingDomain, setSavingDomain] = useState<string | null>(null);
@@ -665,6 +676,7 @@ export function LocalCrmBoard({
 
   async function handleFormSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (tooLong) return;
     const targetDomain = editingLead
       ? editingLead.domain
       : normalizeDomain(formDomain);
@@ -1023,7 +1035,7 @@ export function LocalCrmBoard({
               <span>Company name</span>
               <input
                 type="text"
-                maxLength={editingLead ? crmLeadTextLimit(formCompany) : 120}
+                maxLength={editingLead ? undefined : 120}
                 placeholder="e.g. Acme Corp"
                 value={formCompany}
                 onChange={(e) => setFormCompany(e.target.value)}
@@ -1070,7 +1082,6 @@ export function LocalCrmBoard({
               <span>Service fit</span>
               <input
                 type="text"
-                maxLength={crmLeadTextLimit(formServiceFit)}
                 placeholder="e.g. Custom web app & SEO modernization"
                 value={formServiceFit}
                 onChange={(e) => setFormServiceFit(e.target.value)}
@@ -1082,7 +1093,6 @@ export function LocalCrmBoard({
               <span>Source</span>
               <input
                 type="text"
-                maxLength={crmLeadTextLimit(formSource)}
                 placeholder="e.g. Founder referral or Recurring research"
                 value={formSource}
                 onChange={(e) => setFormSource(e.target.value)}
@@ -1094,7 +1104,6 @@ export function LocalCrmBoard({
               <span>Next step</span>
               <input
                 type="text"
-                maxLength={crmLeadTextLimit(formNext)}
                 placeholder={DEFAULT_NEXT_STEP}
                 value={formNext}
                 onChange={(e) => setFormNext(e.target.value)}
@@ -1103,9 +1112,9 @@ export function LocalCrmBoard({
             </label>
           </div>
 
-          {formError && (
+          {leadError && (
             <p className="crmAlert" role="alert">
-              {formError}
+              {leadError}
             </p>
           )}
 
@@ -1113,7 +1122,9 @@ export function LocalCrmBoard({
             <button
               type="submit"
               className="caPrimaryBtn"
-              disabled={formSubmitting || (!editingLead && !formDomain.trim())}
+              disabled={
+                formSubmitting || Boolean(tooLong) || (!editingLead && !formDomain.trim())
+              }
             >
               {formSubmitting
                 ? "Saving…"
