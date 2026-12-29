@@ -26,6 +26,13 @@ export function togglesShortcuts(
   );
 }
 
+// Let the native dialog dismiss itself without also closing a viewer behind it.
+export function keepEscapeInGuide(
+  event: Pick<KeyboardEvent, "key" | "stopPropagation">,
+) {
+  if (event.key === "Escape") event.stopPropagation();
+}
+
 export function KeyboardShortcuts() {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -43,7 +50,12 @@ export function KeyboardShortcuts() {
   }, []);
 
   return (
-    <dialog ref={ref} className="shortcutHelp" aria-labelledby="shortcutTitle">
+    <dialog
+      ref={ref}
+      className="shortcutHelp"
+      aria-labelledby="shortcutTitle"
+      onKeyDown={keepEscapeInGuide}
+    >
       <h2 id="shortcutTitle">Keyboard shortcuts</h2>
       <dl>
         <dt>Search company</dt>

@@ -241,6 +241,20 @@ try {
       await p.getByText("roi-demo/index.html").first().waitFor();
       await assertNoOverflow("Source files tab");
 
+      // Escape dismisses the shortcut guide before the artifact viewer.
+      await p.getByRole("button", { name: "Inspect artifact roi-demo/index.html" }).click();
+      const closeViewer = p.getByRole("button", { name: "Close artifact viewer" });
+      await closeViewer.focus();
+      await p.keyboard.press("?");
+      const guide = p.getByRole("dialog", { name: "Keyboard shortcuts" });
+      await guide.waitFor();
+      await p.keyboard.press("Escape");
+      await guide.waitFor({ state: "hidden" });
+      assert(await closeViewer.isVisible(), "Escape closed the underlying viewer");
+      assert(await closeViewer.evaluate((button) => button === document.activeElement));
+      await p.keyboard.press("Escape");
+      await closeViewer.waitFor({ state: "hidden" });
+
       console.log(
         `${width} Apps sidebar sub-menu, Direct App Runner sandbox, Overview grid, Local CRM, Source files, zero overflow passed`,
       );

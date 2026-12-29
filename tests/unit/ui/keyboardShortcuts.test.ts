@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { togglesShortcuts } from "../../../src/app/KeyboardShortcuts";
+import {
+  keepEscapeInGuide,
+  togglesShortcuts,
+} from "../../../src/app/KeyboardShortcuts";
 
 const question = {
   key: "?",
@@ -40,4 +43,12 @@ test("only an unhandled question mark toggles help once", () => {
       key,
     );
   }
+});
+
+test("the guide keeps Escape from background handlers but lets ? toggle it", () => {
+  const stopped: string[] = [];
+  for (const key of ["?", "Escape", "Tab"]) {
+    keepEscapeInGuide({ key, stopPropagation: () => stopped.push(key) });
+  }
+  assert.deepEqual(stopped, ["Escape"]);
 });
