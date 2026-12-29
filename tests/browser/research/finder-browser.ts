@@ -91,6 +91,17 @@ try {
     await search.waitFor();
     assert(!urls.some((u) => u.endsWith("/finder")));
     await p.screenshot({ path: ".data/finder-shell-" + width + ".png" });
+    const help = p.getByRole("dialog", { name: "Keyboard shortcuts" });
+    await search.focus();
+    for (const close of ["Escape", "Close"]) {
+      await p.keyboard.press("?");
+      await help.waitFor();
+      assert(await help.evaluate((el) => el.scrollWidth <= el.clientWidth));
+      if (close === "Escape") await p.keyboard.press("Escape");
+      else await help.getByRole("button", { name: "Close" }).click();
+      await help.waitFor({ state: "hidden" });
+      assert(await search.evaluate((el) => el === document.activeElement));
+    }
     await p.keyboard.press("Control+k");
     await active.waitFor();
     assert.match(await active.innerText(), /province/);

@@ -555,6 +555,34 @@
 .companyDirectory :focus-visible {outline:2px solid #ac3800;outline-offset:-2px}
 @media(max-width:440px){.companyDirectory section>div {grid-template-columns:1fr}}
 
+.shortcutHelp {
+  width:min(440px,94vw);
+  max-height:90dvh;
+  padding:clamp(16px, 4vw, 24px);
+  background:var(--paper);
+  color:inherit;
+  border:1px solid var(--rim);
+  border-radius:18px;
+  box-shadow:0 24px 90px #48250638;
+}
+.shortcutHelp::backdrop {background:#291c124d}
+.shortcutHelp dl {
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) auto;
+  align-items:center;
+  gap:12px;
+}
+.shortcutHelp dd {margin:0; text-align:right}
+.shortcutHelp kbd {
+  display:inline-block;
+  padding:1px 6px;
+  border:1px solid var(--rim);
+  border-radius:6px;
+  background:white;
+  color:var(--copper);
+}
+.shortcutHelp button {margin-left:auto; background:var(--copper); color:white}
+
 /* Keep the view switch and all four zoom/artwork controls usable at narrow widths. */
 @media (max-width: 690px) {
   .studioShell .officeLayout:has(.cameraSwitch) .mapTitle {
