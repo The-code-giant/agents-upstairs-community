@@ -359,6 +359,7 @@
 
 .crmLeadFormHead h3 {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -419,6 +420,25 @@
   flex-wrap: wrap;
   gap: 8px;
   padding-top: 4px;
+}
+
+.crmCsvPicker {
+  width: 100%;
+  min-width: 0;
+  color: #5b4534;
+  font-size: 13px;
+}
+
+.crmCsvSummary:not(:empty) {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid #e3d4c2;
+  border-radius: 10px;
+  background: #fffcf8;
+  color: #5b4534;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 /* ---------- Empty State ---------- */

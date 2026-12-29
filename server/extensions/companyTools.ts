@@ -1,5 +1,15 @@
 import type { ServiceOAuth, OAuthView } from "./serviceOAuth.ts";
 import { CrmOutbox, type OutboxView } from "./crmOutbox.ts";
+import {
+  CRM_CSV_BYTES,
+  CRM_CSV_PREVIEW_MS,
+  CRM_CSV_ROWS,
+  CRM_DEFAULT_NEXT,
+  CRM_DOMAIN,
+  CRM_STAGES,
+  crmCsvDomain,
+  normalizeCrmCsvRow,
+} from "./crmCsv.ts";
 import type { ServiceConnections, ServiceView } from "./serviceConnections.ts";
 import {
   inspectProspect,
@@ -97,34 +107,28 @@ const domain = z
   .trim()
   .toLowerCase()
   .max(253)
-  .regex(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/)
+  .regex(CRM_DOMAIN)
   .refine((d) => !NON_DOMAIN_EXTENSIONS.has(d.slice(d.lastIndexOf(".") + 1)))
   .transform((s) => s.replace(/^www\./, ""));
+function screened(value: string) {
+  try {
+    screenNote(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
 const phrase = z
   .string()
   .trim()
   .min(1)
   .max(220)
   .regex(/^[^\p{C}<>]+$/u)
-  .refine((value) => {
-    try {
-      screenNote(value);
-      return true;
-    } catch {
-      return false;
-    }
-  });
+  .refine(screened);
 const lead = z.object({
   domain,
   company: phrase.optional(),
-  stage: z.enum([
-    "Research",
-    "Qualified",
-    "Contacted",
-    "Proposal ready",
-    "On hold",
-    "Closed",
-  ]),
+  stage: z.enum(CRM_STAGES),
   serviceFit: phrase.optional(),
   source: phrase.optional(),
   owner: phrase.optional(),
@@ -163,7 +167,56 @@ const senderAliasValue = z
     "Enter a valid email address or leave blank.",
   );
 const version = z.string().max(40);
+const csvText = z.string().max(220).optional();
+const csvBatch = z.strictObject({
+  op: z.literal("previewCsv"),
+  version,
+  id: z.uuid().optional(),
+  total: z.int().min(1).max(CRM_CSV_ROWS),
+  rows: z
+    .array(
+      z.strictObject({
+        domain: z.string().max(2048),
+        company: csvText,
+        stage: csvText,
+        serviceFit: csvText,
+        next: csvText,
+        source: csvText,
+      }).nullable(),
+    )
+    .min(1)
+    .max(CRM_CSV_ROWS),
+});
+export type CrmCsvBatch = z.infer<typeof csvBatch>;
+export type CrmCsvPreview = {
+  id: string;
+  version: string;
+  add: number;
+  duplicates: number;
+  invalid: number;
+  suppressed: number;
+  overflow: number;
+};
+type PendingCsv = {
+  summary: CrmCsvPreview;
+  expires: number;
+  revision: number;
+  total: number;
+  received: number;
+  bytes: number;
+  seen: Set<string>;
+  leads: z.infer<typeof lead>[];
+  timer: NodeJS.Timeout;
+};
 const owner = z.discriminatedUnion("op", [
+  csvBatch,
+  z.strictObject({ op: z.literal("cancelCsv"), version, id: z.uuid() }),
+  z.strictObject({
+    op: z.literal("importCsv"),
+    version,
+    id: z.uuid(),
+    confirm: z.literal(true),
+  }),
   z.strictObject({ op: z.literal("allow"), version, manager: z.string() }),
   z.strictObject({ op: z.literal("revoke"), version }),
   z.strictObject({
@@ -181,6 +234,11 @@ const owner = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("save"), version, ...lead.shape }),
   z.strictObject({ op: z.literal("dismiss"), version, tool: need.shape.tool }),
 ]);
+type ToolsViewAction = Exclude<z.input<typeof owner>, CrmCsvBatch>;
+export type CrmBoardAction = Extract<
+  ToolsViewAction,
+  { op: "save" | "importCsv" | "cancelCsv" }
+>;
 const plan = z.object({
   outreach: z.array(z.unknown()).max(6).optional(),
   createCrm: z.boolean().optional(),
@@ -307,7 +365,123 @@ export class CompanyTools {
       .run(o, JSON.stringify(s), prior);
     if (!result.changes) throw Error("Tools changed. Refresh status.");
   }
-  act(o: Office, input: unknown) {
+
+  // Only screened leads survive a request. One preview per office, never in SQLite.
+  private pendingCsv = new Map<Office, PendingCsv>();
+  private discardCsv(o: Office) {
+    clearTimeout(this.pendingCsv.get(o)?.timer);
+    this.pendingCsv.delete(o);
+  }
+  private suppressedDomains(o: Office) {
+    const rows = this.r.db
+      .prepare("SELECT domain FROM crm_suppression WHERE office=?")
+      .all(o);
+    return new Set(rows.map((row) => crmCsvDomain(String(row.domain))));
+  }
+  private previewCsv(
+    o: Office,
+    s: State,
+    a: CrmCsvBatch,
+    revision: number,
+    prior?: PendingCsv,
+  ) {
+    const received = (prior?.received ?? 0) + a.rows.length;
+    let bytes = prior?.bytes ?? 0;
+    for (const row of a.rows) {
+      if (row) bytes += Buffer.byteLength(Object.values(row).join(""));
+    }
+    if (
+      received > a.total ||
+      (prior && prior.total !== a.total) ||
+      bytes > CRM_CSV_BYTES
+    )
+      throw Error("CSV exceeds the preview limits.");
+
+    const suppressed = this.suppressedDomains(o);
+    if (prior?.leads.some((item) => suppressed.has(item.domain)))
+      throw Error("Preview changed. Choose the CSV again.");
+    if (!prior) this.discardCsv(o);
+    const ttl = CRM_CSV_PREVIEW_MS;
+    const pending: PendingCsv = prior ?? {
+      summary: {
+        id: "",
+        version: s.version,
+        add: 0,
+        duplicates: 0,
+        invalid: 0,
+        suppressed: 0,
+        overflow: 0,
+      },
+      revision,
+      total: a.total,
+      received: 0,
+      bytes: 0,
+      seen: new Set(s.leads.map((item) => crmCsvDomain(item.domain))),
+      leads: [],
+      expires: Date.now() + ttl,
+      timer: setTimeout(() => this.pendingCsv.delete(o), ttl).unref(),
+    };
+    const { summary, seen, leads } = pending;
+    for (const raw of a.rows) {
+      const row = raw && normalizeCrmCsvRow(raw);
+      const result = row && lead.safeParse({
+        stage: "Research",
+        next: CRM_DEFAULT_NEXT,
+        ...row,
+      });
+      if (!result?.success || !screened(result.data.domain)) {
+        summary.invalid++;
+        continue;
+      }
+      const item = result.data;
+      if (suppressed.has(item.domain)) summary.suppressed++;
+      else if (seen.has(item.domain)) summary.duplicates++;
+      else {
+        seen.add(item.domain);
+        if (s.leads.length + leads.length >= 500) summary.overflow++;
+        else leads.push(item);
+      }
+    }
+    // Rotate on each page so stale continuations or cancellations cannot
+    // change the file behind a confirmation in this or another tab.
+    summary.id = randomUUID();
+    summary.add = leads.length;
+    pending.received = received;
+    pending.bytes = bytes;
+    this.pendingCsv.set(o, pending);
+    return { ...summary };
+  }
+  private importCsv(o: Office, pending: PendingCsv) {
+    if (pending.received !== pending.total || !pending.leads.length)
+      throw Error("No complete CSV preview.");
+    this.discardCsv(o);
+    // Suppressions and pauses can change without a new tools version.
+    this.r.db.exec("BEGIN IMMEDIATE");
+    try {
+      const current = this.state(o);
+      const blocked = this.suppressedDomains(o);
+      for (const item of current.leads) blocked.add(crmCsvDomain(item.domain));
+      if (
+        current.version !== pending.summary.version ||
+        Date.now() >= pending.expires ||
+        this.r.holds.state(o).revision !== pending.revision ||
+        current.leads.length + pending.leads.length > 500 ||
+        pending.leads.some((item) => blocked.has(item.domain))
+      )
+        throw Error("Preview changed. Choose the CSV again.");
+      current.leads.push(...pending.leads);
+      this.store(o, current);
+      this.r.db.exec("COMMIT");
+    } catch (error) {
+      this.r.db.exec("ROLLBACK");
+      throw error;
+    }
+    return this.view(o);
+  }
+  act(o: Office, input: CrmCsvBatch): CrmCsvPreview;
+  act(o: Office, input: ToolsViewAction): CompanyToolsView;
+  act(o: Office, input: unknown): CompanyToolsView | CrmCsvPreview;
+  act(o: Office, input: unknown): CompanyToolsView | CrmCsvPreview {
     const a = owner.parse(input),
       s = this.state(o);
     if (s.version !== a.version) throw Error("Tools changed. Refresh status.");
@@ -322,7 +496,31 @@ export class CompanyTools {
     } else if (a.op === "dismiss")
       s.requests = s.requests.filter((n) => n.tool !== a.tool);
     else {
-      if (this.r.holds.state(o).held) throw Error("Company paused.");
+      const hold = this.r.holds.state(o);
+      if (hold.held) throw Error("Company paused.");
+      if (
+        a.op === "previewCsv" ||
+        a.op === "importCsv" ||
+        a.op === "cancelCsv"
+      ) {
+        if (!s.createdBy) throw Error("No CRM yet.");
+        if (a.op === "previewCsv" && !a.id)
+          return this.previewCsv(o, s, a, hold.revision);
+        const pending = this.pendingCsv.get(o);
+        if (
+          !pending ||
+          pending.summary.id !== a.id ||
+          pending.summary.version !== s.version ||
+          pending.revision !== hold.revision ||
+          Date.now() >= pending.expires
+        )
+          throw Error("Preview changed. Choose the CSV again.");
+        if (a.op === "previewCsv")
+          return this.previewCsv(o, s, a, hold.revision, pending);
+        if (a.op === "importCsv") return this.importCsv(o, pending);
+        this.discardCsv(o);
+        return this.view(o, false);
+      }
       if (a.op === "allow") {
         if (
           !this.managers(o).some((m) => m.id === a.manager) ||
