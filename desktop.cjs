@@ -1,3 +1,36 @@
+function formatApprovalDialog(detail, provider) {
+  const raw = typeof provider === "string" ? provider.trim() : "";
+  const lower = raw.toLowerCase();
+  const isCodex = lower === "codex" || lower === "codex cli";
+  const isAgy =
+    lower === "agy" ||
+    lower === "antigravity" ||
+    lower === "antigravity cli";
+  const label = isCodex
+    ? "Codex CLI"
+    : isAgy
+      ? "Antigravity CLI"
+      : raw || "your configured AI provider";
+  const channel = isCodex
+    ? "The reviewed content will be sent to Codex CLI through your configured login."
+    : isAgy
+      ? "The reviewed content will be sent to Antigravity CLI through your configured login."
+      : raw
+        ? `The reviewed content will be sent to ${label} through your configured provider connection.`
+        : "The reviewed content will be sent to your configured AI provider.";
+  return {
+    type: "question",
+    buttons: ["Cancel", "Approve run"],
+    defaultId: 0,
+    cancelId: 0,
+    message: `Run this task with ${label}?`,
+    detail:
+      `${detail}\n\n${channel} A quota limit pauses the task. No silent paid fallback is enabled. Actual usage may exceed the estimate. Check account limits before proceeding.`,
+  };
+}
+module.exports = { formatApprovalDialog };
+if (!process.versions.electron) return;
+
 const {
   app,
   BrowserWindow,
@@ -62,17 +95,10 @@ async function inspectPause(ask = (options) => dialog.showMessageBox(options), q
     pausePrompt = false;
   }
 }
-async function requestApproval(detail, ask) {
+async function requestApproval(detail, ask, provider) {
   if (paused || quitting) return false;
   const epoch = decisionEpoch;
-  const decision = await ask({
-    type: "question",
-    buttons: ["Cancel", "Use subscription"],
-    defaultId: 0,
-    cancelId: 0,
-    message: "Run this task with Codex?",
-    detail: detail + "\n\nThe reviewed content will be sent to Codex through your ChatGPT login. A quota limit pauses the task. No fallback is enabled. Actual usage may exceed the estimate. Check account overage settings before proceeding.",
-  });
+  const decision = await ask(formatApprovalDialog(detail, provider));
   return decision.response === 1 && !paused && !quitting && epoch === decisionEpoch;
 }
 function show() {
@@ -244,7 +270,7 @@ else {
         token,
         path.join(__dirname, "dist"),
         () => paused || quitting,
-        async (detail) => smoke ? false : requestApproval(detail, (options) => dialog.showMessageBox(win, options)),
+        async (detail, provider) => smoke ? false : requestApproval(detail, (options) => dialog.showMessageBox(win, options), provider),
         smoke
           ? undefined
           : (code) => {
