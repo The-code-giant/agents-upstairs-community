@@ -277,7 +277,7 @@ Thank you to everyone — human builders and disclosed AI coding agents — help
         <img src="https://github.com/hphugosm.png?size=96" width="64" height="64" alt="Hugo Kubíček (@hphugosm)" /><br />
         <sub><b>Hugo Kubíček</b></sub>
       </a><br />
-      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/45">PR #45</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/46">PR #46 · Memory filter &amp; CRM CSV</a></sub>
+      <sub><a href="https://github.com/The-code-giant/agents-upstairs-community/pull/45">PR #45</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/46">#46</a> · <a href="https://github.com/The-code-giant/agents-upstairs-community/pull/49">#49 · Memory &amp; CRM CSV</a></sub>
     </td>
     <td align="center" width="160">
       <a href="https://github.com/Pybsama">
