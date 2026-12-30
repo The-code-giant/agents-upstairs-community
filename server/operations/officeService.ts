@@ -33,7 +33,8 @@ import { saveProfile } from "../workspace/identity.ts";
 import { Vault } from "../workspace/vault.ts";
 import { tested } from "../team/staffing.ts";
 import { acceptedDraft, route, hashText, grantDigest } from "../projects/projects.ts";
-import { catalog, rank } from "../runtime/runSettings.ts";
+import { catalog, preferences, rank } from "../runtime/runSettings.ts";
+import { isLocalModel } from "../runtime/lmStudio.ts";
 import type { Office } from "../../src/contracts.ts";
 import { Supervisor } from "../team/supervisor.ts";
 import { projectMemory, outdated } from "../knowledge/projectMemory.ts";
@@ -367,7 +368,7 @@ export class OfficeService extends Supervisor {
     const rosterKey=hashText(JSON.stringify([o,officeView.seats,officeView.people.map(e=>[e.id,e.name,e.availability.held]),defaults]));
     return {
       ...officeView,
-      draftBackup:this.localDrafts?.status(o)??null,
+      draftBackup:this.localChatOnly ? null : this.localDrafts?.status(o)??null,
       backupAttempts:this.localDrafts ? this.c.r.attemptsLeft(o) : 0,
       former: this.c.r.team.get(o).employees.flatMap((p,slot) =>
         p.active ? [] : [{ id:p.id, name:p.name, role:p.specialty || p.role, portrait:slot % 12 }]),
@@ -840,7 +841,11 @@ export class OfficeService extends Supervisor {
         this.person(o, id);
         const extra=z.object({long:z.unknown().optional(),referenced:z.unknown().optional()}).strict().parse(a.extended??{});
         if((a.alternate||extra.long||extra.referenced)&&!this.c.r.team.authorized(o,id))throw Error("Objective alternatives are for active researchers.")
-        this.c.r.settings.saveProfile(o,id,a.settings,a.locked,a.settingsRevision,a.alternate,a.extended);
+        const settings = preferences.parse(a.settings);
+        if (isLocalModel(settings.model) &&
+            (this.localChatOnly || this.localDrafts?.status(o)?.employee !== id))
+          throw Error("Local drafts are unavailable for this researcher.");
+        this.c.r.settings.saveProfile(o,id,settings,a.locked,a.settingsRevision,a.alternate,a.extended);
         break;
       }
       case "structure": {

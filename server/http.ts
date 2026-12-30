@@ -121,7 +121,7 @@ export function serve(
   const runner = new Runner(lab, execute);
   const requests = new RequestControl(runner.holds);
   const fixture=lab.examples?localFixture:undefined
-  const localOff=localChatOnly||(!fixture&&(lab.examples||!!execute))
+  const localOff=!token||localChatOnly||(!fixture&&(lab.examples||!!execute))
   const localDesk=new LocalDesk(runner,localOff,fixture)
   const salesLists = new SalesLists(lab.db);
   const downloads = new ProspectExport(runner);

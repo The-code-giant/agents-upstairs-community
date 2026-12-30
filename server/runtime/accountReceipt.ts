@@ -39,10 +39,12 @@ export function accountReceipt(
     quotaPool: engine,
   };
 }
+export function isLocalPool(pool: unknown) {
+  return pool === "local" || pool === "ollama" || pool === "lmstudio";
+}
 export function poolLabel(pool: string) {
   if (pool.startsWith("fixture:")) return "Practice " + ref(pool);
-  if (pool === "ollama") return "Ollama local server";
-  if (pool === "lmstudio") return "Local server";
+  if (isLocalPool(pool)) return "Local server";
   if (pool === "antigravity") return "Shared Antigravity";
   if (pool === "codex") return "Shared Codex";
   return "Unattributed";

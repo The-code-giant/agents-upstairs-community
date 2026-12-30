@@ -9,9 +9,12 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import type { Office } from "../../src/contracts.ts";
 import type { Runner, Job } from "../runtime/runner.ts";
+import { isOffice } from "../lab.ts";
+import { draftOption } from "../runtime/runSettings.ts";
 import {
   configured,
   hashLocal,
+  isLocalModel,
   LocalError,
   trial,
   type Transport,
@@ -21,7 +24,7 @@ import { adapter } from "../runtime/ollama.ts";
 const changed = "Permission or model changed. Check the local model again.";
 const confirmation = { ticket: z.string().uuid(), confirm: z.literal(true) };
 const command = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("check") }).strict(),
+  z.object({ kind: z.literal("check"), model: z.string().max(80).optional() }).strict(),
   z.object({ kind: z.literal("trial"), ...confirmation }).strict(),
   z
     .object({
@@ -173,19 +176,26 @@ export class LocalDesk {
     private disabled: boolean,
     private send?: Transport,
     private config = configured,
-  ) {}
+  ) {
+    r.settings.localDraft = (office, employee) => {
+      if (!isOffice(office)) return;
+      const status = this.status(office);
+      if (status?.employee === employee) return status.option?.model;
+    };
+  }
   status(o: Office) {
     const target = this.config(o);
     if (this.disabled || !target) return null;
     const { label, address, engine, digest } = adapter(target, this.send);
     const endpoint = { label, address, engine, digest };
     try {
-      const { model, name, employee } = this.context(o);
-      return { ...endpoint, model, name, employee, blocked: "" };
+      const { model, name, employee, option } = this.context(o);
+      return { ...endpoint, model, name, employee, option, blocked: "" };
     } catch (err) {
       return {
         ...endpoint,
         employee:undefined,
+        option: undefined,
         model: "",
         name: "",
         blocked:
@@ -229,10 +239,15 @@ export class LocalDesk {
       );
     if (office.held || person.held || !r.capacity(o).limit)
       throw new LocalError("The office or researcher is paused.");
+    const option = draftOption(o, target);
+    const saved = r.settings.get(o, employee);
+    if (isLocalModel(saved.model) && (saved.model !== option.model || saved.effort !== "low"))
+      throw new LocalError("The saved local model changed. Review the researcher’s defaults in Team.");
     const version = r.lab.get(o).history.at(-1)!.id;
     return {
       model,
       employee,
+      option,
       name: staff.name,
       version,
       provider,
@@ -318,6 +333,8 @@ export class LocalDesk {
       };
       if (!valid()) throw new LocalError(changed);
       if (c.kind === "check") {
+        if (c.model !== undefined && c.model !== ctx.option.model)
+          throw new LocalError(changed);
         this.grants.delete(o);
         const snapshot = await provider.inspect(signal);
         if (!valid()) throw new LocalError(changed);
@@ -447,7 +464,7 @@ export class LocalDesk {
                 engine,
                 path: engine,
                 accountRef: "Local endpoint",
-                quotaPool: engine,
+                quotaPool: "local",
                 status: "running",
                 at: start,
               },
@@ -577,7 +594,7 @@ export class LocalDesk {
                   engine,
                   path: engine,
                   accountRef: "Local endpoint",
-                  quotaPool: engine,
+                  quotaPool: "local",
                   status: "running",
                   at,
                 });

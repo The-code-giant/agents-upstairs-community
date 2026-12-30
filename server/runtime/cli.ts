@@ -7,6 +7,7 @@ import {
   resolveAgyTarget,
 } from "./agyCli.ts";
 import type { Choices } from "./runSettings.ts";
+import { isLocalModel } from "./lmStudio.ts";
 import type { RunnerFailure } from "./runnerFailures.ts";
 import { transformSync } from "esbuild";
 import { spawn } from "node:child_process";
@@ -423,6 +424,8 @@ export function inferenceArgs(settings?: Choices, publicResearch = false) {
 }
 export function invokeWith(run: typeof child): Invoke {
   return async (e, prompt, signal, settings, authorized, publicResearch = false, sourceModule = false) => {
+    // Only LocalDesk can authorize a loopback draft. Never probe a cloud CLI.
+    if (isLocalModel(settings?.model)) return { status: "unsafe", tokens: 0 };
     if (isAgyModel(settings?.model)) {
       if (
         process.env.GEMINI_API_KEY ||
