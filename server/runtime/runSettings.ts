@@ -1,6 +1,7 @@
 import { installRoutes } from "../operations/objectiveRoutes.ts";
 import { discover, hostPath } from "../extensions/discover.ts";
 import { agyCatalog } from "./agyCli.ts";
+import { configured, hashLocal, isLocalModel } from "./lmStudio.ts";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -30,7 +31,29 @@ export const fallback = {
   priority: "normal",
 } as const;
 export const rank = { low: 0, normal: 1, high: 2, urgent: 3 };
-export function catalog() {
+type ModelContext = { office: string; employee?: string };
+function localOption(context?: ModelContext) {
+  if (!context?.office) return;
+  const pin = configured(context.office);
+  if (
+    !pin ||
+    (context.employee !== undefined && context.employee !== pin.employee)
+  )
+    return;
+  return draftOption(context.office, pin);
+}
+export function draftOption(office: string, pin: NonNullable<ReturnType<typeof configured>>) {
+  const engine = "digest" in pin ? "ollama" : "lmstudio";
+  // Tags and instance IDs need not be valid slugs. Bind the readable alias
+  // to the full pin so a rename, reassignment or digest change invalidates it.
+  const name = pin.model
+    .toLowerCase()
+    .replace(/[^a-z0-9.-]+/g, "-")
+    .slice(0, 54);
+  const suffix = hashLocal([office, pin]).slice(0, 16);
+  return { model: engine + "-" + name + "-" + suffix, efforts: ["low"] };
+}
+export function catalog(context?: ModelContext) {
   const options: { model: string; efforts: string[] }[] = [
     { model: "default", efforts: ["low", "medium", "high"] },
   ];
@@ -48,6 +71,7 @@ export function catalog() {
       if (
         entry.visibility !== "list" ||
         !model.safeParse(entry.slug).success ||
+        isLocalModel(entry.slug) ||
         !Array.isArray(entry.supported_reasoning_levels)
       )
         continue;
@@ -72,10 +96,24 @@ export function catalog() {
       }
     }
   } catch {}
+  const local = localOption(context);
+  if (local) options.push(local);
   return options;
 }
-export function validate(input: unknown) {
+export function validate(input: unknown, context?: ModelContext) {
   const settings = preferences.parse(input);
+  if (isLocalModel(settings.model)) {
+    const local = context?.employee && localOption(context);
+    if (
+      !local ||
+      local.model !== settings.model ||
+      !local.efforts.includes(settings.effort || "low")
+    )
+      throw Error(
+        "Local models require a confirmed draft from the pinned researcher at low effort.",
+      );
+    return settings;
+  }
   const options = catalog().find(
     (c) => c.model === (settings.model || "default"),
   );
@@ -85,6 +123,12 @@ export function validate(input: unknown) {
 }
 export class ModelConflict extends Error {}
 export class RunSettings {
+  // A configured pin alone cannot authorize an assignment in a disabled session.
+  localDraft?: (office: string, employee: string) => string | undefined;
+  canUseDraft(office: string, employee: string, settings: Choices) {
+    return !!settings.model && (settings.effort ?? "low") === "low" &&
+      this.localDraft?.(office, employee) === settings.model;
+  }
   constructor(
     private db: DatabaseSync,
     private readonly scope: () => string = () => "",
@@ -101,8 +145,14 @@ export class RunSettings {
     const row = this.db
       .prepare("SELECT body FROM run_defaults WHERE office=? AND person=?")
       .get(o, id);
-    const saved = row ? preferences.parse(JSON.parse(String(row.body))) : {};
-    return { ...fallback, ...saved, ...over };
+    const saved: Choices = row
+      ? preferences.parse(JSON.parse(String(row.body)))
+      : {};
+    const settings = { ...fallback, ...saved, ...over };
+    // An omitted model must never erase a local pin on the way to a cloud CLI.
+    if (over.model === undefined && saved.model && isLocalModel(saved.model))
+      settings.model = saved.model;
+    return settings;
   }
   evidence(o: string, defaults: Record<string, Required<Choices>>) {
     const result: Record<string, { cli?: number; simulation?: number }> =
@@ -175,7 +225,9 @@ export class RunSettings {
       .int()
       .nonnegative()
       .parse(revision ?? 0);
-    const settings = validate(input);
+    const settings = this.validateDefault(o, id, input);
+    if (isLocalModel(settings.model) && (locked || pairs.some(Boolean)))
+      throw Error("Local drafts cannot use model locks or objective alternatives.");
     if (
       locked &&
       (!settings.model || settings.model === "default" || !settings.effort)
@@ -292,9 +344,15 @@ export class RunSettings {
     if (reason) throw new ModelConflict(reason);
   }
   set(o: string, id: string, input: unknown) {
-    const settings = validate(input);
+    const settings = this.validateDefault(o, id, input);
     this.requireMatch(o, id, { ...fallback, ...settings });
     this.write(o, id, settings);
+  }
+  private validateDefault(o: string, id: string, input: unknown) {
+    const settings = validate(input, { office: o, employee: id });
+    if (isLocalModel(settings.model) && !this.canUseDraft(o, id, settings))
+      throw Error("Local drafts require an active researcher.");
+    return settings;
   }
   private write(o: string, id: string, settings: Choices) {
     this.db

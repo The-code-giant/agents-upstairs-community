@@ -3,6 +3,10 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 export const hashLocal = (data: unknown) =>
   createHash("sha256").update(JSON.stringify(data)).digest("hex");
+// These names stay local even after the host removes or replaces a pin.
+export function isLocalModel(model?: string) {
+  return typeof model === "string" && /^(?:ollama|lmstudio)-/.test(model);
+}
 export class LocalError extends Error {}
 export const unavailable =
   "Couldn’t check LM Studio. Confirm the local server is running on port 1234 and the configured model is loaded.";
@@ -78,7 +82,10 @@ export const loopback =
 export const pin = z
   .object({
     employee: z.string().min(1).max(96),
-    model: z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,149}$/),
+    model: z
+      .string()
+      .regex(/^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,149}$/)
+      .refine((m) => !m.includes("://")),
     trustedOffline: z.literal(true),
   })
   .strict();

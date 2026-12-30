@@ -1,9 +1,16 @@
 import type { DatabaseSync } from "node:sqlite";
 import type { Office } from "../../src/contracts.ts";
-import { poolLabel } from "./accountReceipt.ts";
+import { isLocalPool, poolLabel } from "./accountReceipt.ts";
 import type { Staff } from "../team/staff.ts";
 
 export const perAttempt = 24000;
+// Older local holds and receipts were keyed by adapter. Read the latest
+// deadline across all three keys without joining any attempt more than once.
+export function localCooldown(db: DatabaseSync) {
+  return Number(db.prepare(
+    "SELECT max(until_ms) until_ms FROM holds WHERE engine IN ('local','ollama','lmstudio')",
+  ).get()?.until_ms ?? 0);
+}
 export function officeUsage(
   db: DatabaseSync,
   o: Office,
@@ -54,6 +61,7 @@ export function officeUsage(
       latest: 0,
     };
   }
+  let localUntil: number | undefined;
   const rows = db
     .prepare(
       `SELECT json_extract(w.body,'$.employee') employee,json_extract(a.value,'$.at') stamp,json_extract(w.body,'$.compatibility') trial,
@@ -107,7 +115,10 @@ export function officeUsage(
     const key = JSON.stringify([provider, account, pool]);
     const entry = accounts.get(key) ?? blank(account, pool, provider);
     accounts.set(key, entry);
-    entry.until = Math.max(entry.until, Number(row.until_ms ?? 0));
+    const until = isLocalPool(row.pool)
+      ? (localUntil ??= localCooldown(db))
+      : Number(row.until_ms ?? 0);
+    entry.until = Math.max(entry.until, until);
     if (row.tokens === null) {
       entry.reserved += perAttempt;
       if (!recent) entry.older++;

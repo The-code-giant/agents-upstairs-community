@@ -10,10 +10,10 @@ import {
 import { objectivePreview, recordTrial, verdict } from "../operations/objectiveRoutes.ts"
 import { connectionScope, changedConnection } from "../extensions/connectionScope.ts";
 import {notePrompt} from "../knowledge/portableNote.ts";
-import { accountReceipt, hostReference, connectionLabel } from "./accountReceipt.ts";
+import { accountReceipt, hostReference, connectionLabel, isLocalPool } from "./accountReceipt.ts";
 import { WorkerLedger } from "./workerLedger.ts";
 import { WorkflowHours } from "../operations/workflowHours.ts";
-import { officeUsage, perAttempt } from "./officeUsage.ts";
+import { localCooldown, officeUsage, perAttempt } from "./officeUsage.ts";
 import { readExcerpt } from "../knowledge/documentAccess.ts";
 import { draftLoan } from "../projects/projectAccess.ts";
 import { temporaryPermission } from "../team/temporary.ts";
@@ -36,6 +36,7 @@ import {
   type Invoke,
 } from "./cli.ts";
 import { isAgyModel } from "./agyCli.ts";
+import { isLocalModel } from "./lmStudio.ts";
 import { runnerFailure, runnerFailureDetails, type RunnerFailure } from "./runnerFailures.ts";
 import type { Lab } from "../lab.ts";
 import { offices, type Office } from "../../src/contracts.ts";
@@ -54,6 +55,7 @@ const prompts = {
     "A fictional listing has a verified contact but lacks current ownership proof. Identify one internal verification step.",
 };
 export type Request = { employee: string; event: string; chain: DraftEngine[] };
+type QuotaPool = "codex" | "antigravity" | "local";
 type Attempt = {
   reportedModel?: string;
   accountRef?: string;
@@ -124,7 +126,7 @@ export class Runner {
     return this.execute===invoke&&!process.env.OPENAI_API_KEY&&!process.env.CODEX_API_KEY?"codex-cli" as const:undefined;
   }
   async startNote(j:Job,signal:AbortSignal,authorized:()=>boolean){
-    if(!this.notePath()||!j.localModel?.handoff||!j.settings||!j.goal||!this.workers.valid(j)||!authorized())throw Error("Note authorization changed");
+    if(!this.notePath()||!j.localModel?.handoff||!j.settings||isLocalModel(j.settings.model)||!j.goal||!this.workers.valid(j)||!authorized())throw Error("Note authorization changed");
     return this.execute("codex",notePrompt(j.goal),signal,j.settings,authorized);
   }
   connectionCurrent(){
@@ -216,6 +218,7 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
       .run(JSON.stringify(j), j.id);
   }
   private cooling(e: string) {
+    if (e === "local") return localCooldown(this.db);
     return Number(
       this.db.prepare("SELECT until_ms FROM holds WHERE engine=?").get(e)
         ?.until_ms ?? 0,
@@ -406,10 +409,11 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
       tokenCap: this.tokenCap,
     };
   }
-  poolForModel(model?: string): "antigravity" | "codex" {
+  poolForModel(model?: string): QuotaPool {
+    if (isLocalModel(model)) return "local";
     return isAgyModel(model) ? "antigravity" : "codex";
   }
-  poolFor(o: Office, employee?: string, override?: Choices): "antigravity" | "codex" {
+  poolFor(o: Office, employee?: string, override?: Choices): QuotaPool {
     if (override?.model && override.model !== "default")
       return this.poolForModel(override.model);
     if (employee)
@@ -417,33 +421,45 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
     return this.officePool(o);
   }
   admissionFor(o: Office, employee?: string, override?: Choices) {
-    return this.admission(o, this.poolFor(o, employee, override));
+    const pool = this.poolFor(o, employee, override);
+    const result = this.admission(o, pool);
+    if (pool !== "local" || (!employee && !isLocalModel(override?.model)))
+      return result;
+    if (employee && this.settings.canUseDraft(o, employee, this.settings.get(o, employee, override)))
+      return result;
+    return {
+      ...result,
+      unlimited: false,
+      slots: 0,
+      nextCheck: 0,
+      reason: "Local drafts require the current pin and an available researcher.",
+    };
   }
-  officePool(o: Office): "antigravity" | "codex" {
-    const active = this.team.get(o).employees.filter((e) => e.active);
-    if (!active.length) return "codex";
-    let hasAgy = false;
-    let hasCodex = false;
-    let managerPool: "antigravity" | "codex" | undefined;
-    for (const e of active) {
-      const pool = this.poolForModel(this.settings.get(o, e.id).model);
-      if (pool === "antigravity") hasAgy = true;
-      else hasCodex = true;
+  officePool(o: Office): QuotaPool {
+    // This is an office-wide capacity summary. Employee dispatch always
+    // uses the selected model, even when another pool is available.
+    const pools = new Set<QuotaPool>();
+    let managerPool: QuotaPool | undefined;
+    for (const e of this.team.get(o).employees) {
+      if (!e.active) continue;
+      const settings = this.settings.get(o, e.id);
+      const pool = this.poolForModel(settings.model);
+      if (pool === "local" && !this.settings.canUseDraft(o, e.id, settings)) continue;
+      pools.add(pool);
       if (e.role === "Manager") managerPool = pool;
     }
-    if (hasAgy && !hasCodex) return "antigravity";
-    if (!hasAgy) return "codex";
-    const primary = managerPool ?? "codex";
-    const secondary = primary === "antigravity" ? "codex" : "antigravity";
+    const primary = managerPool ??
+      (pools.has("codex") ? "codex" : [...pools][0] ?? "codex");
     const now = Date.now();
-    if (this.cooling(primary) > now && this.cooling(secondary) <= now)
-      return secondary;
-    return primary;
+    if (this.cooling(primary) <= now) return primary;
+    return [...pools].find((pool) => this.cooling(pool) <= now) ?? primary;
   }
   officeAdmission(o: Office) {
     return this.admission(o, this.officePool(o));
   }
   admission(o: Office, pool = "codex") {
+    // Old reservations and holds may still use the adapter name.
+    if (isLocalPool(pool)) pool = "local";
     const m = this.metered(),
       c = this.capacity(o);
     const remaining = Math.max(
@@ -451,6 +467,11 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
       this.tokenCap - m.reported - m.reserved - c.reserve,
     );
     const until = this.cooling(pool);
+    const cooldown = pool === "local"
+      ? "The local server is temporarily at its limit."
+      : pool === "antigravity"
+        ? "Antigravity (AGY) is temporarily at its limit."
+        : "Codex is temporarily at its limit.";
     if (this.holds.state(o).held)
       return {
         unlimited: false,
@@ -464,11 +485,7 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
       const cooling = until > Date.now();
       return {
         unlimited: true,
-        reason: cooling
-          ? pool === "antigravity"
-            ? "Antigravity (AGY) is temporarily at its limit."
-            : "Codex is temporarily at its limit."
-          : "",
+        reason: cooling ? cooldown : "",
         nextCheck: cooling ? until : 0,
         remaining,
         until,
@@ -490,9 +507,7 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
             : sharedUsed >= this.cap
             ? "All daily runs across offices have been used."
             : until > Date.now()
-              ? pool === "antigravity"
-                ? "Antigravity (AGY) is temporarily at its limit."
-                : "Codex is temporarily at its limit."
+              ? cooldown
               : "";
     // A first expiry may release too little after an overage or a limit reduction.
     // Unknown usage never ages out. This forecast does not authorize execution.
@@ -980,6 +995,8 @@ CREATE TABLE IF NOT EXISTS holds(engine TEXT PRIMARY KEY,until_ms INTEGER);
           !this.resumable(old)
         )
           return old;
+        if (isLocalModel(this.settings.get(office, employee, overrides).model))
+          throw Error("Local models require a confirmed researcher draft.");
         if(this.staleConnection(old,scope)) throw Error(changedConnection);
         if (!old.settings)
           throw Error("Missing original agent settings. Start a new job.");
