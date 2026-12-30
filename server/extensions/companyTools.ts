@@ -806,7 +806,9 @@ export class CompanyTools {
                   replyStatus: replyChecked
                     ? state === "Reply detected"
                       ? "Reply detected"
-                      : "No inbound message in the Gmail thread at this check"
+                      : state === "Bounce detected"
+                        ? "Bounce detected (delivery failed)"
+                        : "No inbound message in the Gmail thread at this check"
                     : undefined,
                 }),
               )

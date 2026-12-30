@@ -38,7 +38,7 @@ type Message = z.infer<typeof draft> & {
   id: string;
   manager: string;
   to: string;
-  state: "Draft" | "Sent" | "Unknown" | "Reply detected";
+  state: "Draft" | "Sent" | "Unknown" | "Reply detected" | "Bounce detected";
   sender?: string;
   threadId?: string;
   messageId?: string;
@@ -69,6 +69,67 @@ export type OutboxView = Omit<Message, "authorized" | "state"> & {
 };
 const hash = (v: unknown) =>
   createHash("sha256").update(JSON.stringify(v)).digest("hex");
+
+export type HeaderEntry = { name: string; value: string };
+
+export function classifyInboundMessage(
+  headers: ReadonlyArray<HeaderEntry>,
+): "reply" | "bounce" {
+  const map = new Map<string, string>();
+  for (const h of headers) {
+    const key = h.name.trim().toLowerCase();
+    const val = h.value.trim();
+    if (key && val) map.set(key, map.has(key) ? `${map.get(key)}; ${val}` : val);
+  }
+  const failedRecipients = map.get("x-failed-recipients") ?? "";
+  if (failedRecipients.length > 0) return "bounce";
+
+  const from = map.get("from") ?? "";
+  if (
+    from === "<>" ||
+    /\b(?:mailer-daemon|postmaster|mail delivery subsystem)\b/i.test(from)
+  ) {
+    return "bounce";
+  }
+
+  const autoSubmitted = map.get("auto-submitted") ?? "";
+  if (/^auto-(?:replied|generated|notified)\b/i.test(autoSubmitted)) {
+    return "bounce";
+  }
+
+  const contentType = map.get("content-type") ?? "";
+  if (
+    /multipart\/report/i.test(contentType) &&
+    /report-type\s*=\s*"?delivery-status"?/i.test(contentType)
+  ) {
+    return "bounce";
+  }
+
+  const subject = map.get("subject") ?? "";
+  if (
+    /^(?:undeliverable|delivery status notification|mail delivery failed|returned mail|failure notice)\b/i.test(
+      subject,
+    )
+  ) {
+    return "bounce";
+  }
+
+  return "reply";
+}
+
+export function classifyThreadOutcome(
+  thread: ReadonlyArray<{
+    labelIds: ReadonlyArray<string>;
+    payload?: { headers?: ReadonlyArray<HeaderEntry> };
+  }>,
+): "Sent" | "Reply detected" | "Bounce detected" {
+  const inbound = thread.filter((x) => !x.labelIds.includes("SENT"));
+  if (inbound.length === 0) return "Sent";
+  const hasHumanReply = inbound.some(
+    (msg) => classifyInboundMessage(msg.payload?.headers ?? []) === "reply",
+  );
+  return hasHumanReply ? "Reply detected" : "Bounce detected";
+}
 const rfcId = (m: Message) => m.id + "@" + m.sender!.split("@")[1];
 function mime(m: Message, parent?: string) {
   const body = Buffer.from(m.body.replace(/\n/g, "\r\n"))
@@ -325,7 +386,10 @@ export class CrmOutbox {
     const first = this.all(o).find((m) => m.domain === d.domain && !m.followUp);
     if (
       d.followUp &&
-      (!first || first.state === "Reply detected" || first.to !== targets[0])
+      (!first ||
+        first.state === "Reply detected" ||
+        first.state === "Bounce detected" ||
+        first.to !== targets[0])
     )
       return false;
     const m: Message = {
@@ -460,9 +524,7 @@ export class CrmOutbox {
         )
       )
         throw Error();
-      next.state = thread.some((x) => !x.labelIds.includes("SENT"))
-        ? "Reply detected"
-        : "Sent";
+      next.state = classifyThreadOutcome(thread);
       next.replyChecked = next.checked = this.now();
       check();
       if (this.lookup(o, m.manager, m.to)?.grant !== mail.grant) throw Error();
@@ -491,11 +553,12 @@ export class CrmOutbox {
       const original = thread.find(
         (x) => x.id === first.messageId && x.labelIds.includes("SENT"),
       );
-      if (thread.some((x) => !x.labelIds.includes("SENT"))) {
+      const outcome = classifyThreadOutcome(thread);
+      if (outcome !== "Sent") {
         verify();
         this.save(o, first, {
           ...first,
-          state: "Reply detected",
+          state: outcome,
           replyChecked: this.now(),
           checked: this.now(),
         });
