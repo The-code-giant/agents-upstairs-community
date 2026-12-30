@@ -139,7 +139,7 @@ test("CrmOutbox check marks DSN bounces as Bounce detected and blocks follow-ups
   const box = new CrmOutbox(
     db,
     () => view,
-    () => mailbox as unknown as ReturnType<NonNullable<Parameters<typeof CrmOutbox>[2]>>,
+    () => mailbox as unknown as ReturnType<NonNullable<ConstructorParameters<typeof CrmOutbox>[2]>>,
     () => now,
   );
 
