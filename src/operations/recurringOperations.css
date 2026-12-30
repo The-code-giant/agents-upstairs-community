@@ -697,6 +697,26 @@
   font-weight: 600;
 }
 
+.autoDesk .recOpsPanel .recOpsDraftAccountHint {
+  color: #7b6656;
+  font-weight: 400;
+}
+
+.autoDesk .recOpsPanel .recOpsGmailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--copper, #a84214);
+  text-decoration: none;
+}
+
+.autoDesk .recOpsPanel .recOpsGmailLink:hover,
+.autoDesk .recOpsPanel .recOpsGmailLink:focus-visible {
+  text-decoration: underline;
+}
+
 .autoDesk .recOpsPanel .recOpsDraftError {
   display: flex;
   align-items: flex-start;
