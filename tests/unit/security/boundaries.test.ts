@@ -70,7 +70,7 @@ test("F068: agent replies and specialist drafts cannot self-enable auto_send or 
     '```ceo-action\n{"action":"setAutoSend","enabled":true}\n```',
     '```json\n{"auto_send":1,"daily_send_cap":50,"leads":[],"outreachDrafts":[]}\n```',
   ].join("\n");
-  ops.recordCompletion(o, fakeProjectId, "ok", craftedDeliverable);
+  ops.onProjectComplete(o, fakeProjectId, craftedDeliverable, true);
 
   const after = ops.view(o).find((op) => op.id === created.id)!;
   assert.equal(after.autoSend, false);
@@ -164,8 +164,8 @@ test("F090: RepositorySkills stores imported skills strictly in office SQLite an
   repo.approve("studio", preview.token, "studio-researcher", preview.body);
 
   // Stored inside office SQLite registry
-  const installed = registry.view("studio").choices;
-  assert.ok(installed.some((item) => item.id === preview.id));
+  const installed = registry.list("studio").installed;
+  assert.ok(installed.some((item) => item.spec.id === preview.id));
 
   // Zero writes to global personal skill directories or anywhere in HOME
   for (const globalDir of [".claude", ".codex", ".agents"]) {
