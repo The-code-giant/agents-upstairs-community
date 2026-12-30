@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -15,10 +15,26 @@ import {
   Search,
   Send,
   Sparkles,
+  Upload,
   UserRound,
   X,
 } from "lucide-react";
-import type { CompanyToolsView } from "../../server/extensions/companyTools";
+import type {
+  CompanyToolsView,
+  CrmBoardAction,
+  CrmCsvBatch,
+  CrmCsvPreview,
+} from "../../server/extensions/companyTools";
+import {
+  CRM_CSV_BYTES,
+  CRM_CSV_PREVIEW_MS,
+  CRM_DEFAULT_NEXT as DEFAULT_NEXT_STEP,
+  CRM_STAGES as STAGES,
+  CrmCsvError,
+  crmCsvBatches,
+  crmLeadTextLimit,
+  parseCrmCsv,
+} from "../../server/extensions/crmCsv";
 import type {
   RecurringOperationView,
   RecurringOutreachDraftView,
@@ -26,23 +42,7 @@ import type {
 import { serializeCrmLeadsCsv } from "./localCrmCsv";
 import "./localCrmBoard.css";
 
-export type LeadStage =
-  | "Research"
-  | "Qualified"
-  | "Contacted"
-  | "Proposal ready"
-  | "On hold"
-  | "Closed";
-
-const STAGES: readonly LeadStage[] = [
-  "Research",
-  "Qualified",
-  "Contacted",
-  "Proposal ready",
-  "On hold",
-  "Closed",
-];
-
+export type LeadStage = (typeof STAGES)[number];
 type Lead = CompanyToolsView["leads"][number];
 
 type LinkedDraft = RecurringOutreachDraftView & {
@@ -53,7 +53,10 @@ type Props = {
   view: CompanyToolsView;
   recurringOperations: RecurringOperationView[];
   projects?: Array<{ id: string; goal: string; state: string }>;
-  request: (input: object) => Promise<CompanyToolsView>;
+  request: {
+    (input: CrmCsvBatch): Promise<CrmCsvPreview>;
+    (input: CrmBoardAction): Promise<CompanyToolsView>;
+  };
   onSynced: (next: CompanyToolsView) => void;
   openAutomations: () => void;
   openWork?: () => void;
@@ -64,7 +67,195 @@ type Props = {
   onDraftProposal?: (lead: Lead) => Promise<boolean>;
 };
 
-const DEFAULT_NEXT_STEP = "Review fit and next action";
+const EXPIRED_PREVIEW = "This preview expired. Choose the CSV file again.";
+
+function CsvImport({
+  version,
+  request,
+  onSynced,
+  close,
+}: Pick<Props, "request" | "onSynced"> & {
+  version: string;
+  close: (added?: number) => void;
+}) {
+  const [preview, setPreview] = useState<CrmCsvPreview & { expires: number }>();
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const panel = useRef<HTMLElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const summary = useRef<HTMLDivElement>(null);
+  const stale = preview && preview.version !== version;
+
+  const resetPreview = useCallback((message: string, focusPicker = true) => {
+    setPreview(undefined);
+    setError(message);
+    if (focusPicker) window.requestAnimationFrame(() => picker.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!preview || busy) return;
+    const timer = window.setTimeout(() => {
+      const focused = panel.current?.contains(document.activeElement);
+      resetPreview(EXPIRED_PREVIEW, !!focused);
+    }, Math.max(0, preview.expires - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [preview, busy, resetPreview]);
+
+  async function checkFile(file: File) {
+    setError("");
+    setBusy("Checking leads…");
+    try {
+      if (file.size > CRM_CSV_BYTES)
+        throw new CrmCsvError("Choose a CSV file of 500 KB or less.");
+      const text = new TextDecoder("utf-8", { fatal: true }).decode(
+        await file.arrayBuffer(),
+      );
+      const rows = parseCrmCsv(text);
+      // Start before sending the first batch. The server checks its own
+      // deadline, so the two clocks never have to agree.
+      const expires = Date.now() + CRM_CSV_PREVIEW_MS;
+      let result: CrmCsvPreview | undefined;
+      for (const batch of crmCsvBatches(rows)) {
+        if (!picker.current) return;
+        result = await request({
+          op: "previewCsv",
+          version,
+          id: result?.id,
+          total: rows.length,
+          rows: batch,
+        });
+      }
+      if (result) setPreview({ ...result, expires });
+      window.requestAnimationFrame(() => summary.current?.focus());
+    } catch (err) {
+      resetPreview(
+        err instanceof CrmCsvError
+          ? err.message
+          : "Could not preview the file. Check UTF-8 encoding and refresh Local CRM.",
+      );
+    } finally {
+      setBusy("");
+    }
+  }
+
+  function cancel() {
+    if (preview && !stale && Date.now() < preview.expires) {
+      // The short-lived server preview also expires if this tab goes away.
+      void request({
+        op: "cancelCsv",
+        version: preview.version,
+        id: preview.id,
+      }).catch(() => {});
+    }
+    close();
+  }
+
+  async function confirm() {
+    if (!preview || !preview.add || stale || busy) return;
+    if (Date.now() >= preview.expires) return resetPreview(EXPIRED_PREVIEW);
+    setBusy("Importing leads…");
+    try {
+      const next = await request({
+        op: "importCsv",
+        version,
+        id: preview.id,
+        confirm: true,
+      });
+      if (!picker.current) return;
+      onSynced(next);
+      close(preview.add);
+    } catch {
+      resetPreview(
+        Date.now() >= preview.expires
+          ? EXPIRED_PREVIEW
+          : "Could not confirm this preview. Refresh Local CRM and check the file again.",
+      );
+    } finally {
+      setBusy("");
+    }
+  }
+
+  return (
+    <section
+      ref={panel}
+      className="crmLeadForm"
+      aria-label="Import leads from CSV"
+    >
+      <div className="crmLeadFormHead">
+        <div>
+          <h3>Import leads from CSV</h3>
+          <p>
+            Choose a UTF-8 CSV with a domain column. Optional columns include
+            company, stage, serviceFit, next (or nextStep) and source. The
+            contact column is ignored.
+          </p>
+          <p>Up to 500 rows and 500 KB. Existing leads stay unchanged.</p>
+        </div>
+      </div>
+      <input
+        ref={picker}
+        autoFocus
+        type="file"
+        className="crmCsvPicker"
+        aria-label="Choose CSV file"
+        accept=".csv,text/csv"
+        hidden={!!preview}
+        disabled={!!busy || !!preview}
+        onChange={(e) => {
+          const file = e.currentTarget.files?.[0];
+          e.currentTarget.value = "";
+          if (file) void checkFile(file);
+        }}
+      />
+      <div ref={summary} className="crmCsvSummary" role="status" tabIndex={-1}>
+        {busy || (preview && (
+          <>
+            <strong>
+              {preview.add} new {preview.add === 1 ? "lead" : "leads"} to add
+            </strong>
+            <span>
+              Skipped rows · {preview.duplicates} duplicate · {preview.invalid}{" "}
+              invalid · {preview.suppressed} suppressed
+            </span>
+            {preview.overflow > 0 && (
+              <span>{preview.overflow} more skipped at the 500-lead limit.</span>
+            )}
+            {preview.add > 0 && (
+              <span>
+                Preview expires at {new Date(preview.expires).toLocaleTimeString()}.
+              </span>
+            )}
+          </>
+        ))}
+      </div>
+      {(error || stale) && (
+        <p className="crmAlert" role="alert">
+          {error || "Local CRM changed. Cancel and preview the file again."}
+        </p>
+      )}
+      <div className="crmFormActions">
+        {preview && (
+          <button
+            type="button"
+            className="caPrimaryBtn"
+            disabled={Boolean(busy || stale || !preview.add)}
+            onClick={confirm}
+          >
+            Confirm import
+          </button>
+        )}
+        <button
+          type="button"
+          className="caSecondaryBtn"
+          disabled={!!busy}
+          onClick={cancel}
+        >
+          Cancel
+        </button>
+      </div>
+    </section>
+  );
+}
 
 function normalizeDomain(raw: string): string {
   return raw
@@ -83,6 +274,8 @@ function snippet(text: string, max = 160): string {
   return clean.slice(0, max - 1).trimEnd() + "…";
 }
 
+type LeadSave = Extract<CrmBoardAction, { op: "save" }>;
+
 function buildSavePayload(
   version: string,
   lead: {
@@ -95,8 +288,8 @@ function buildSavePayload(
     owner?: string;
     proposalProjectId?: string;
   },
-): Record<string, string> {
-  const payload: Record<string, string> = {
+): LeadSave {
+  const payload: LeadSave = {
     op: "save",
     version,
     domain: lead.domain,
@@ -259,6 +452,17 @@ export function LocalCrmBoard({
   onDraftProposal,
 }: Props) {
   const [search, setSearch] = useState("");
+  const [importOpen, setImportOpen] = useState(false);
+  const [importResult, setImportResult] = useState("");
+  const importButton = useRef<HTMLButtonElement>(null);
+  const wasImportOpen = useRef(false);
+
+  // The button is disabled until React commits the closed panel.
+  useEffect(() => {
+    if (wasImportOpen.current && !importOpen) importButton.current?.focus();
+    wasImportOpen.current = importOpen;
+  }, [importOpen]);
+
   const [stageFilter, setStageFilter] = useState<"" | LeadStage>("");
   const [layout, setLayout] = useState<"pipeline" | "list">("pipeline");
 
@@ -273,6 +477,17 @@ export function LocalCrmBoard({
   const [formNext, setFormNext] = useState("");
   const [formSubmitting, setFormSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  // A native maxLength based on the old text truncates a pasted CSV guard
+  // before React can see it. Validate the whole replacement instead.
+  const tooLong = [
+    ["Company name", formCompany],
+    ["Service fit", formServiceFit],
+    ["Source", formSource],
+    ["Next step", formNext],
+  ].find(([, value]) => value.length > crmLeadTextLimit(value));
+  const leadError = tooLong
+    ? `${tooLong[0]} must be ${crmLeadTextLimit(tooLong[1])} characters or fewer.`
+    : formError;
 
   // Per-lead inline stage save state, draft dispatch & proposal kickoff state
   const [savingDomain, setSavingDomain] = useState<string | null>(null);
@@ -461,6 +676,7 @@ export function LocalCrmBoard({
 
   async function handleFormSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (tooLong) return;
     const targetDomain = editingLead
       ? editingLead.domain
       : normalizeDomain(formDomain);
@@ -704,6 +920,21 @@ export function LocalCrmBoard({
           </button>
 
           <button
+            ref={importButton}
+            type="button"
+            className="caSecondaryBtn crmExportBtn"
+            aria-expanded={importOpen}
+            disabled={importOpen}
+            onClick={() => {
+              setImportResult("");
+              setImportOpen(true);
+            }}
+          >
+            <Upload size={15} aria-hidden />
+            <span>Import CSV</span>
+          </button>
+
+          <button
             type="button"
             className="caPrimaryBtn crmAddBtn"
             aria-expanded={formOpen && !editingLead}
@@ -714,6 +945,26 @@ export function LocalCrmBoard({
           </button>
         </div>
       </div>
+
+      {importOpen && (
+        <CsvImport
+          version={view.version}
+          request={request}
+          onSynced={onSynced}
+          close={(added) => {
+            setImportOpen(false);
+            if (added)
+              setImportResult(
+                `Imported ${added} ${added === 1 ? "lead" : "leads"}.`,
+              );
+          }}
+        />
+      )}
+      {importResult && (
+        <div className="crmFilterBar" role="status">
+          {importResult}
+        </div>
+      )}
 
       {hasFilters && (
         <div className="crmFilterBar" role="status">
@@ -784,7 +1035,7 @@ export function LocalCrmBoard({
               <span>Company name</span>
               <input
                 type="text"
-                maxLength={120}
+                maxLength={editingLead ? undefined : 120}
                 placeholder="e.g. Acme Corp"
                 value={formCompany}
                 onChange={(e) => setFormCompany(e.target.value)}
@@ -831,7 +1082,6 @@ export function LocalCrmBoard({
               <span>Service fit</span>
               <input
                 type="text"
-                maxLength={220}
                 placeholder="e.g. Custom web app & SEO modernization"
                 value={formServiceFit}
                 onChange={(e) => setFormServiceFit(e.target.value)}
@@ -843,7 +1093,6 @@ export function LocalCrmBoard({
               <span>Source</span>
               <input
                 type="text"
-                maxLength={220}
                 placeholder="e.g. Founder referral or Recurring research"
                 value={formSource}
                 onChange={(e) => setFormSource(e.target.value)}
@@ -855,7 +1104,6 @@ export function LocalCrmBoard({
               <span>Next step</span>
               <input
                 type="text"
-                maxLength={220}
                 placeholder={DEFAULT_NEXT_STEP}
                 value={formNext}
                 onChange={(e) => setFormNext(e.target.value)}
@@ -864,9 +1112,9 @@ export function LocalCrmBoard({
             </label>
           </div>
 
-          {formError && (
+          {leadError && (
             <p className="crmAlert" role="alert">
-              {formError}
+              {leadError}
             </p>
           )}
 
@@ -874,7 +1122,9 @@ export function LocalCrmBoard({
             <button
               type="submit"
               className="caPrimaryBtn"
-              disabled={formSubmitting || (!editingLead && !formDomain.trim())}
+              disabled={
+                formSubmitting || Boolean(tooLong) || (!editingLead && !formDomain.trim())
+              }
             >
               {formSubmitting
                 ? "Saving…"
