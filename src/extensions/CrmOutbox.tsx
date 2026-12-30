@@ -66,7 +66,9 @@ export function CrmOutbox({
             <p>
               {item.state === "Reply detected"
                 ? "Reply detected. Automatic follow-up stopped."
-                : "No reply in this thread at the last check."}{" "}
+                : item.state === "Bounce detected"
+                  ? "Bounce detected. Automatic follow-up stopped."
+                  : "No reply in this thread at the last check."}{" "}
               {new Date(item.replyChecked).toLocaleString()}
             </p>
           )}

@@ -760,7 +760,16 @@ export class GoogleTools {
           format: "metadata",
           fields: "messages(id,labelIds,payload(headers))",
         });
-        params.append("metadataHeaders", "Message-ID");
+        for (const header of [
+          "Message-ID",
+          "From",
+          "Subject",
+          "Auto-Submitted",
+          "X-Failed-Recipients",
+          "Content-Type",
+        ]) {
+          params.append("metadataHeaders", header);
+        }
         return z
           .object({
             messages: z
