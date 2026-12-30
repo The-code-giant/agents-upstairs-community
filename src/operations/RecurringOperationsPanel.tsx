@@ -19,6 +19,7 @@ import type {
   RecurringOperationView,
 } from "../../server/operations/recurringOperations";
 import { Face } from "../office/Face";
+import { gmailSentUrl } from "./gmailSentLink";
 import "./recurringOperations.css";
 
 type Person = ReturnType<OfficeService["view"]>["people"][number];
@@ -874,7 +875,17 @@ export function RecurringOperationsPanel({
                               Sent via Gmail ({totalSentCount})
                             </p>
                             <div className="recOpsDraftList">
-                              {sentDrafts.slice(0, 12).map((draft) => (
+                              {sentDrafts.slice(0, 12).map((draft) => {
+                                const sentHref = gmailSentUrl(
+                                  draft.gmailMessageId,
+                                );
+                                const senderAccount =
+                                  gmailSender?.account?.trim() || "";
+                                const showAccountHint =
+                                  Boolean(senderAccount) &&
+                                  senderAccount.toLowerCase() !==
+                                    (draft.fromAddress ?? "").trim().toLowerCase();
+                                return (
                                 <div
                                   key={draft.id}
                                   className="recOpsDraftCard"
@@ -906,10 +917,16 @@ export function RecurringOperationsPanel({
                                     <span>
                                       <strong>Subject:</strong> {draft.subject}
                                     </span>
-                                    {draft.fromAddress && (
+                                    {(draft.fromAddress || senderAccount) && (
                                       <span>
                                         <strong>From:</strong>{" "}
-                                        {draft.fromAddress}
+                                        {draft.fromAddress || senderAccount}
+                                        {showAccountHint && (
+                                          <span className="recOpsDraftAccountHint">
+                                            {" "}
+                                            (Sent mailbox: {senderAccount})
+                                          </span>
+                                        )}
                                       </span>
                                     )}
                                   </div>
@@ -927,9 +944,24 @@ export function RecurringOperationsPanel({
                                         ? ` · ID ${draft.gmailMessageId.slice(0, 12)}`
                                         : ""}
                                     </span>
+                                    {sentHref && (
+                                      <a
+                                        className="recOpsGmailLink"
+                                        href={sentHref}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                      >
+                                        Open in Gmail
+                                        <ExternalLink
+                                          size={12}
+                                          aria-hidden="true"
+                                        />
+                                      </a>
+                                    )}
                                   </div>
                                 </div>
-                              ))}
+                                );
+                              })}
                             </div>
                           </div>
                         )}
